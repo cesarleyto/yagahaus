@@ -12,12 +12,12 @@
     "footerUrl": "#inicio"
   },
   "hero": {
-    "tag": "POLITÓLOGA Y PERIODISTA EN EL ISTMO DE TEHUANTEPEC",
+    "tag": "POLITÓLOGA EN EL ISTMO DE TEHUANTEPEC",
     "title": "Soy Abigail Rito y quiero entrevistarte",
-    "subtitle": "Comunico las historias, decisiones y rostros que mueven a Salina Cruz y al Istmo. A través de conversaciones cercanas y periodismo digital, llevo tu visión directamente frente a la ciudadanía.",
+    "subtitle": "Comunico las historias, decisiones y rostros que mueven al Istmo. A través de conversaciones cercanas y periodismo digital, llevo tu visión directamente frente a la ciudadanía.",
     "image": "/assets/abigailrito/abigail-retrato-hero.jpg",
     "imageAlt": "Abigail Rito - Politóloga y Periodista en el Istmo de Tehuantepec",
-    "buttonText": "Hagamos tu entrevista",
+    "buttonText": "Agenda tu entrevista",
     "buttonLink": "#paquete"
   },
   "presentacion": {
@@ -52,7 +52,7 @@
     "tag": "TU AUDIENCIA META",
     "title": "Que tu voz llegue a quienes sí votan en tu municipio.",
     "parrafo": "Nuestra comunidad está concentrada en Salina Cruz, Santo Domingo Tehuantepec y los municipios del Istmo, conformando un público cercano y participativo que impulsa la conversación local y toma decisiones en tu territorio.",
-    "buttonText": "Agenda tu entrevista con nosotros",
+    "buttonText": "Agenda tu entrevista",
     "buttonLink": "#paquete",
     "chart": {
       "headerTag": "NUESTRA AUDIENCIA EN DATOS",
@@ -94,7 +94,7 @@
     ],
     "facebookVideoUrl": "https://www.facebook.com/facebook/videos/821291779894322/",
     "facebookVideoTitle": "Muestra de producción y entrevista en estudio - El día a día con Abigail Rito",
-    "ctaText": "Costos y agenda por WhatsApp",
+    "ctaText": "Agenda y costos por WhatsApp",
     "whatsappLink": "https://wa.me/529712094560?text=Hola%2C%20me%20interesa%20agendar%20el%20Paquete%20Entrevista%20Podcast%20con%20Abigail%20Rito"
   }
 }
