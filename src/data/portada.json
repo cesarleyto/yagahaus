@@ -1,6 +1,11 @@
 {
-  "title": "Sello Indie",
-  "description": "",
-  "image": "",
-  "botones": []
+  "title": "Ponemos el algoritmo a tu favor.",
+  "description": "Construimos ecosistemas de crecimiento para creadores y profesionales que exigen control absoluto, colectando data propia para ponerla a trabajar en tu beneficio.",
+  "image": "/assets/images/head.jpg",
+  "botones": [
+    {
+      "texto": "¡Hablemos de tu proyecto!",
+      "url": "/contacto"
+    }
+  ]
 }

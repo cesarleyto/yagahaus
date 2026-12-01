@@ -1,6 +1,11 @@
 {
-  "title": "Play now",
-  "description": "",
-  "image": "",
-  "botones": []
+  "title": "El mito de la viralidad: Por qué tus views no pagan las cuentas.",
+  "description": "Te explico por qué un millón de reproducciones no sirven de nada si no tienes una ecosistema web que filtre, eduque y convierta esa atención efímera en clientes reales.",
+  "image": "/assets/images/viralidad.jpg",
+  "botones": [
+    {
+      "texto": "Leer más",
+      "url": "/blog/ecosistema-embudo-ganador"
+    }
+  ]
 }

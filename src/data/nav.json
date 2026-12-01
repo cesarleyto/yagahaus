@@ -1,14 +1,19 @@
 {
   "showSocials": true,
-  "enlaces": [],
+  "enlaces": [
+    {
+      "texto": "¿QUÉ HACEMOS?",
+      "url": "/"
+    },
+    {
+      "texto": "BLOG",
+      "url": "/blog"
+    }
+  ],
   "botones": [
     {
-      "texto": "¿Aspirante MC?",
-      "url": "/mc"
-    }
-    ,{
-      "texto": "¿Otro opartido?",
-      "url": "/campanas"
+      "texto": "¡Hablemos de tu proyecto!",
+      "url": "/contacto"
     }
   ]
 }
