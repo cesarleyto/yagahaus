@@ -4,7 +4,7 @@ description: Las herramientas genéricas en tu biografía aíslan tus datos y li
 author: César Leyto
 category: Desarrollo Web
 pubDate: 2026-03-09
-heroImage: /assets/images/biolinks-3.jpg
+heroImage: /assets/images/blog/shortlinks.jpg
 ---
 
 Linktree, Campsite y los acortadores genéricos tuvieron sentido cuando solo necesitabas una lista de botones en Instagram. Hoy, en la era de la optimización algorítmica, usar plataformas de terceros es regalar tu activo más valioso: tus datos. 🚫
@@ -19,7 +19,7 @@ Cuando mandas a tu audiencia a un dominio ajeno (como `linktr.ee/tu-usuario`), e
 2. **Pérdida de Rastreo:** Los bloqueos de privacidad modernos (como iOS 14+) matan las cookies tradicionales. Si no controlas el servidor, no puedes medir quién tiene intención real de compra.
 3. **Fricción en Carga:** Cargar scripts e intermediarios ralentiza la experiencia, haciendo que el usuario abandone antes de ver tu oferta.
 
-![](/assets/images/biolinks-3.jpg)
+![](/assets/images/blog/shortlinks.jpg)
 
 ### Tu propio centro de enlaces: Ingeniería aplicada a tu conversión
 
