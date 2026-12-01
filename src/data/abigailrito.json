@@ -1,0 +1,100 @@
+{
+  "seo": {
+    "title": "Abigail Rito | Politóloga y Periodista en el Istmo de Tehuantepec",
+    "description": "Media Kit y Paquete de Entrevista Podcast con Abigail Rito. Más de 51,000 seguidores, +7.4 millones de visualizaciones orgánicas y +1 millón de espectadores en el Istmo de Tehuantepec.",
+    "ogImage": "/assets/abigailrito/abigail-retrato-hero.jpg",
+    "favicon": "/assets/abigailrito/abigail-retrato-hero.jpg"
+  },
+  "brand": {
+    "name": "El día a día con Abigail Rito",
+    "navLogo": "/assets/logo/logoabi.svg",
+    "footerLogo": "/assets/logo/logo.svg",
+    "footerUrl": "#inicio"
+  },
+  "hero": {
+    "tag": "POLITÓLOGA Y PERIODISTA EN EL ISTMO DE TEHUANTEPEC",
+    "title": "Soy Abigail Rito y quiero entrevistarte",
+    "subtitle": "Comunico las historias, decisiones y rostros que mueven a Salina Cruz y al Istmo. A través de conversaciones cercanas y periodismo digital, llevo tu visión directamente frente a la ciudadanía.",
+    "image": "/assets/abigailrito/abigail-retrato-hero.jpg",
+    "imageAlt": "Abigail Rito - Politóloga y Periodista en el Istmo de Tehuantepec",
+    "buttonText": "Hagamos tu entrevista",
+    "buttonLink": "#paquete"
+  },
+  "presentacion": {
+    "tag": "AUDIENCIA REAL",
+    "title": "Números que respaldan cada conversación",
+    "subtitle": "No necesitas pagar pauta para que te escuchen: nuestra comunidad orgánica garantiza visibilidad auténtica, credibilidad y conversación activa en toda la región.",
+    "metricas": [
+      {
+        "icono": "seguidores",
+        "valor": "+51,000",
+        "etiqueta": "Seguidores reales y activos en comunidad"
+      },
+      {
+        "icono": "visualizaciones",
+        "valor": "+7.4 Millones",
+        "etiqueta": "Visualizaciones orgánicas en lo que va de 2026"
+      },
+      {
+        "icono": "espectadores",
+        "valor": "+1 Millón",
+        "etiqueta": "Espectadores únicos alcanzados (100% orgánico)"
+      },
+      {
+        "icono": "facebook",
+        "valor": "El día a día con Abigail Rito",
+        "etiqueta": "Página en Facebook",
+        "url": "https://www.facebook.com/abigailrito12"
+      }
+    ]
+  },
+  "audiencia": {
+    "tag": "TU AUDIENCIA META",
+    "title": "Que tu voz llegue a quienes sí votan en tu municipio.",
+    "parrafo": "Nuestra comunidad está concentrada en Salina Cruz, Santo Domingo Tehuantepec y los municipios del Istmo, conformando un público cercano y participativo que impulsa la conversación local y toma decisiones en tu territorio.",
+    "buttonText": "Agenda tu entrevista con nosotros",
+    "buttonLink": "#paquete",
+    "chart": {
+      "headerTag": "PERFIL DEL ELECTORADO",
+      "electoradoLabel": "Votantes en edad clave (25 a 64 años)",
+      "electoradoPorcentaje": 88.2,
+      "mujeresLabel": "Mujeres",
+      "mujeresPorcentaje": 54.2,
+      "hombresLabel": "Hombres",
+      "hombresPorcentaje": 45.8,
+      "footerSubtitulo": "Distribuidos en los municipios del Istmo"
+    }
+  },
+  "paquete": {
+    "tag": "PAQUETE PODCAST",
+    "title": "Producción de entrevista profesional para posicionar tu proyecto",
+    "subtitle": "Un formato serio, cercano y de alto impacto visual diseñado para destacar tus propuestas.",
+    "bgImage": "/assets/abigailrito/estudio-podcast-bg.jpg",
+    "items": [
+      {
+        "icono": "microfono",
+        "titulo": "Entrevista de formato largo (+30 min)",
+        "descripcion": "Grabación multicámara en nuestro estudio propio producido por nuestro equipo, o directamente en tu locación de preferencia."
+      },
+      {
+        "icono": "difusion",
+        "titulo": "Publicación y difusión colaborativa",
+        "descripcion": "Estreno en nuestras plataformas oficiales y, de ser posible, publicación cruzada en tus redes sociales para multiplicar el alcance."
+      },
+      {
+        "icono": "camara",
+        "titulo": "Sesión fotográfica incluida",
+        "descripcion": "Entrega de galería fotográfica capturada durante la entrevista, lista para tus boletines, prensa y redes."
+      },
+      {
+        "icono": "shorts",
+        "titulo": "Master + Clips Shorts",
+        "descripcion": "Te entregamos la entrevista completa junto con extractos verticales (Reels / Shorts) listos para pauta o difusión orgánica."
+      }
+    ],
+    "facebookVideoUrl": "https://www.facebook.com/facebook/videos/821291779894322/",
+    "facebookVideoTitle": "Muestra de producción y entrevista en estudio - El día a día con Abigail Rito",
+    "ctaText": "Aparta tu agenda por WhatsApp",
+    "whatsappLink": "https://wa.me/529712094560?text=Hola%2C%20me%20interesa%20agendar%20el%20Paquete%20Entrevista%20Podcast%20con%20Abigail%20Rito"
+  }
+}
