@@ -10,5 +10,11 @@
       "nombre": "Whatsapp",
       "numero": "529711035995"
     }
+  ],
+  "redes": [
+    {
+      "red": "Instagram",
+      "url": "https://www.instagram.com/yaga.haus"
+    }
   ]
 }
