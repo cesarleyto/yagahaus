@@ -55,7 +55,7 @@
     "buttonText": "Agenda tu entrevista con nosotros",
     "buttonLink": "#paquete",
     "chart": {
-      "headerTag": "PERFIL DEL ELECTORADO",
+      "headerTag": "NUESTRA AUDIENCIA EN DATOS",
       "electoradoLabel": "Votantes en edad clave (25 a 64 años)",
       "electoradoPorcentaje": 88.2,
       "mujeresLabel": "Mujeres",
@@ -74,22 +74,22 @@
       {
         "icono": "microfono",
         "titulo": "Entrevista de formato largo (+30 min)",
-        "descripcion": "Grabación multicámara en nuestro estudio propio producido por nuestro equipo, o directamente en tu locación de preferencia."
+        "descripcion": "Grabación y producción en nuestro estudio propio, o directamente en la locación de tu preferencia."
       },
       {
         "icono": "difusion",
         "titulo": "Publicación y difusión colaborativa",
-        "descripcion": "Estreno en nuestras plataformas oficiales y, de ser posible, publicación cruzada en tus redes sociales para multiplicar el alcance."
+        "descripcion": "Estreno en nuestras redes oficiales y publicación colaborativa en tus cuentas para ampliar el alcance."
       },
       {
         "icono": "camara",
         "titulo": "Sesión fotográfica incluida",
-        "descripcion": "Entrega de galería fotográfica capturada durante la entrevista, lista para tus boletines, prensa y redes."
+        "descripcion": "Entrega de galería de fotos tomadas durante la entrevista, listas para tus boletines y redes."
       },
       {
         "icono": "shorts",
         "titulo": "Master + Clips Shorts",
-        "descripcion": "Te entregamos la entrevista completa junto con extractos verticales (Reels / Shorts) listos para pauta o difusión orgánica."
+        "descripcion": "Entrega de la entrevista completa más cortes verticales (Reels / Shorts) listos para compartir."
       }
     ],
     "facebookVideoUrl": "https://www.facebook.com/facebook/videos/821291779894322/",

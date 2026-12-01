@@ -67,7 +67,7 @@ const chartData = content.audiencia.chart;
   <!-- BLOQUE 1: HERO DIVIDIDO 50% / 50% (RETRATO CIRCULAR IZQUIERDA + PRESENTACIÓN DERECHA) -->
   <header id="inicio" class="hero-split fondo-similar">
     <div class="contenedor hero-split-grid">
-      <!-- Lado izquierdo: Retrato redondo sin borde inicial, con borde y glow en hover -->
+      <!-- Lado izquierdo: Retrato redondo sin borde -->
       <div class="hero-portrait-col">
         <div class="hero-portrait-circle">
           <img
@@ -95,8 +95,8 @@ const chartData = content.audiencia.chart;
     </div>
   </header>
 
-  <!-- BLOQUE 2: AUDIENCIA REAL Y MÉTRICAS (2 POR LÍNEA) -->
-  <section id="presentacion" class="seccion fondo-default">
+  <!-- BLOQUE 2: AUDIENCIA REAL Y MÉTRICAS (ESTILO OSCURO + 2 POR LÍNEA) -->
+  <section id="presentacion" class="seccion fondo-acento2">
     <div class="contenedor">
       <div class="seccion-header">
         {content.presentacion.tag && <span class="tag-mono">{content.presentacion.tag}</span>}
@@ -151,10 +151,29 @@ const chartData = content.audiencia.chart;
     </div>
   </section>
 
-  <!-- BLOQUE 3: TU AUDIENCIA META (GRÁFICA ANIMADA IZQUIERDA + TEXTO/BOTÓN DERECHA) -->
+  <!-- BLOQUE 3: TU AUDIENCIA META (TEXTO IZQUIERDA + GRÁFICA ANIMADA DERECHA) -->
   <section id="audiencia" class="seccion fondo-similar">
     <div class="contenedor audiencia-split-grid">
-      <!-- Gráfica Demográfica Animada Izquierda -->
+      <!-- Contenido izquierda (sale primero en móvil) -->
+      <div class="audiencia-content">
+        {content.audiencia.tag && <span class="tag-mono">{content.audiencia.tag}</span>}
+        <h2>{content.audiencia.title}</h2>
+        <p class="audiencia-parrafo">{content.audiencia.parrafo}</p>
+
+        {content.audiencia.buttonText && (
+          <a href={content.audiencia.buttonLink || '#paquete'} class="btn-principal">
+            <span>{content.audiencia.buttonText}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </a>
+        )}
+      </div>
+
+      <!-- Gráfica Demográfica Animada Derecha -->
       <div class="audiencia-chart-card" id="audienciaChartCard">
         <div class="chart-card-top">
           <span class="chart-pill">{chartData.headerTag}</span>
@@ -227,25 +246,6 @@ const chartData = content.audiencia.chart;
           </svg>
           <span>{chartData.footerSubtitulo}</span>
         </div>
-      </div>
-
-      <!-- Contenido derecha -->
-      <div class="audiencia-content">
-        {content.audiencia.tag && <span class="tag-mono">{content.audiencia.tag}</span>}
-        <h2>{content.audiencia.title}</h2>
-        <p class="audiencia-parrafo">{content.audiencia.parrafo}</p>
-
-        {content.audiencia.buttonText && (
-          <a href={content.audiencia.buttonLink || '#paquete'} class="btn-principal">
-            <span>{content.audiencia.buttonText}</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-          </a>
-        )}
       </div>
     </div>
   </section>
