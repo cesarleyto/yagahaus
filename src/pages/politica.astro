@@ -1,0 +1,206 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Campañas Políticas"
+  description="Creamos productos digitales imparables. Spots, identidades visuales, narrativas territoriales y estrategias para conectar con su comunidad meta."
+>
+  <main class="post-layout-wrapper">
+    <section class="content-block fondo-default politica-container">
+      <div class="politica-header">
+        <span class="tag-mono politica-tag">ESTRATEGIA &amp; PRODUCCIÓN ELECTORAL</span>
+        <h1 class="politica-title">Campañas Políticas</h1>
+        <p class="politica-desc">
+          Creamos productos digitales imparables. Spots, identidades visuales, narrativas territoriales y estrategias para conectar con su comunidad meta.
+        </p>
+      </div>
+
+      <!-- Logos de Partido libres con dimensiones aisladas -->
+      <div class="partidos-grid">
+        <!-- 1. Movimiento Ciudadano -->
+        <a href="/mc" class="partido-link partido-mc" aria-label="Campañas Movimiento Ciudadano">
+          <img
+            src="/assets/logo/logomc.svg"
+            alt="Movimiento Ciudadano"
+            class="partido-logo"
+          />
+        </a>
+
+        <!-- 2. Morena -->
+        <a href="/campanas" class="partido-link partido-morena" aria-label="Campañas Morena">
+          <img
+            src="/assets/logo/logomorena.svg"
+            alt="Morena"
+            class="partido-logo"
+          />
+        </a>
+      </div>
+
+      <!-- Enlace inferior a otros partidos -->
+      <div class="otros-partidos-footer">
+        <a href="/campanas" class="btn-outline otros-partidos-btn">
+          <span>y otros partidos</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .politica-container {
+    border: 1px solid rgba(51, 255, 105, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3.5rem;
+  }
+
+  .politica-header {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .politica-tag {
+    color: var(--color-acento);
+    background: rgba(51, 255, 105, 0.1);
+    border: 1px solid rgba(51, 255, 105, 0.28);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-capsule);
+    letter-spacing: 0.06em;
+  }
+
+  .politica-title {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    letter-spacing: -0.02em;
+  }
+
+  .politica-desc {
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
+    color: var(--texto-default-color);
+    opacity: 0.9;
+    line-height: 1.75;
+    max-width: 640px;
+  }
+
+  /* ==========================================
+     LOGOS DE PARTIDO LIBRES (SIN COLAPSO EN DESKTOP)
+     ========================================== */
+  .partidos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 260px));
+    justify-content: center;
+    align-items: center;
+    gap: 4.5rem;
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+
+  a.partido-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 170px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-decoration: none;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .partido-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 240px;
+    max-height: 155px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+    transition:
+      transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      filter 0.35s ease;
+  }
+
+  a.partido-link:hover,
+  a.partido-link:focus-visible {
+    transform: translateY(-6px);
+    outline: none;
+  }
+
+  /* Hover específico Movimiento Ciudadano (Naranja sobre el contorno real) */
+  .partido-mc:hover .partido-logo,
+  .partido-mc:focus-visible .partido-logo {
+    transform: scale(1.08) rotate(-2deg);
+    filter:
+      drop-shadow(0 0 12px rgba(255, 131, 0, 0.7))
+      drop-shadow(0 0 28px rgba(255, 131, 0, 0.4));
+  }
+
+  /* Hover específico Morena (Guinda sobre el contorno real) */
+  .partido-morena:hover .partido-logo,
+  .partido-morena:focus-visible .partido-logo {
+    transform: scale(1.08) rotate(2deg);
+    filter:
+      drop-shadow(0 0 12px rgba(181, 38, 30, 0.75))
+      drop-shadow(0 0 28px rgba(181, 38, 30, 0.45));
+  }
+
+  /* ==========================================
+     BOTÓN INFERIOR "Y OTROS PARTIDOS"
+     ========================================== */
+  .otros-partidos-footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 0.25rem;
+  }
+
+  .otros-partidos-btn {
+    border-color: rgba(51, 255, 105, 0.55);
+    color: var(--texto-default-color);
+    transition:
+      transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .otros-partidos-btn:hover {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--texto-color-acento);
+    box-shadow: 0 12px 28px rgba(51, 255, 105, 0.3);
+  }
+
+  /* ==========================================
+     RESPONSIVE MÓVIL
+     ========================================== */
+  @media (max-width: 768px) {
+    .politica-container {
+      gap: 2.5rem;
+    }
+
+    .partidos-grid {
+      grid-template-columns: minmax(0, 230px);
+      gap: 2.25rem;
+    }
+
+    a.partido-link {
+      height: 145px;
+    }
+
+    .partido-logo {
+      max-width: 220px;
+      max-height: 135px;
+    }
+  }
+</style>

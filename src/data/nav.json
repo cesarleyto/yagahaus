@@ -2,17 +2,21 @@
   "showSocials": true,
   "enlaces": [
     {
-      "texto": "¿QUÉ HACEMOS?",
+      "texto": "INICIO",
       "url": "/"
     },
     {
       "texto": "BLOG",
       "url": "/blog"
+    },
+    {
+      "texto": "CAMPAÑAS POLÍTICAS",
+      "url": "/politica"
     }
   ],
   "botones": [
     {
-      "texto": "¡Hablemos de tu proyecto!",
+      "texto": "¡Contáctenos!",
       "url": "/contacto"
     }
   ]
