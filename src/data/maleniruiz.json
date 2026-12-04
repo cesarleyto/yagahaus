@@ -1,0 +1,114 @@
+{
+  "seo": {
+    "title": "Su entrevista / podcast con Maleni Ruiz",
+    "description": "La oportunidad ideal para posicionar su imagen pública en la región. Converse con una periodista profesional de amplia trayectoria y respaldo de producción en estudio.",
+    "ogImage": "/assets/images/maleniruiz/og-image.jpg",
+    "favicon": "/favicon.ico"
+  },
+  "brand": {
+    "name": "Cuéntale a Maleni",
+    "navLogo": "/assets/logo/logo.svg",
+    "footerYagaLogo": "/assets/logo/logo.svg",
+    "producerLogo": "/assets/images/maleniruiz/producido-por-yagahaus.svg",
+    "producerAlt": "Producido por YAGA.HAUS",
+    "producerUrl": "https://yaga.haus",
+    "maleniNoticiasLogo": "/assets/images/maleniruiz/maleni-noticias.svg",
+    "maleniNoticiasAlt": "Maleni Ruiz Noticias",
+    "maleniNoticiasUrl": "https://www.facebook.com/maleniruiznoticias"
+  },
+  "nav": [
+    { "label": "Inicio", "href": "#inicio" },
+    { "label": "Quién es Maleni", "href": "#quien-es" },
+    { "label": "Audiencia", "href": "#porque-maleni" },
+    { "label": "Paquete Podcast", "href": "#paquete" }
+  ],
+  "hero": {
+    "portraitImage": "/assets/images/maleniruiz/maleni-hero.webp",
+    "portraitAlt": "Maleni Ruiz - Conductora de Cuéntale a Maleni",
+    "logoImage": "/assets/images/maleniruiz/cuentale-logo.webp",
+    "logoAlt": "Cuéntale a Maleni Podcast",
+    "description": "Un podcast de su historia con producción de estudio y alcance real. Conversaciones cercanas, auténticas y con respaldo profesional para conectar con el Istmo de Tehuantepec.",
+    "buttonText": "Quiero una entrevista",
+    "buttonLink": "#paquete"
+  },
+  "quienEs": {
+    "tag": "ANFITRIONA Y PERIODISTA",
+    "bgImage": "/assets/images/maleniruiz/maleniruiz-encampo.jpg",
+    "bgAlt": "Maleni Ruiz reportando en campo en el Istmo de Tehuantepec",
+    "title": "¿Quién es Maleni Ruiz?",
+    "badge": "+10 AÑOS EN LOS MEDIOS",
+    "description": "Comunicóloga y reportera originaria de Salina Cruz, con más de 10 años de trayectoria en radio y medios digitales locales del Istmo de Tehuantepec. Una anfitriona cálida, cercana y con la sensibilidad periodística para guiar la charla y proyectar la mejor versión de su historia."
+  },
+  "porqueMaleni": {
+    "tag": "ALCANCE Y CONEXIÓN REAL",
+    "facebookPageTitle": "Maleni Ruiz Noticias",
+    "facebookPageUrl": "https://www.facebook.com/maleniruiznoticias",
+    "metricas": [
+      {
+        "icono": "seguidores",
+        "valor": "+50,000",
+        "etiqueta": "Seguidores reales y activos en comunidad. Perfil con credibilidad."
+      },
+      {
+        "icono": "visualizaciones",
+        "valor": "+5.8 Millones",
+        "etiqueta": "Visualizaciones orgánicas acumuladas en la región en lo que va del año 2026."
+      },
+      {
+        "icono": "espectadores",
+        "valor": "+850 Mil",
+        "etiqueta": "Espectadores únicos alcanzados en lo que va del año 2026."
+      },
+      {
+        "icono": "electorado",
+        "valor": "Público Votante",
+        "etiqueta": "88.2% en edad electoral (54.2% mujeres y 45.8% hombres) en municipios del Istmo."
+      }
+    ]
+  },
+  "paquete": {
+    "tag": "PAQUETE PODCAST",
+    "title": "Comparta su historia. Nosotros hacemos el resto.",
+    "subtitle": "Video, fotografía, iluminación, locación y postproducción profesional para posicionar su trayectoria o proyecto.",
+    "bgImage": "/assets/images/maleniruiz/maleniruiz-encampo2.jpg",
+    "bgAlt": "Maleni Ruiz en cobertura periodística",
+    "showcaseImage": "/assets/images/maleniruiz/estudio.jpg",
+    "showcaseAlt": "Estudio de grabación de podcast YAGA.HAUS en Tehuantepec",
+    "showcaseCaption": "Estudio de grabación — YAGA.HAUS",
+    "items": [
+      {
+        "icono": "microfono",
+        "titulo": "Episodio largo (+30 min)",
+        "descripcion": "Máster de la entrevista en estudio, enriquecido con fotografías y material B-roll de su trabajo o trayectoria."
+      },
+      {
+        "icono": "shorts",
+        "titulo": "Clips cortos",
+        "descripcion": "Cortes dinámicos para redes sociales diseñados como embudo para llevar audiencia al episodio completo."
+      },
+      {
+        "icono": "difusion",
+        "titulo": "Difusión cruzada",
+        "descripcion": "Estreno en Maleni Ruiz Noticias de forma colaborativa con sus redes sociales y entrega de archivos finales."
+      },
+      {
+        "icono": "camara",
+        "titulo": "Galería fotográfica",
+        "descripcion": "Sesión de retratos durante su grabación, listos para boletines de prensa y comunicación."
+      },
+      {
+        "icono": "locacion",
+        "titulo": "Cápsula en locación (opcional)",
+        "descripcion": "Grabación breve en su oficina, negocio o entorno cotidiano para humanizar su perfil."
+      },
+      {
+        "icono": "estudio",
+        "titulo": "Estudio propio en Tehuantepec",
+        "descripcion": "Espacio privado, climatizado y con sala de espera, a escasos metros de la carretera."
+      }
+    ],
+    "ctaTitle": "¡Agende hoy mismo!",
+    "ctaText": "¡Cotice vía WhatsApp!",
+    "whatsappLink": "https://wa.me/529711314894?text=Hola%2C%20me%20interesa%20cotizar%20y%20agendar%20una%20entrevista%20en%20Cu%C3%A9ntale%20a%20Maleni%20Podcast"
+  }
+}

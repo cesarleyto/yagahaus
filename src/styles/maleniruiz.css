@@ -1,0 +1,1000 @@
+/* ==========================================================================
+   PLANTILLA MEDIA KIT & PODCAST - MALENI RUIZ (maleniruiz.css)
+   Paleta: #8E6590 (Claro) | #2A2149 (Oscuro) | #0F0D16 (Más Oscuro) | #FFFFFF
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+  --color-claro: #8E6590;
+  --color-claro-rgb: 142, 101, 144;
+  --color-oscuro: #2A2149;
+  --color-oscuro-rgb: 42, 33, 73;
+  --color-mas-oscuro: #0F0D16;
+  --color-mas-oscuro-rgb: 15, 13, 22;
+  --color-blanco: #FFFFFF;
+  --color-texto-suave: rgba(255, 255, 255, 0.88);
+
+  --font-main: 'Montserrat', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --radius-capsule: 9999px;
+  --radius-card: 24px;
+}
+
+/* ==========================================================================
+   RESET Y BASE GLOBAL
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-mas-oscuro);
+  color: var(--color-blanco);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2 {
+  font-family: var(--font-mono);
+  color: var(--color-blanco);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h3, h4 {
+  font-family: var(--font-main);
+  color: var(--color-blanco);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* Botón Principal */
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: linear-gradient(135deg, var(--color-claro) 0%, #a57aa7 100%);
+  color: var(--color-blanco);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2.2rem;
+  border-radius: var(--radius-capsule);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(var(--color-mas-oscuro-rgb), 0.55);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.3s ease,
+              filter 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.btn-principal:hover,
+.btn-principal:active {
+  transform: scale(1.06);
+  box-shadow: 0 14px 36px rgba(var(--color-claro-rgb), 0.55);
+  border-color: var(--color-blanco);
+  filter: brightness(1.08);
+}
+
+.btn-principal svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.tag-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(var(--color-claro-rgb), 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--color-blanco);
+  padding: 6px 15px;
+  border-radius: var(--radius-capsule);
+  display: inline-block;
+  margin-bottom: 1rem;
+  letter-spacing: 0.6px;
+  width: fit-content;
+}
+
+/* ==========================================================================
+1. NAVBAR FLOTANTE
+   ========================================================================== */
+.navbar-wrapper {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0 20px;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar-capsule {
+  width: 100%;
+  max-width: 1100px;
+  pointer-events: auto;
+  background: linear-gradient(90deg, rgba(42, 33, 73, 0.92) 0%, rgba(142, 101, 144, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-capsule);
+  box-shadow: 0 12px 32px rgba(var(--color-mas-oscuro-rgb), 0.5);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.navbar-wrapper.scrolled {
+  justify-content: flex-start;
+}
+
+.navbar-wrapper.scrolled .navbar-capsule {
+  width: fit-content;
+  padding: 8px 14px 8px 18px;
+  gap: 12px;
+}
+
+.navbar-wrapper.scrolled .nav-links-desktop {
+  display: none;
+}
+
+.navbar-wrapper.scrolled .hamburger-btn {
+  display: flex;
+}
+
+.nav-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.35s ease;
+}
+
+.nav-logo-link img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.nav-logo-link:hover,
+.nav-logo-link:active {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.75));
+}
+
+.nav-links-desktop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-item-link {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-blanco);
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: var(--radius-capsule);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-block;
+}
+
+.nav-item-link:hover {
+  color: var(--color-mas-oscuro);
+  background-color: var(--color-blanco);
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.65);
+}
+
+.hamburger-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--color-blanco);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.hamburger-btn:hover,
+.hamburger-btn:active {
+  background: var(--color-blanco);
+  color: var(--color-mas-oscuro);
+  transform: scale(1.08);
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 90px;
+  left: 20px;
+  width: 260px;
+  max-width: calc(100% - 40px);
+  background: linear-gradient(155deg, var(--color-oscuro) 0%, var(--color-claro) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(var(--color-mas-oscuro-rgb), 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-15px) scale(0.96);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mobile-drawer.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.mobile-drawer a {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--color-blanco);
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: all 0.25s ease;
+}
+
+.mobile-drawer a:hover,
+.mobile-drawer a:active {
+  background: var(--color-blanco);
+  color: var(--color-mas-oscuro);
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   SECCIONES GENERALES
+   ========================================================================== */
+.seccion {
+  padding: 90px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contenedor {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.seccion-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 48px;
+}
+
+.seccion-header h2 {
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   BLOQUE 1: HERO PORTADA
+   ========================================================================== */
+.hero-maleni {
+  position: relative;
+  min-height: 94vh;
+  padding: 120px 20px 0;
+  background: linear-gradient(180deg, var(--color-oscuro) 0%, var(--color-claro) 100%);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.hero-maleni-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-areas: "portrait content";
+  gap: 28px;
+  align-items: center;
+  width: 100%;
+}
+
+/* Columna Izquierda (Desktop): Foto recortada WebP ampliada */
+.hero-maleni-portrait {
+  grid-area: portrait;
+  align-self: end;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100%;
+  z-index: 2;
+}
+
+.hero-portrait-cutout {
+  display: block;
+  width: 120%;
+  max-width: 710px;
+  max-height: 92vh;
+  margin-bottom: -18px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 20px 40px rgba(var(--color-mas-oscuro-rgb), 0.55));
+  transform-origin: bottom center;
+  transition: transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              filter 0.55s ease;
+}
+
+.hero-portrait-cutout:hover {
+  transform: scale(1.035) translateY(-4px);
+  filter: drop-shadow(0 26px 52px rgba(var(--color-mas-oscuro-rgb), 0.78));
+}
+
+/* Columna Derecha (Desktop): Logo cabecera + descripción + botón CENTRADOS */
+.hero-maleni-content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 95px;
+  z-index: 3;
+}
+
+.hero-cabecera-logo {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+  margin: 0 auto 24px;
+  filter: drop-shadow(0 12px 24px rgba(var(--color-mas-oscuro-rgb), 0.4));
+  transition: transform 0.4s ease;
+}
+
+.hero-cabecera-logo:hover {
+  transform: scale(1.03);
+}
+
+.hero-maleni-desc {
+  font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+  color: var(--color-blanco);
+  line-height: 1.75;
+  margin: 0 auto 32px;
+  max-width: 500px;
+}
+
+/* Sello Producido por YAGA.HAUS: totalmente transparente, doble de grande y encima */
+.hero-producer-badge {
+  position: absolute;
+  right: 26px;
+  bottom: 22px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              filter 0.35s ease;
+}
+
+.hero-producer-badge img {
+  height: 54px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(var(--color-mas-oscuro-rgb), 0.65));
+}
+
+.hero-producer-badge:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.65));
+}
+
+/* ==========================================================================
+   BLOQUE 2: ¿QUIÉN ES MALENI?
+   ========================================================================== */
+.quien-es-section {
+  position: relative;
+  min-height: 84vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 90px 20px 36px;
+  overflow: hidden;
+  background-color: var(--color-mas-oscuro);
+}
+
+.quien-es-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  z-index: 0;
+  transition: transform 0.9s cubic-bezier(0.165, 0.84, 0.44, 1),
+              filter 0.6s ease;
+}
+
+.quien-es-section:hover .quien-es-bg {
+  transform: scale(1.045);
+  filter: brightness(1.05);
+}
+
+.quien-es-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 13, 22, 0) 0%,
+    rgba(15, 13, 22, 0) 46%,
+    rgba(15, 13, 22, 0.78) 64%,
+    rgba(15, 13, 22, 0.96) 84%,
+    #0F0D16 100%
+  );
+}
+
+.quien-es-inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 24vh;
+  display: flex;
+  justify-content: center;
+}
+
+.quien-es-card {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quien-es-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.quien-es-header-row .tag-mono {
+  margin-bottom: 0;
+}
+
+.experience-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--color-oscuro);
+  border: 1px solid var(--color-claro);
+  color: var(--color-blanco);
+  padding: 6px 14px;
+  border-radius: var(--radius-capsule);
+}
+
+.quien-es-card h2 {
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  margin-bottom: 16px;
+}
+
+.quien-es-card p {
+  font-size: clamp(1.04rem, 1.5vw, 1.18rem);
+  color: var(--color-texto-suave);
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   BLOQUE 3: ALCANCE Y CONEXIÓN REAL (FLUJO CONTINUO CON BLOQUE 2)
+   ========================================================================== */
+.porque-maleni-section {
+  background: linear-gradient(180deg, var(--color-mas-oscuro) 0%, var(--color-oscuro) 100%);
+  padding-top: 20px;
+}
+
+.porque-maleni-header {
+  margin: 0 auto 28px;
+}
+
+.porque-maleni-header .tag-mono {
+  margin-bottom: 0;
+}
+
+.metricas-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.metrica-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: rgba(var(--color-mas-oscuro-rgb), 0.55);
+  border: 1.5px solid rgba(var(--color-claro-rgb), 0.45);
+  border-radius: var(--radius-card);
+  padding: 30px 28px;
+  color: var(--color-blanco);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 34px rgba(var(--color-mas-oscuro-rgb), 0.4);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease,
+              background-color 0.35s ease;
+}
+
+.metrica-card:hover {
+  transform: translateY(-7px) scale(1.02);
+  background: rgba(var(--color-claro-rgb), 0.24);
+  border-color: var(--color-blanco);
+  box-shadow: 0 20px 44px rgba(var(--color-mas-oscuro-rgb), 0.65);
+}
+
+.metrica-icon-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--color-oscuro) 0%, var(--color-claro) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--color-blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(var(--color-mas-oscuro-rgb), 0.45);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.metrica-card:hover .metrica-icon-box {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.metrica-icon-box svg {
+  width: 30px;
+  height: 30px;
+}
+
+.metrica-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metrica-valor {
+  font-family: var(--font-mono);
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-blanco);
+  line-height: 1.2;
+}
+
+.metrica-etiqueta {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+  line-height: 1.5;
+}
+
+.porque-fb-cta {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.fb-page-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border-radius: var(--radius-capsule);
+  background: rgba(var(--color-mas-oscuro-rgb), 0.65);
+  border: 1.5px solid rgba(var(--color-claro-rgb), 0.65);
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 12px 30px rgba(var(--color-mas-oscuro-rgb), 0.45);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              background-color 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.fb-page-pill svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.fb-page-pill:hover,
+.fb-page-pill:active {
+  transform: translateY(-4px) scale(1.05);
+  background: linear-gradient(135deg, var(--color-claro) 0%, #a57aa7 100%);
+  border-color: var(--color-blanco);
+  box-shadow: 0 16px 38px rgba(var(--color-claro-rgb), 0.55);
+}
+
+/* ==========================================================================
+   BLOQUE 4: PAQUETE PODCAST
+   Portada: maleniruiz-encampo2.jpg | Cuerpo: 6 módulos + CTA + estudio.jpg
+   ========================================================================== */
+.paquete-wrapper {
+  background-color: var(--color-mas-oscuro);
+  color: var(--color-blanco);
+}
+
+.paquete-hero-banner {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 90px 20px 60px;
+  overflow: hidden;
+  background-color: var(--color-mas-oscuro);
+}
+
+.paquete-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  z-index: 0;
+  transition: transform 0.9s cubic-bezier(0.165, 0.84, 0.44, 1),
+              filter 0.6s ease;
+}
+
+.paquete-hero-banner:hover .paquete-hero-bg {
+  transform: scale(1.045);
+  filter: brightness(1.05);
+}
+
+.paquete-hero-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 13, 22, 0) 0%,
+    rgba(15, 13, 22, 0) 44%,
+    rgba(15, 13, 22, 0.78) 64%,
+    rgba(15, 13, 22, 0.96) 84%,
+    #0F0D16 100%
+  );
+}
+
+.paquete-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 22vh;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.paquete-hero-inner h2 {
+  font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+  margin-bottom: 14px;
+}
+
+.paquete-hero-inner p {
+  font-size: clamp(1.04rem, 1.5vw, 1.18rem);
+  color: var(--color-texto-suave);
+  line-height: 1.75;
+}
+
+/* Parte B: Fondo sólido con los 6 entregables + CTA + Foto Estudio */
+.paquete-solid-body {
+  background-color: var(--color-mas-oscuro);
+  padding: 40px 20px 95px;
+}
+
+.paquete-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 54px;
+}
+
+.paquete-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: rgba(var(--color-oscuro-rgb), 0.55);
+  border: 1.5px solid rgba(var(--color-claro-rgb), 0.45);
+  border-radius: var(--radius-card);
+  padding: 26px 24px;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              border-color 0.35s ease,
+              background-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.paquete-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-blanco);
+  background: rgba(var(--color-claro-rgb), 0.25);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+}
+
+.paquete-card-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-claro) 0%, var(--color-oscuro) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--color-blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.paquete-card:hover .paquete-card-icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.paquete-card-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.paquete-card-body h3 {
+  font-size: 1.14rem;
+  color: var(--color-blanco);
+  margin-bottom: 6px;
+}
+
+.paquete-card-body p {
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+  line-height: 1.6;
+}
+
+.paquete-cta-footer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.paquete-cta-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-blanco);
+}
+
+/* Foto del estudio incrustada después del botón de WhatsApp */
+.estudio-showcase {
+  max-width: 860px;
+  margin: 54px auto 0;
+}
+
+.estudio-showcase-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 2px solid rgba(var(--color-claro-rgb), 0.6);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72);
+}
+
+.estudio-showcase-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.estudio-showcase-frame:hover img {
+  transform: scale(1.04);
+}
+
+.estudio-showcase-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  background: rgba(var(--color-mas-oscuro-rgb), 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--color-blanco);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-capsule);
+}
+
+/* ==========================================================================
+5. FOOTER (MALENI NOTICIAS x2 + LOGO YAGA.HAUS DEL NAVBAR)
+   ========================================================================== */
+.footer-maleni {
+  background-color: var(--color-mas-oscuro);
+  border-top: 1px solid rgba(var(--color-claro-rgb), 0.3);
+  padding: 52px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 44px;
+}
+
+.footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 18px;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              filter 0.35s ease,
+              background-color 0.35s ease;
+}
+
+.footer-logo-maleni img {
+  height: 92px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo-yaga img {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo-link:hover,
+.footer-logo-link:active {
+  transform: scale(1.1) translateY(-3px);
+  background: rgba(var(--color-claro-rgb), 0.16);
+  filter: drop-shadow(0 0 16px rgba(var(--color-claro-rgb), 0.9));
+}
+
+/* ==========================================================================
+   RESPONSIVE (MÓVIL)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .nav-links-desktop {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .navbar-wrapper {
+    justify-content: flex-start;
+  }
+
+  .navbar-capsule {
+    width: fit-content;
+    margin: 0;
+    padding: 8px 14px 8px 18px;
+    gap: 12px;
+  }
+
+  /* Hero en móvil: primero logo+texto+CTA centrado arriba, retrato WebP más grande abajo */
+  .hero-maleni {
+    min-height: auto;
+    padding: 112px 16px 0;
+  }
+
+  .hero-maleni-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "portrait";
+    gap: 12px;
+  }
+
+  .hero-maleni-content {
+    padding-bottom: 0;
+  }
+
+  .hero-cabecera-logo {
+    max-width: 300px;
+  }
+
+  .hero-portrait-cutout {
+    width: 126%;
+    max-width: 520px;
+    max-height: 70vh;
+    margin-bottom: -18px;
+  }
+
+  .hero-producer-badge {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .hero-producer-badge img {
+    height: 44px;
+  }
+
+  .quien-es-section {
+    min-height: 74vh;
+    padding: 70px 20px 28px;
+  }
+
+  .porque-maleni-section {
+    padding-top: 16px;
+  }
+
+  .paquete-hero-banner {
+    min-height: 74vh;
+    padding: 70px 20px 55px;
+  }
+
+  .quien-es-inner,
+  .paquete-hero-inner {
+    padding-top: 26vh;
+  }
+
+  .metricas-grid-2x2,
+  .paquete-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrica-card {
+    padding: 24px 20px;
+  }
+
+  .estudio-showcase {
+    margin-top: 40px;
+  }
+
+  .footer-maleni {
+    gap: 28px;
+  }
+
+  .footer-logo-maleni img {
+    height: 76px;
+  }
+
+  .footer-logo-yaga img {
+    height: 48px;
+  }
+}

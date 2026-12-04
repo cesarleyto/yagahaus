@@ -1,0 +1,369 @@
+---
+import content from '../data/maleniruiz.json';
+import '../styles/maleniruiz.css';
+
+const faviconSrc = content.seo?.favicon || '/assets/favicon.ico';
+const navLogoSrc = content.brand?.navLogo || '/assets/logo/logo.svg';
+const navLogoAlt = content.brand?.name || 'Cuéntale a Maleni';
+const footerYagaLogo = content.brand?.footerYagaLogo || '/assets/logo/logo.svg';
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{content.seo.title}</title>
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:title" content={content.seo.title}>
+  <meta property="og:description" content={content.seo.description}>
+  <meta property="og:image" content={content.seo.ogImage}>
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href={faviconSrc}>
+</head>
+<body>
+
+  <!-- 1. NAVBAR FLOTANTE -->
+  <div class="navbar-wrapper" id="navbarWrapper">
+    <nav class="navbar-capsule" aria-label="Navegación principal">
+      <a href="#inicio" class="nav-logo-link" title={navLogoAlt}>
+        <img src={navLogoSrc} alt={navLogoAlt}>
+      </a>
+
+      <ul class="nav-links-desktop">
+        {content.nav.map((item: any) => (
+          <li><a href={item.href} class="nav-item-link">{item.label}</a></li>
+        ))}
+      </ul>
+
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Menú Desplegable Móvil -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    {content.nav.map((item: any) => (
+      <a href={item.href} class="mobile-nav-link">{item.label}</a>
+    ))}
+  </div>
+
+  <!-- BLOQUE 1: HERO PORTADA -->
+  <header id="inicio" class="hero-maleni">
+    <div class="contenedor hero-maleni-grid">
+      <!-- Retrato recortado pegado abajo (Izquierda en desktop, abajo en móvil) -->
+      <div class="hero-maleni-portrait">
+        <img
+          src={content.hero.portraitImage}
+          alt={content.hero.portraitAlt}
+          class="hero-portrait-cutout"
+        />
+      </div>
+
+      <!-- Logo cabecera + descripción + CTA (Centrados en desktop y en móvil) -->
+      <div class="hero-maleni-content">
+        <img
+          src={content.hero.logoImage}
+          alt={content.hero.logoAlt}
+          class="hero-cabecera-logo"
+        />
+        <p class="hero-maleni-desc">{content.hero.description}</p>
+
+        {content.hero.buttonText && (
+          <a href={content.hero.buttonLink || '#paquete'} class="btn-principal">
+            <span>{content.hero.buttonText}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Sello Producido por YAGA.HAUS transparente y al doble de tamaño -->
+    <a
+      href={content.brand.producerUrl}
+      target="_blank"
+      rel="noopener"
+      class="hero-producer-badge"
+      title={content.brand.producerAlt}
+    >
+      <img src={content.brand.producerLogo} alt={content.brand.producerAlt} />
+    </a>
+  </header>
+
+  <!-- BLOQUE 2: ¿QUIÉN ES MALENI? -->
+  <section id="quien-es" class="quien-es-section">
+    <img
+      src={content.quienEs.bgImage}
+      alt={content.quienEs.bgAlt}
+      class="quien-es-bg"
+      loading="lazy"
+    />
+    <div class="quien-es-gradient" aria-hidden="true"></div>
+
+    <div class="contenedor quien-es-inner">
+      <div class="quien-es-card">
+        <div class="quien-es-header-row">
+          {content.quienEs.tag && <span class="tag-mono">{content.quienEs.tag}</span>}
+          {content.quienEs.badge && <span class="experience-pill">{content.quienEs.badge}</span>}
+        </div>
+        <h2>{content.quienEs.title}</h2>
+        <p>{content.quienEs.description}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3: ALCANCE Y CONEXIÓN REAL (CONTINUIDAD DIRECTA DESDE QUIÉN ES MALENI) -->
+  <section id="porque-maleni" class="seccion porque-maleni-section">
+    <div class="contenedor">
+      {content.porqueMaleni.tag && (
+        <div class="seccion-header porque-maleni-header">
+          <span class="tag-mono">{content.porqueMaleni.tag}</span>
+        </div>
+      )}
+
+      <div class="metricas-grid-2x2">
+        {content.porqueMaleni.metricas.map((metrica: any) => (
+          <article class="metrica-card">
+            <div class="metrica-icon-box" aria-hidden="true">
+              {metrica.icono === 'seguidores' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              )}
+              {metrica.icono === 'visualizaciones' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              )}
+              {metrica.icono === 'espectadores' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              )}
+              {metrica.icono === 'electorado' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6"></path>
+                  <path d="M2 10l4-6h12l4 6"></path>
+                  <line x1="8" y1="10" x2="16" y2="10"></line>
+                  <polyline points="9 14 11 16 15 12"></polyline>
+                </svg>
+              )}
+            </div>
+
+            <div class="metrica-info">
+              <div class="metrica-valor">{metrica.valor}</div>
+              <div class="metrica-etiqueta">{metrica.etiqueta}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Enlace centrado a Maleni Ruiz Noticias -->
+      {content.porqueMaleni.facebookPageUrl && (
+        <div class="porque-fb-cta">
+          <a
+            href={content.porqueMaleni.facebookPageUrl}
+            target="_blank"
+            rel="noopener"
+            class="fb-page-pill"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+            <span>{content.porqueMaleni.facebookPageTitle}</span>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- BLOQUE 4: PAQUETE PODCAST (PORTADA EN CAMPO 2 + 6 MÓDULOS + WHATSAPP + ESTUDIO.JPG) -->
+  <section id="paquete" class="paquete-wrapper">
+    <!-- Parte A: Imagen maleniruiz-encampo2.jpg al 100% con degradado inferior -->
+    <div class="paquete-hero-banner">
+      <img
+        src={content.paquete.bgImage}
+        alt={content.paquete.bgAlt}
+        class="paquete-hero-bg"
+        loading="lazy"
+      />
+      <div class="paquete-hero-gradient" aria-hidden="true"></div>
+
+      <div class="contenedor paquete-hero-inner">
+        {content.paquete.tag && <span class="tag-mono">{content.paquete.tag}</span>}
+        <h2>{content.paquete.title}</h2>
+        {content.paquete.subtitle && <p>{content.paquete.subtitle}</p>}
+      </div>
+    </div>
+
+    <!-- Parte B: Fondo sólido con los 6 entregables, CTA WhatsApp y foto del estudio al cierre -->
+    <div class="paquete-solid-body">
+      <div class="contenedor">
+        <div class="paquete-grid">
+          {content.paquete.items.map((item: any) => (
+            <article class="paquete-card">
+              <div class="paquete-card-icon" aria-hidden="true">
+                {item.icono === 'microfono' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                )}
+                {item.icono === 'shorts' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                  </svg>
+                )}
+                {item.icono === 'difusion' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                )}
+                {item.icono === 'camara' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                )}
+                {item.icono === 'locacion' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                )}
+                {item.icono === 'estudio' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                )}
+              </div>
+
+              <div class="paquete-card-body">
+                <h3>{item.titulo}</h3>
+                <p>{item.descripcion}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Llamado a la acción final con símbolos de admiración -->
+        {content.paquete.whatsappLink && (
+          <div class="paquete-cta-footer">
+            {content.paquete.ctaTitle && (
+              <h3 class="paquete-cta-title">{content.paquete.ctaTitle}</h3>
+            )}
+            <a href={content.paquete.whatsappLink} target="_blank" rel="noopener" class="btn-principal">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>{content.paquete.ctaText || '¡Cotiza vía WhatsApp!'}</span>
+            </a>
+          </div>
+        )}
+
+        <!-- Fotografía del estudio incrustada después del CTA antes de terminar el bloque -->
+        {content.paquete.showcaseImage && (
+          <div class="estudio-showcase">
+            <div class="estudio-showcase-frame">
+              <img
+                src={content.paquete.showcaseImage}
+                alt={content.paquete.showcaseAlt}
+                loading="lazy"
+              />
+              {content.paquete.showcaseCaption && (
+                <span class="estudio-showcase-caption">{content.paquete.showcaseCaption}</span>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FOOTER (MALENI NOTICIAS x2 + LOGO YAGA.HAUS DEL NAVBAR) -->
+  <footer class="footer-maleni">
+    <a
+      href={content.brand.maleniNoticiasUrl}
+      target="_blank"
+      rel="noopener"
+      class="footer-logo-link footer-logo-maleni"
+      title={content.brand.maleniNoticiasAlt}
+    >
+      <img src={content.brand.maleniNoticiasLogo} alt={content.brand.maleniNoticiasAlt} />
+    </a>
+
+    <a
+      href={content.brand.producerUrl}
+      target="_blank"
+      rel="noopener"
+      class="footer-logo-link footer-logo-yaga"
+      title={content.brand.producerAlt}
+    >
+      <img src={footerYagaLogo} alt={content.brand.producerAlt} />
+    </a>
+  </footer>
+
+  <!-- SCRIPTS DE INTERACCIÓN -->
+  <script>
+    const navbarWrapper = document.getElementById('navbarWrapper');
+    const heroSection = document.getElementById('inicio');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    const handleNavbarScroll = () => {
+      const triggerPoint = heroSection
+        ? Math.max(90, heroSection.offsetHeight * 0.28)
+        : 90;
+
+      if (window.scrollY > triggerPoint) {
+        navbarWrapper?.classList.add('scrolled');
+      } else {
+        navbarWrapper?.classList.remove('scrolled');
+        if (window.innerWidth > 860) {
+          mobileDrawer?.classList.remove('open');
+          hamburgerBtn?.setAttribute('aria-expanded', 'false');
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+    handleNavbarScroll();
+
+    hamburgerBtn?.addEventListener('click', () => {
+      const isOpen = mobileDrawer?.classList.toggle('open');
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer?.classList.remove('open');
+        hamburgerBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+</body>
+</html>
