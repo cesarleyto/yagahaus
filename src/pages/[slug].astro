@@ -23,10 +23,22 @@ function getEmbedData(video: { plataforma: string; url: string; formato?: 'horiz
 
   if (plataforma === 'youtube') {
     const isShort = url.includes('/shorts/');
-    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
-    const id = match ? match[1] : '';
+    const videoMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+    const listMatch = url.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+    const id = videoMatch ? videoMatch[1] : '';
+    const listId = listMatch ? listMatch[1] : '';
+
+    let embedUrl = url;
+    if (id && listId) {
+      embedUrl = `https://www.youtube.com/embed/${id}?list=${listId}`;
+    } else if (listId) {
+      embedUrl = `https://www.youtube.com/embed/videoseries?list=${listId}`;
+    } else if (id) {
+      embedUrl = `https://www.youtube.com/embed/${id}`;
+    }
+
     return {
-      src: id ? `https://www.youtube.com/embed/${id}` : url,
+      src: embedUrl,
       aspect: formato || (isShort ? 'vertical' : 'horizontal'),
     };
   }
