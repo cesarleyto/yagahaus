@@ -1,7 +1,8 @@
 {
+  "slug": "yagacut",
   "nombre": "YAGACUT",
   "avatar": "/assets/biolinks/yagacut.jpg",
-  "bio": "✨ Diseño y fabricación a medida en madera, MDF, acrílico, aluminio compuesto y más.\n⚡ Corte CNC Router y grabado láser en #Tehuantepec, #SalinaCruz y todo el #Istmo.",
+  "bio": "✨ Diseño y fabricación a medida en madera, MDF, acrílico, aluminio compuesto y más. Corte CNC Router y grabado láser en #Tehuantepec, #SalinaCruz y todo el #Istmo.",
   "tema": {
     "fondoPrincipal": "#050505",
     "fondoTarjeta": "#0f0f0f",
@@ -29,20 +30,21 @@
       "url": "https://facebook.com/yagacut"
     }
   ],
-  "enlacesExtra": [
+  "contenido": [
     {
+      "tipo": "enlace",
       "titulo": "Cotizar proyecto por WhatsApp",
       "url": "https://wa.me/529711035995?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto"
-    }
-  ],
-  "videos": [
+    },
     {
+      "tipo": "video",
       "plataforma": "facebook",
       "titulo": "Proyectos y acabados • YAGACUT",
       "url": "https://www.facebook.com/reel/656093092806221",
       "formato": "vertical"
     },
     {
+      "tipo": "video",
       "plataforma": "facebook",
       "titulo": "Corte CNC & Grabado Láser en acción",
       "url": "https://www.facebook.com/reel/2569784763180297",

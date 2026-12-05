@@ -6,6 +6,7 @@ const paginas = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/paginas" }),
   schema: z.object({
     title: z.string().optional().default("Sin título"),
+    slug: z.string().optional(),
     description: z.string().optional().default(""),
     pubDate: z.coerce.date().optional(),
     heroImage: z.string().optional(),
@@ -27,53 +28,85 @@ const blog = defineCollection({
 const biolinks = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/biolinks" }),
   schema: z.object({
+    slug: z.string().optional(),
     nombre: z.string(),
     avatar: z.string(),
     bio: z.string(),
     tema: z.object({
-      fondoPrincipal: z.string().default('#080b12'),
-      fondoTarjeta: z.string().default('#0d121d'),
-      overlayOpacidad: z.number().min(0).max(1).default(0.6),
+      fondoPrincipal: z.string().default('#050505'),
+      fondoTarjeta: z.string().default('#0f0f0f'),
+      overlayOpacidad: z.number().min(0).max(1).default(0.65),
       textoPrincipal: z.string().default('#ffffff'),
-      textoSecundario: z.string().default('#cbd5e1'),
-      acento: z.string().default('#38bdf8'),
-      gradienteInicio: z.string().default('#0f172a'),
-      gradienteFin: z.string().default('#1e293b'),
+      textoSecundario: z.string().default('#d4d4d8'),
+      acento: z.string().default('#39ff14'),
+      gradienteInicio: z.string().default('#000000'),
+      gradienteFin: z.string().default('#18181b'),
     }),
-    redes: z.array(
-      z.object({
-        plataforma: z.enum([
-          'instagram',
-          'tiktok',
-          'facebook',
-          'youtube',
-          'x',
-          'spotify',
-          'apple',
-          'amazon',
-          'snapchat',
-          'whatsapp',
-          'threads',
-          'linkedin',
-        ]),
-        titulo: z.string(),
-        url: z.string().url(),
-      })
-    ).default([]),
-    enlacesExtra: z.array(
-      z.object({
-        titulo: z.string(),
-        url: z.string().url(),
-      })
-    ).default([]),
-    videos: z.array(
-      z.object({
-        plataforma: z.enum(['youtube', 'tiktok', 'instagram', 'facebook']),
-        titulo: z.string().optional(),
-        url: z.string().url(),
-        formato: z.enum(['horizontal', 'vertical']).optional(),
-      })
-    ).default([]),
+    redes: z
+      .array(
+        z.object({
+          plataforma: z.enum([
+            'instagram',
+            'tiktok',
+            'facebook',
+            'youtube',
+            'x',
+            'spotify',
+            'apple',
+            'amazon',
+            'snapchat',
+            'whatsapp',
+            'threads',
+            'linkedin',
+          ]),
+          titulo: z.string(),
+          url: z.string(),
+        })
+      )
+      .default([]),
+    contenido: z
+      .array(
+        z.discriminatedUnion('tipo', [
+          z.object({
+            tipo: z.literal('musica'),
+            plataforma: z.enum(['spotify', 'apple', 'amazon']),
+            titulo: z.string(),
+            url: z.string(),
+          }),
+          z.object({
+            tipo: z.literal('enlace'),
+            titulo: z.string(),
+            url: z.string(),
+          }),
+          z.object({
+            tipo: z.literal('video'),
+            plataforma: z.enum(['youtube', 'tiktok', 'instagram', 'facebook']),
+            titulo: z.string().optional(),
+            url: z.string(),
+            formato: z.enum(['horizontal', 'vertical']).optional(),
+          }),
+        ])
+      )
+      .optional(),
+    // Retrocompatibilidad con JSONs anteriores (yagacut.json, ejemplo.json)
+    enlacesExtra: z
+      .array(
+        z.object({
+          titulo: z.string(),
+          url: z.string(),
+        })
+      )
+      .default([]),
+    videos: z
+      .array(
+        z.object({
+          plataforma: z.enum(['youtube', 'tiktok', 'instagram', 'facebook']),
+          titulo: z.string().optional(),
+          url: z.string(),
+          formato: z.enum(['horizontal', 'vertical']).optional(),
+        })
+      )
+      .default([]),
   }),
 });
 

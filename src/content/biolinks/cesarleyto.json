@@ -15,11 +15,6 @@
   },
   "redes": [
     {
-      "plataforma": "spotify",
-      "titulo": "Spotify • Escucha mi música",
-      "url": "https://open.spotify.com/intl-es/artist/765m7IqSuVEYCCObgNBC6o"
-    },
-    {
       "plataforma": "instagram",
       "titulo": "Instagram • @cesarleyto",
       "url": "https://instagram.com/cesarleyto"
@@ -45,14 +40,20 @@
       "url": "https://x.com/cesarleyto"
     }
   ],
-  "enlacesExtra": [
+  "contenido": [
     {
+      "tipo": "musica",
+      "plataforma": "spotify",
+      "titulo": "Spotify • Escucha mi música",
+      "url": "https://open.spotify.com/intl-es/artist/765m7IqSuVEYCCObgNBC6o"
+    },
+    {
+      "tipo": "enlace",
       "titulo": "Taller YAGACUT • Diseño y Corte CNC / Láser",
       "url": "https://yaga.haus/@yagacut"
-    }
-  ],
-  "videos": [
+    },
     {
+      "tipo": "video",
       "plataforma": "youtube",
       "titulo": "Playlist Oficial • César Leyto",
       "url": "https://www.youtube.com/watch?v=ZEVpQa1SUzo&list=PLUJmm0pHWvpJ3V6IOJzGIZKCkrhiVPsOL&index=1",

@@ -493,7 +493,7 @@ collections:
         widget: "string"
         required: false
         pattern: ['^[a-z0-9-]+$', "Solo minúsculas, números y guiones. NO escribas el símbolo @."]
-        hint: "Escribe solo el nombre (ej: yagacut o cliente1). El sistema agregará el @ automáticamente para que la URL sea yaga.haus/@yagacut"
+        hint: "Escribe solo el nombre (ej: yagacut o cesarleyto). El sistema agregará el @ automáticamente."
       - { label: "Nombre del Perfil / Marca", name: "nombre", widget: "string" }
       - { label: "Foto de Perfil (Cuadrada 1:1)", name: "avatar", widget: "image" }
       - { label: "Descripción / Biografía", name: "bio", widget: "text" }
@@ -501,7 +501,7 @@ collections:
       - label: "🎨 Paleta de Colores y Estilo"
         name: "tema"
         widget: "object"
-        collapsed: false
+        collapsed: true
         fields:
           - { label: "Color de Fondo Principal", name: "fondoPrincipal", widget: "color", allowInput: true, default: "#050505" }
           - { label: "Color de Fondo de Tarjeta", name: "fondoTarjeta", widget: "color", allowInput: true, default: "#0f0f0f" }
@@ -512,13 +512,13 @@ collections:
           - { label: "Degradado Fondo — Inicio", name: "gradienteInicio", widget: "color", allowInput: true, default: "#000000" }
           - { label: "Degradado Fondo — Fin", name: "gradienteFin", widget: "color", allowInput: true, default: "#18181b" }
 
-      - label: "📱 Redes Sociales y Plataformas"
+      - label: "👤 Redes Sociales Personales (Fila de íconos debajo de la Bio — Arrastra para ordenar)"
         name: "redes"
         widget: "list"
         required: false
-        summary: "{{fields.titulo}} ({{fields.plataforma}})"
+        summary: "{{fields.plataforma}} — {{fields.titulo}}"
         fields:
-          - label: "Plataforma"
+          - label: "Red Social"
             name: "plataforma"
             widget: "select"
             options:
@@ -527,48 +527,61 @@ collections:
               - { label: "Facebook", value: "facebook" }
               - { label: "YouTube", value: "youtube" }
               - { label: "X (Twitter)", value: "x" }
-              - { label: "Spotify", value: "spotify" }
-              - { label: "Apple Music", value: "apple" }
-              - { label: "Amazon Music", value: "amazon" }
-              - { label: "Snapchat", value: "snapchat" }
               - { label: "WhatsApp", value: "whatsapp" }
               - { label: "Threads", value: "threads" }
               - { label: "LinkedIn", value: "linkedin" }
-          - { label: "Título del Botón", name: "titulo", widget: "string", hint: "Ej: Instagram • @usuario" }
-          - { label: "Enlace (URL completa con https://)", name: "url", widget: "string" }
+              - { label: "Snapchat", value: "snapchat" }
+          - { label: "Texto Alternativo / Tooltip (ALT)", name: "titulo", widget: "string", hint: "Se mostrará al pasar el cursor y como texto alternativo (ej: Instagram • @usuario)" }
+          - { label: "Enlace del Perfil (URL completa)", name: "url", widget: "string" }
 
-      - label: "🔗 Enlaces Genéricos / Botones Extra"
-        name: "enlacesExtra"
+      - label: "🧩 Bloques de Contenido (Botones de Música, Enlaces y Videos — Arrastra para intercalar)"
+        name: "contenido"
         widget: "list"
+        typeKey: "tipo"
         required: false
-        summary: "{{fields.titulo}}"
-        fields:
-          - { label: "Título del Botón", name: "titulo", widget: "string", hint: "Ej: Cotizar proyecto por WhatsApp" }
-          - { label: "Enlace (URL completa con https://)", name: "url", widget: "string" }
+        types:
+          - label: "🎵 Botón Plataforma de Música"
+            name: "musica"
+            summary: "🎵 {{fields.titulo}} ({{fields.plataforma}})"
+            fields:
+              - label: "Plataforma Musical"
+                name: "plataforma"
+                widget: "select"
+                options:
+                  - { label: "Spotify", value: "spotify" }
+                  - { label: "Apple Music", value: "apple" }
+                  - { label: "Amazon Music", value: "amazon" }
+              - { label: "Texto del Botón", name: "titulo", widget: "string", hint: "Ej: Spotify • Escucha mi nuevo EP" }
+              - { label: "Enlace (URL)", name: "url", widget: "string" }
 
-      - label: "🎬 Videos Embebidos"
-        name: "videos"
-        widget: "list"
-        required: false
-        summary: "{{fields.titulo}} ({{fields.plataforma}})"
-        fields:
-          - label: "Plataforma de Video"
-            name: "plataforma"
-            widget: "select"
-            options:
-              - { label: "YouTube (Video o Short)", value: "youtube" }
-              - { label: "TikTok", value: "tiktok" }
-              - { label: "Instagram (Reel o Post)", value: "instagram" }
-              - { label: "Facebook (Video o Reel)", value: "facebook" }
-          - { label: "Título sobre el Video (Opcional)", name: "titulo", widget: "string", required: false }
-          - { label: "Enlace del Video (URL)", name: "url", widget: "string" }
-          - label: "Formato de Pantalla"
-            name: "formato"
-            widget: "select"
-            required: false
-            options:
-              - { label: "Horizontal (16:9)", value: "horizontal" }
-              - { label: "Vertical (9:16 Reels / TikTok / Shorts)", value: "vertical" }
+          - label: "🔗 Botón de Enlace Genérico"
+            name: "enlace"
+            summary: "🔗 {{fields.titulo}}"
+            fields:
+              - { label: "Texto del Botón", name: "titulo", widget: "string", hint: "Ej: Cotizar proyecto o Sitio Web" }
+              - { label: "Enlace (URL)", name: "url", widget: "string" }
+
+          - label: "🎬 Video o Playlist Embebida"
+            name: "video"
+            summary: "🎬 {{fields.titulo}} ({{fields.plataforma}})"
+            fields:
+              - label: "Plataforma"
+                name: "plataforma"
+                widget: "select"
+                options:
+                  - { label: "YouTube (Video, Short o Playlist)", value: "youtube" }
+                  - { label: "TikTok", value: "tiktok" }
+                  - { label: "Instagram (Reel o Post)", value: "instagram" }
+                  - { label: "Facebook (Video o Reel)", value: "facebook" }
+              - { label: "Título sobre el Video (Opcional)", name: "titulo", widget: "string", required: false }
+              - { label: "Enlace (URL)", name: "url", widget: "string" }
+              - label: "Formato de Pantalla"
+                name: "formato"
+                widget: "select"
+                required: false
+                options:
+                  - { label: "Horizontal (16:9)", value: "horizontal" }
+                  - { label: "Vertical (9:16 Reels / TikTok / Shorts)", value: "vertical" }
 
   # ==========================================
   # 5. SISTEMA RELACIONAL (Categorías y Autores)
