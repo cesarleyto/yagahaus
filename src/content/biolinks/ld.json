@@ -47,6 +47,11 @@
       "url": "https://wa.me/529711322262?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20el%20Oxford%20Placement%20Test"
     },
     {
+      "tipo": "enlace",
+      "titulo": "Ubicación en Google Maps",
+      "url": "https://maps.app.goo.gl/Qr5rFnXuuvZgqKNYA"
+    },
+    {
       "tipo": "video",
       "plataforma": "facebook",
       "titulo": "Conoce nuestras clases • Leaders Classroom",
