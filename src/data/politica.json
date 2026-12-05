@@ -1,0 +1,73 @@
+{
+  "seo": {
+    "title": "yaga.haus | Contenidos para tu campaña política",
+    "description": "Producción audiovisual, comunicación política, estrategia de contenidos y activismo digital de alto impacto para precampañas, campañas y gestión legislativa."
+  },
+  "hero": {
+    "tag": "PRODUCCIÓN DE CONTENIDOS POLÍTICO ELECTORALES",
+    "prefijo": "UNA CAMPAÑA SE GANA CON",
+    "palabras": [
+      "ESTRATEGIA",
+      "TERRITORIO",
+      "NARRATIVAS",
+      "CONTENIDOS",
+      "CERCANÍA"
+    ],
+    "description": "Desarrollamos identidades visuales, spots, jingles y contenidos para plataformas digitales a la medida para sumar simpatizantes y ganar la conversación.",
+    "buttonText": "Hablemos de su campaña",
+    "buttonLink": "#contacto",
+    "image": "/assets/images/politica/portada.jpg",
+    "imageAlt": "Equipo de producción audiovisual en campaña y gestión política"
+  },
+  "arsenal": {
+    "tag": "NUESTRO ARSENAL",
+    "title": "¿Qué hacemos?",
+    "subtitle": "Producimos su presencia en aire y territorio.",
+    "produccion": {
+      "tabLabel": "Producción de Contenidos",
+      "heading": "Producción Audiovisual & Gráfica",
+      "items": [
+        { "icon": "diseno", "label": "Diseño Gráfico e Identidad" },
+        { "icon": "foto", "label": "Sesiones Fotográficas" },
+        { "icon": "spots", "label": "Spots y Jingles Musicales" },
+        { "icon": "edicion", "label": "Edición de Videos/Contenidos" }
+      ]
+    },
+    "estrategia": {
+      "tabLabel": "Estrategia de Crecimiento",
+      "heading": "Estrategia de Crecimiento",
+      "descripcion": "El mundo de las redes sociales es muy competitivo, y aunque crecer pagando anuncios garantiza un impacto, el verdadero crecimiento es el orgánico. Por eso desarrollamos cada contenido bajo una estrategia hecha a la medida de su perfil y territorio, optimizando narrativas y formatos que generan cercanía auténtica y enganche real con su comunidad meta."
+    },
+    "activismo": {
+      "tabLabel": "Activismo Digital",
+      "heading": "Activismo y Bases de Datos",
+      "descripcion": "Desarrollamos plataformas web en la nube diseñadas no solo para posicionar al proyecto o liderazgo en buscadores e inteligencias artificiales, sino para operar como centros de captura de simpatizantes y comunidad. Con esto creamos puentes directos para mantener viva la comunicación con su gente: felicitarlos en días festivos, avisarles cuando lance un video importante o enviarles una invitación directa por WhatsApp cuando usted tenga un evento en su colonia o municipio. Son grandes oportunidades de cercanía que hoy en día no podemos dejar fuera."
+    }
+  },
+  "portafolios": {
+    "naranja": {
+      "boton": "Portafolio Naranja",
+      "url": "/mc",
+      "imagen": "/assets/images/mc/hero-campana.jpg",
+      "ariaLabel": "Ver Portafolio Naranja"
+    },
+    "guinda": {
+      "boton": "Portafolio Guinda y otros",
+      "url": "/campanas",
+      "imagen": "/assets/images/politica/hero-campana.jpg",
+      "ariaLabel": "Ver Portafolio Guinda y otros"
+    }
+  },
+  "cta": {
+    "title": "¡Hagamos un plan!",
+    "foto": "/assets/images/mc/perfil-director.jpg",
+    "nombre": "César Leyto",
+    "cargo": "Diseñador y Director Creativo",
+    "facebook": "https://www.facebook.com/cesarleyto",
+    "instagram": "https://www.instagram.com/cesarleyto",
+    "correo": "hola@yaga.haus",
+    "whatsappNumero": "971 103 5995",
+    "whatsappLink": "https://wa.me/5219711035995?text=Hola%20yaga.haus,%20me%20interesa%20cotizar%20servicios%20de%20contenidos%20para%20campa%C3%B1a%20pol%C3%ADtica.",
+    "descripcion": "Diseñamos paquetes a la medida para precandidaturas, candidaturas y equipos legislativos en el Istmo y zonas aledañas."
+  }
+}

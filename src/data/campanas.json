@@ -1,21 +1,9 @@
 {
   "seo": {
-    "title": "yaga.haus | Contenidos para tu campaña política",
-    "description": "Producción audiovisual, comunicación política, estrategia de contenidos y activismo digital de alto impacto para precampañas, campañas y gestión legislativa.",
-    "ogImage": "/assets/images/politica/hero-campana.jpg"
-  },
-  "hero": {
-    "tag": "PRODUCCIÓN DE CONTENIDOS POLÍTICO ELECTORALES",
-    "title": "Una campaña se gana con estrategia y territorio.",
-    "description": "Creamos productos digitales imparables. Spots, identidades visuales, narrativas territoriales y estrategias para conectar con su comunidad meta.",
-    "buttonText": "Hablemos de su proyecto",
-    "buttonLink": "#contacto",
-    "image": "/assets/images/politica/hero-campana.jpg",
-    "imageAlt": "Equipo de producción audiovisual en campaña y gestión política"
+    "title": "yaga.haus | Portafolio Guinda y otros colores",
+    "description": "Producción audiovisual, comunicación política, estrategia de contenidos y activismo digital de alto impacto para precampañas, campañas y gestión legislativa."
   },
   "portafolio": {
-    "title": "¿Cómo lo hacemos?",
-    "subtitle": "Con estrategias  de posicionamiento personal que empaticen con la ciudadana.",
     "items": [
       {
         "tipo": "video",
@@ -88,7 +76,6 @@
         "imagenes": [
           { "src": "/assets/images/politica/ejemplos/campana-1.jpg" },
           { "src": "/assets/images/politica/ejemplos/campana-2.jpg" },
-          { "src": "/assets/images/politica/ejemplos/campana-3.jpg" },
           { "src": "/assets/images/politica/ejemplos/campana-4.jpg" },
           { "src": "/assets/images/politica/ejemplos/campana-5.jpg" }
         ]
@@ -102,23 +89,9 @@
           { "src": "/assets/images/politica/ejemplos/perfil-2.jpg" },
           { "src": "/assets/images/politica/ejemplos/perfil-3.jpg" },
           { "src": "/assets/images/politica/ejemplos/perfil-4.jpg" },
-          { "src": "/assets/images/mc/ejemplos/perfil-1.jpg" },
-          { "src": "/assets/images/mc/ejemplos/perfil-4.jpg" },
-          { "src": "/assets/images/mc/ejemplos/perfil-5.jpg" }
+          { "src": "/assets/images/mc/ejemplos/perfil-4.jpg" }
         ]
       }
     ]
-  },
-  "cta": {
-    "title": "¡Hagamos un plan!",
-    "foto": "/assets/images/mc/perfil-director.jpg",
-    "nombre": "César Leyto",
-    "cargo": "Diseñador y Director Creativo",
-    "facebook": "https://www.facebook.com/cesarleyto",
-    "instagram": "https://www.instagram.com/cesarleyto",
-    "correo": "hola@yaga.haus",
-    "whatsappNumero": "971 103 5995",
-    "whatsappLink": "https://wa.me/5219711035995?text=Hola%20yaga.haus,%20me%20interesa%20cotizar%20servicios%20de%20contenidos%20para%20campa%C3%B1a%20pol%C3%ADtica.",
-    "descripcion": "Diseñamos paquetes a la medida para precandidaturas, candidaturas y equipos legislativos en el Istmo y zonas aledañas."
   }
 }

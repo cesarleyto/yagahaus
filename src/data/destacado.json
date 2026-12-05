@@ -1,11 +1,11 @@
 {
-  "title": "El mito de la viralidad: Por qué tus views no pagan las cuentas.",
-  "description": "Te explico por qué un millón de reproducciones no sirven de nada si no tienes una ecosistema web que filtre, eduque y convierta esa atención efímera en clientes reales.",
-  "image": "/assets/images/viralidad.jpg",
+  "title": "¿Su proyecto es político o electoral?",
+  "description": "Tenemos más de 10 años de experiencia en comunicación política, producción de spots, jingles, fotografía de campaña y plataformas de activismo digital para conectar con la ciudadanía en aire y territorio.",
+  "image": "/assets/images/politica/portada.jpg",
   "botones": [
     {
-      "texto": "Leer más",
-      "url": "/blog/ecosistema-embudo-ganador"
+      "texto": "Ver soluciones para campañas",
+      "url": "/politica"
     }
   ]
 }

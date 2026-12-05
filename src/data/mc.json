@@ -1,21 +1,9 @@
 {
   "seo": {
-    "title": "yaga.haus | Tu Campaña en Movimiento Ciudadano",
-    "description": "Producción audiovisual, estrategia de contenidos y activismo digital de alto impacto para precampañas y campañas de Movimiento Ciudadano.",
-    "ogImage": "/assets/images/mc/hero-campana.jpg"
-  },
-  "hero": {
-    "tag": "PRODUCCIÓN DE CONTENIDOS POLÍTICO ELECTORALES",
-    "title": "Una campaña naranja se gana con estrategia.",
-    "description": "Creamos productos digitales imparables. Spots, identidades visuales, narrativas territoriales y estrategias para conectar con su comunidad meta.",
-    "buttonText": "Hablemos de su proyecto",
-    "buttonLink": "#contacto",
-    "image": "/assets/images/mc/hero-campana.jpg",
-    "imageAlt": "Equipo de producción audiovisual en campaña política"
+    "title": "yaga.haus | Portafolio Naranja — Movimiento Ciudadano",
+    "description": "Producción audiovisual, estrategia de contenidos y activismo digital de alto impacto para precampañas y campañas de Movimiento Ciudadano."
   },
   "portafolio": {
-    "title": "¿Cómo lo hacemos?",
-    "subtitle": "Con estrategias  de posicionamiento personal que empaticen con la ciudadana.",
     "items": [
       {
         "tipo": "video",
@@ -50,19 +38,6 @@
         "descripcion": "Spot de campaña a la presidencia municipal por El Espinal, Oaxaca, enfocado en cercanía ciudadana y renovación local."
       },
       {
-        "tipo": "imagen",
-        "esShort": false,
-        "titulo": "Productos Gráficos",
-        "imagenes": [
-          { "src": "/assets/images/mc/ejemplos/campana-1.jpg" },
-          { "src": "/assets/images/mc/ejemplos/campana-2.jpg" },
-          { "src": "/assets/images/mc/ejemplos/campana-3.jpg" },
-          { "src": "/assets/images/mc/ejemplos/campana-4.jpg" },
-          { "src": "/assets/images/mc/ejemplos/campana-5.jpg" }
-        ],
-        "descripcion": "Piezas gráficas de campaña con llamado al voto, cápsulas de presentación ('Sobre mí / Conóceme') y conmemoración del 8M."
-      },
-      {
         "tipo": "video",
         "esShort": false,
         "titulo": "Historia de vida: Pepe Maldonado",
@@ -81,16 +56,18 @@
       {
         "tipo": "imagen",
         "esShort": false,
-        "titulo": "Identidad Territorial",
+        "titulo": "Productos Gráficos",
         "imagenes": [
           { "src": "/assets/images/mc/ejemplos/localidad-1.jpg" },
           { "src": "/assets/images/mc/ejemplos/localidad-2.jpg" },
-          { "src": "/assets/images/mc/ejemplos/localidad-3.jpg" },
+          { "src": "/assets/images/mc/ejemplos/campana-1.jpg" },
+          { "src": "/assets/images/mc/ejemplos/campana-3.jpg" },
+          { "src": "/assets/images/mc/ejemplos/campana-4.jpg" },
           { "src": "/assets/images/mc/ejemplos/localidad-4.jpg" },
           { "src": "/assets/images/mc/ejemplos/localidad-5.jpg" },
           { "src": "/assets/images/mc/ejemplos/localidad-6.jpg" }
         ],
-        "descripcion": "Gráficos institucionales sin candidato protagonizando espacios emblemáticos y lugares icónicos de la localidad con llamados al partido."
+        "descripcion": "Piezas gráficas de campaña con llamado al voto, cápsulas de presentación ('Sobre mí / Conóceme') y conmemoración del 8M."
       },
       {
         "tipo": "imagen",
@@ -106,17 +83,5 @@
         "descripcion": "Sesiones fotográficas de retrato político diseñadas para proyectar cercanía, liderazgo y frescura en redes y espectaculares."
       }
     ]
-  },
-  "cta": {
-    "title": "¡Hagamos un plan!",
-    "foto": "/assets/images/mc/perfil-director.jpg",
-    "nombre": "César Leyto",
-    "cargo": "Diseñador y Director Creativo",
-    "facebook": "https://www.facebook.com/cesarleyto",
-    "instagram": "https://www.instagram.com/cesarleyto",
-    "correo": "hola@yaga.haus",
-    "whatsappNumero": "971 103 5995",
-    "whatsappLink": "https://wa.me/5219711035995?text=Hola%20yaga.haus,%20me%20interesa%20cotizar%20servicios%20de%20campa%C3%B1a%20para%20MC.",
-    "descripcion": "Diseñamos paquetes a la medida para precandidaturas y candidaturas locales en el Istmo y zonas aledañas."
   }
 }

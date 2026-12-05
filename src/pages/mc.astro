@@ -1,8 +1,13 @@
 ---
+/* src/pages/mc.astro */
+import Layout from '../layouts/Layout.astro';
 import content from '../data/mc.json';
-import '../styles/mc.css';
+import politicaData from '../data/politica.json';
 
-// Helper para normalizar 1 o varias imágenes por entrada del portafolio
+const seoTitle = content.seo?.title || 'yaga.haus | Portafolio Naranja';
+const seoDescription = content.seo?.description || '';
+const { cta } = politicaData;
+
 const getItemImages = (item: any): string[] => {
   if (Array.isArray(item.imagenes) && item.imagenes.length > 0) {
     return item.imagenes
@@ -13,9 +18,7 @@ const getItemImages = (item: any): string[] => {
   return [];
 };
 
-// Ordenar primero por grupo (1: Videos, 2: Imagen y Estrategia) y luego alfabéticamente por título
-const cleanSortKey = (title: string) =>
-  title.replace(/^[¡¿"'\s]+/, '').trim();
+const cleanSortKey = (title: string) => title.replace(/^[¡¿"'\s]+/, '').trim();
 
 const sortedPortfolioItems = [...(content.portafolio?.items || [])].sort((a, b) => {
   const groupA = a.tipo === 'video' ? 0 : 1;
@@ -23,367 +26,255 @@ const sortedPortfolioItems = [...(content.portafolio?.items || [])].sort((a, b) 
   if (groupA !== groupB) return groupA - groupB;
   return cleanSortKey(a.titulo).localeCompare(cleanSortKey(b.titulo), 'es', { sensitivity: 'base' });
 });
-
-// Valores dinámicos con respaldo para máxima reutilización de plantilla
-const faviconSrc = content.seo?.favicon || content.seo?.ogImage || '/assets/logo/logo.svg';
-const navLogoSrc = content.brand?.navLogo || '/assets/logo/logo.svg';
-const navLogoAlt = content.brand?.name || 'Inicio';
-const footerLogoSrc = content.brand?.footerLogo || navLogoSrc;
-const footerUrl = content.brand?.footerUrl || '/';
-const clientLabelPrefix = content.portafolio?.clientPrefix || 'Proyecto:';
 ---
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{content.seo.title}</title>
-  
-  <!-- Open Graph / Redes Sociales -->
-  <meta property="og:title" content={content.seo.title}>
-  <meta property="og:description" content={content.seo.description}>
-  <meta property="og:image" content={content.seo.ogImage}>
-  <meta property="og:type" content="website">
-  
-  <link rel="icon" type="image/svg+xml" href={faviconSrc}>
-</head>
-<body>
+<Layout title={seoTitle} description={seoDescription}>
+  <main class="portafolio-page-wrapper">
 
-  <!-- 1. NAVBAR FLOTANTE -->
-  <div class="navbar-wrapper" id="navbarWrapper">
-    <nav class="navbar-capsule" aria-label="Navegación principal">
-      <a href="/" class="nav-logo-link" title={navLogoAlt}>
-        <img src={navLogoSrc} alt={navLogoAlt}>
+    <!-- ENCABEZADO DEL PORTAFOLIO -->
+    <header class="portafolio-header-box">
+      <a href="/politica" class="back-politica-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>REGRESAR</span>
       </a>
 
-      <ul class="nav-links-desktop">
-        <li><a href="#inicio" class="nav-item-link">Inicio</a></li>
-        <li><a href="#soluciones" class="nav-item-link">Soluciones</a></li>
-        <li><a href="#portafolio" class="nav-item-link">Portafolio</a></li>
-        <li><a href="#contacto" class="nav-item-link">Contacto</a></li>
-      </ul>
+      <span class="tag-mono color-badge-naranja">PORTAFOLIO NARANJA</span>
+      <h1 class="portafolio-main-title">¿Cómo lo hacemos?</h1>
+      <p class="portafolio-main-subtitle">
+        Con estrategias de posicionamiento personal que empaticen con la ciudadanía.
+      </p>
 
-      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Menú Desplegable Móvil -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#inicio" class="mobile-nav-link">Inicio</a>
-    <a href="#soluciones" class="mobile-nav-link">Soluciones</a>
-    <a href="#portafolio" class="mobile-nav-link">Portafolio</a>
-    <a href="#contacto" class="mobile-nav-link">Contacto</a>
-  </div>
-
-  <!-- 2. BLOQUE HERO FULL-WIDTH (IMAGEN DE FONDO + TEXTOS CENTRADOS + GLOW) -->
-  <header id="inicio" class="hero-mc">
-    <div class="hero-bg-media" aria-hidden="true">
-      <img src={content.hero.image} alt={content.hero.imageAlt || ''}>
-    </div>
-    <div class="hero-bg-overlay" aria-hidden="true"></div>
-
-    <div class="hero-content-centered">
-      {content.hero.tag && <span class="tag-mono">{content.hero.tag}</span>}
-      <h1>{content.hero.title}</h1>
-      <p>{content.hero.description}</p>
-      {content.hero.buttonText && (
-        <a href={content.hero.buttonLink || '#contacto'} class="btn-principal">
-          {content.hero.buttonText}
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      )}
-    </div>
-  </header>
-
-  <!-- 3. BLOQUE SOLUCIONES (TEXTOS BASE CONSERVADOS EN TEMA GENERAL) -->
-  <section id="soluciones" class="seccion fondo-acento2 soluciones-section">
-    <div class="contenedor">
-      <div class="seccion-header">
-        <span class="tag-mono">NUESTRO ARSENAL</span>
-        <h2>¿Qué hacemos?</h2>
-        <p>Producimos contenidos digitales para su presencia en aire y territorio.</p>
-      </div>
-
-      <div class="soluciones-panels">
-        <div class="soluciones-triggers">
-          <button type="button" class="solucion-pill" data-target="panel-produccion" aria-expanded="false">
-            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-            <span>Producción de Contenidos</span>
-            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-
-          <button type="button" class="solucion-pill" data-target="panel-estrategia" aria-expanded="false">
-            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-            <span>Estrategia de Crecimiento</span>
-            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-
-          <button type="button" class="solucion-pill" data-target="panel-activismo" aria-expanded="false">
-            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-            <span>Activismo Digital</span>
-            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-        </div>
-
-        <div id="panel-produccion" class="solucion-panel">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-            <span>Producción Audiovisual & Gráfica</span>
-          </h3>
-          <div class="subservicios-grid">
-            <div class="subservicio-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
-              <span>Diseño Gráfico e Identidad</span>
-            </div>
-
-            <div class="subservicio-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-              <span>Sesiones Fotográficas</span>
-            </div>
-
-            <div class="subservicio-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
-              <span>Spots y Jingles Musicales</span>
-            </div>
-
-            <div class="subservicio-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
-              <span>Edición de Videos/Contenidos</span>
-            </div>
-          </div>
-        </div>
-
-        <div id="panel-estrategia" class="solucion-panel">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-            <span>Estrategia de Crecimiento</span>
-          </h3>
-          <p>
-            El mundo de las redes sociales es muy competitivo, y aunque crecer pagando anuncios garantiza un impacto, el verdadero crecimiento es el orgánico. Por eso desarrollamos cada contenido bajo una estrategia hecha a la medida de su perfil y territorio, optimizando narrativas y formatos que generan cercanía auténtica y enganche real con su comunidad meta.
-          </p>
-        </div>
-
-        <div id="panel-activismo" class="solucion-panel">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-            <span>Activismo y Bases de Datos</span>
-          </h3>
-          <p>
-            Desarrollamos plataformas web en la nube diseñadas no solo para posicionar al proyecto o liderazgo en buscadores e inteligencias artificiales, sino para operar como centros de captura de simpatizantes y comunidad. Con esto creamos puentes directos para mantener viva la comunicación con su gente: felicitarlos en días festivos, avisarles cuando lance un video importante o enviarles una invitación directa por WhatsApp cuando usted tenga un evento en su colonia o municipio. Son grandes oportunidades de cercanía que hoy en día no podemos dejar fuera.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. BLOQUE PORTAFOLIO (DINÁMICO JSON) -->
-  <section id="portafolio" class="seccion fondo-default">
-    <div class="contenedor">
-      <div class="seccion-header">
-        <span class="tag-mono">{content.portafolio.tag || 'PORTAFOLIO'}</span>
-        <h2>{content.portafolio.title}</h2>
-        <p>{content.portafolio.subtitle}</p>
-      </div>
-
-      <!-- Botones de Categoría -->
+      <!-- Pastillas de Filtro -->
       <div class="portafolio-filtros" role="tablist" aria-label="Filtrar portafolio por categoría">
         <button type="button" class="filtro-btn active" data-filter="todos" aria-pressed="true">
           <span>Todos</span>
         </button>
         <button type="button" class="filtro-btn" data-filter="video" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
           <span>Videos</span>
         </button>
         <button type="button" class="filtro-btn" data-filter="imagen-estrategia" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
           <span>Imagen y Estrategia</span>
         </button>
       </div>
+    </header>
 
-      <div class="portafolio-grid">
-        {sortedPortfolioItems.map((item: any) => {
-          const images = getItemImages(item);
-          const hasMultipleImages = images.length > 1;
-          const filterGroup = item.tipo === 'video' ? 'video' : 'imagen-estrategia';
-          const isShort = Boolean(item.esShort);
+    <!-- GRID DE CONTENIDOS DEL PORTAFOLIO -->
+    <section id="portafolio" class="portafolio-grid" aria-label="Proyectos del Portafolio Naranja">
+      {sortedPortfolioItems.map((item: any) => {
+        const images = getItemImages(item);
+        const hasMultipleImages = images.length > 1;
+        const filterGroup = item.tipo === 'video' ? 'video' : 'imagen-estrategia';
+        const isShort = Boolean(item.esShort);
 
-          return (
-            <article class="portafolio-card" data-category={filterGroup}>
-              <div class="portafolio-card-header">
-                <div class="tipo-badge" title={`Tipo: ${item.tipo}`}>
-                  {item.tipo === 'video' && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                  )}
-                  {item.tipo === 'imagen' && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                  )}
-                  {item.tipo === 'estrategia' && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
-                  )}
-                </div>
-                <div class="portafolio-title-group">
-                  <h3>{item.titulo}</h3>
-                  {item.cliente && (
-                    <span class="cliente-badge">{clientLabelPrefix} {item.cliente}</span>
-                  )}
-                </div>
-              </div>
-
-              <div class={`portafolio-media ${item.tipo === 'video' ? `media-video ${isShort ? 'is-short' : ''}` : 'media-gallery'}`}>
-                {item.tipo === 'video' && item.youtubeId ? (
-                  <iframe
-                    src={`https://www.youtube.com/embed/${item.youtubeId}`}
-                    title={item.titulo}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                    allowfullscreen
-                  ></iframe>
-                ) : hasMultipleImages ? (
-                  <div
-                    class="mc-carousel"
-                    data-images={JSON.stringify(images)}
-                    data-title={item.titulo}
-                  >
-                    <div class="mc-carousel-track">
-                      {images.map((imgSrc, idx) => (
-                        <div class="mc-carousel-slide" data-index={idx}>
-                          <img src={imgSrc} alt={`${item.titulo} - ${idx + 1}`} loading="lazy" />
-                        </div>
-                      ))}
-                    </div>
-
-                    <span class="carousel-counter">1 / {images.length}</span>
-
-                    <button type="button" class="carousel-arrow prev" aria-label="Imagen anterior">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    </button>
-                    <button type="button" class="carousel-arrow next" aria-label="Siguiente imagen">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </button>
-
-                    <div class="carousel-dots">
-                      {images.map((_, idx) => (
-                        <button
-                          type="button"
-                          class={`carousel-dot ${idx === 0 ? 'active' : ''}`}
-                          data-slide-to={idx}
-                          aria-label={`Ir a imagen ${idx + 1}`}
-                        ></button>
-                      ))}
-                    </div>
-
-                    <span class="zoom-hint">Clic para tamaño real</span>
-                  </div>
-                ) : (
-                  <div
-                    class="portafolio-img-trigger"
-                    data-images={JSON.stringify(images)}
-                    data-index="0"
-                    data-title={item.titulo}
-                  >
-                    <img src={images[0]} alt={item.titulo} loading="lazy" />
-                    <span class="zoom-hint">Clic para tamaño real</span>
-                  </div>
+        return (
+          <article class="portafolio-card" data-category={filterGroup}>
+            <div class="portafolio-card-header">
+              <div class="tipo-badge" title={`Tipo: ${item.tipo}`}>
+                {item.tipo === 'video' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                )}
+                {item.tipo === 'imagen' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                )}
+                {item.tipo === 'estrategia' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 11l18-5v12L3 14v-3z"></path>
+                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                  </svg>
                 )}
               </div>
 
-              {item.tipo === 'video' && isShort && item.youtubeId && (
-                <button
-                  type="button"
-                  class="short-expand-btn"
-                  data-youtube-id={item.youtubeId}
+              <div class="portafolio-title-group">
+                <h2>{item.titulo}</h2>
+                {item.cliente && (
+                  <span class="cliente-badge">Proyecto: {item.cliente}</span>
+                )}
+              </div>
+            </div>
+
+            <div class={`portafolio-media ${item.tipo === 'video' ? `media-video ${isShort ? 'is-short' : ''}` : 'media-gallery'}`}>
+              {item.tipo === 'video' && item.youtubeId ? (
+                <iframe
+                  src={`https://www.youtube.com/embed/${item.youtubeId}`}
+                  title={item.titulo}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              ) : hasMultipleImages ? (
+                <div
+                  class="yaga-carousel"
+                  data-images={JSON.stringify(images)}
                   data-title={item.titulo}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <polyline points="9 21 3 21 3 15"></polyline>
-                    <line x1="21" y1="3" x2="14" y2="10"></line>
-                    <line x1="3" y1="21" x2="10" y2="14"></line>
-                  </svg>
-                  <span>Ver en pantalla completa</span>
-                </button>
-              )}
+                  <div class="yaga-carousel-track">
+                    {images.map((imgSrc, idx) => (
+                      <div class="yaga-carousel-slide" data-index={idx}>
+                        <img src={imgSrc} alt={`${item.titulo} - ${idx + 1}`} loading="lazy" />
+                      </div>
+                    ))}
+                  </div>
 
-              {item.descripcion && (
-                <p class="portafolio-desc">{item.descripcion}</p>
+                  <span class="carousel-counter">1 / {images.length}</span>
+
+                  <button type="button" class="carousel-arrow prev" aria-label="Imagen anterior">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="carousel-arrow next" aria-label="Siguiente imagen">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+
+                  <div class="carousel-dots">
+                    {images.map((_, idx) => (
+                      <button
+                        type="button"
+                        class={`carousel-dot ${idx === 0 ? 'active' : ''}`}
+                        data-slide-to={idx}
+                        aria-label={`Ir a imagen ${idx + 1}`}
+                      ></button>
+                    ))}
+                  </div>
+
+                  <span class="zoom-hint">Clic para tamaño real</span>
+                </div>
+              ) : (
+                <div
+                  class="portafolio-img-trigger"
+                  data-images={JSON.stringify(images)}
+                  data-index="0"
+                  data-title={item.titulo}
+                >
+                  <img src={images[0]} alt={item.titulo} loading="lazy" />
+                  <span class="zoom-hint">Clic para tamaño real</span>
+                </div>
               )}
-            </article>
-          );
-        })}
+            </div>
+
+            {item.tipo === 'video' && isShort && item.youtubeId && (
+              <button
+                type="button"
+                class="short-expand-btn"
+                data-youtube-id={item.youtubeId}
+                data-title={item.titulo}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Ver en pantalla completa</span>
+              </button>
+            )}
+
+            {item.descripcion && (
+              <p class="portafolio-desc">{item.descripcion}</p>
+            )}
+          </article>
+        );
+      })}
+    </section>
+
+    <!-- BLOQUE CONTACTO / ¡HAGAMOS UN PLAN! (DESDE politica.json) -->
+    <section id="contacto" class="content-block fondo-default cta-politica-card">
+      <h2 class="cta-politica-title">{cta.title}</h2>
+
+      {cta.foto && (
+        <div class="cta-avatar-ring">
+          <img src={cta.foto} alt={cta.nombre} loading="lazy" />
+        </div>
+      )}
+
+      <div class="cta-person-info">
+        <div class="cta-person-name">{cta.nombre}</div>
+        <div class="cta-person-role">{cta.cargo}</div>
       </div>
-    </div>
-  </section>
 
-  <!-- 5. BLOQUE CTA / CONTACTO (BOTÓN WHATSAPP UNIFICADO CON .btn-principal) -->
-  <section id="contacto" class="seccion fondo-similar">
-    <div class="contenedor">
-      <div class="cta-card">
-        <h2>{content.cta.title}</h2>
-
-        <div class="cta-avatar-wrapper">
-          <img src={content.cta.foto} alt={content.cta.nombre} />
-        </div>
-
-        <div class="cta-name">{content.cta.nombre}</div>
-        <div class="cta-role">{content.cta.cargo}</div>
-
-        <div class="cta-socials-row">
-          {content.cta.facebook && (
-            <a href={content.cta.facebook} target="_blank" rel="noopener" class="cta-social-icon" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-            </a>
-          )}
-
-          {content.cta.instagram && (
-            <a href={content.cta.instagram} target="_blank" rel="noopener" class="cta-social-icon" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-          )}
-
-          {content.cta.correo && (
-            <a href={`mailto:${content.cta.correo}`} class="cta-social-icon" aria-label="Correo electrónico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            </a>
-          )}
-        </div>
-
-        {content.cta.whatsappLink && (
-          <div class="cta-whatsapp-row">
-            <a href={content.cta.whatsappLink} target="_blank" rel="noopener" class="btn-principal">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-              <span>{content.cta.whatsappNumero}</span>
-            </a>
-          </div>
+      <div class="cta-socials-row">
+        {cta.facebook && (
+          <a href={cta.facebook} target="_blank" rel="noopener noreferrer" class="cta-social-pill" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+            </svg>
+          </a>
         )}
 
-        <p class="cta-desc">{content.cta.descripcion}</p>
-      </div>
-    </div>
-  </section>
+        {cta.instagram && (
+          <a href={cta.instagram} target="_blank" rel="noopener noreferrer" class="cta-social-pill" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+          </a>
+        )}
 
-  <!-- MODAL LIGHTBOX PARA AMPLIAR IMÁGENES Y VIDEOS SHORTS -->
-  <div id="portfolioModal" class="modal-overlay">
+        {cta.correo && (
+          <a href={`mailto:${cta.correo}`} class="cta-social-pill" aria-label="Correo electrónico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+        )}
+      </div>
+
+      {cta.whatsappLink && (
+        <div class="cta-whatsapp-wrap">
+          <a href={cta.whatsappLink} target="_blank" rel="noopener noreferrer" class="btn-principal cta-wa-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+            </svg>
+            <span>{cta.whatsappNumero}</span>
+          </a>
+        </div>
+      )}
+
+      {cta.descripcion && (
+        <p class="cta-politica-desc">{cta.descripcion}</p>
+      )}
+    </section>
+
+  </main>
+
+  <!-- MODAL LIGHTBOX PARA IMÁGENES Y SHORTS -->
+  <div id="portfolioModal" class="modal-overlay" aria-hidden="true">
     <div class="modal-content" id="modalContent">
-      <button class="modal-close" aria-label="Cerrar vista previa">&times;</button>
+      <button type="button" class="modal-close" aria-label="Cerrar vista previa">&times;</button>
+
       <div class="modal-img-stage">
         <button type="button" class="modal-nav-btn prev" id="modalPrevBtn" aria-label="Anterior">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
         </button>
         <img id="modalImage" src="" alt="" />
         <button type="button" class="modal-nav-btn next" id="modalNextBtn" aria-label="Siguiente">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
         </button>
       </div>
+
       <div class="modal-video-stage">
         <iframe
           id="modalVideoFrame"
@@ -393,270 +284,925 @@ const clientLabelPrefix = content.portafolio?.clientPrefix || 'Proyecto:';
           allowfullscreen
         ></iframe>
       </div>
-      <p id="modalTitle"></p>
+
+      <p id="modalTitle" class="modal-caption"></p>
       <div id="modalCounter" class="modal-counter"></div>
     </div>
   </div>
+</Layout>
 
-  <!-- 6. FOOTER -->
-  <footer class="footer-mc fondo-acento2">
-    <a href={footerUrl} class="footer-logo-link" title={navLogoAlt}>
-      <img src={footerLogoSrc} alt={navLogoAlt} />
-    </a>
-  </footer>
+<script>
+  // 1. Filtros de categoría
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filtro-btn');
+  const portfolioCards = document.querySelectorAll<HTMLElement>('.portafolio-card');
 
-  <!-- SCRIPTS DE INTERACCIÓN -->
-  <script>
-    // 1. Navbar: Compresión al hacer scroll + Menú Hamburguesa
-    const navbarWrapper = document.getElementById('navbarWrapper');
-    const heroSection = document.getElementById('inicio');
-    const hamburgerBtn = document.getElementById('hamburgerBtn');
-    const mobileDrawer = document.getElementById('mobileDrawer');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selectedFilter = btn.dataset.filter || 'todos';
 
-    const handleNavbarScroll = () => {
-      const triggerPoint = heroSection
-        ? Math.max(90, heroSection.offsetHeight * 0.28)
-        : 90;
+      filterButtons.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
-      if (window.scrollY > triggerPoint) {
-        navbarWrapper?.classList.add('scrolled');
-      } else {
-        navbarWrapper?.classList.remove('scrolled');
-        if (window.innerWidth > 860) {
-          mobileDrawer?.classList.remove('open');
-          hamburgerBtn?.setAttribute('aria-expanded', 'false');
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-    handleNavbarScroll();
-
-    hamburgerBtn?.addEventListener('click', () => {
-      const isOpen = mobileDrawer?.classList.toggle('open');
-      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer?.classList.remove('open');
-        hamburgerBtn?.setAttribute('aria-expanded', 'false');
+      portfolioCards.forEach((card) => {
+        const cardCategory = card.dataset.category;
+        const shouldShow = selectedFilter === 'todos' || cardCategory === selectedFilter;
+        card.classList.toggle('is-hidden', !shouldShow);
       });
     });
+  });
 
-    // 2. Acordeón / Pestañas interactivas de Soluciones
-    const solucionTriggers = document.querySelectorAll('.solucion-pill');
-    const solucionPanels = document.querySelectorAll('.solucion-panel');
+  // 2. Lightbox Modal (Imágenes + Shorts)
+  const modal = document.getElementById('portfolioModal');
+  const modalContent = document.getElementById('modalContent');
+  const modalImg = document.getElementById('modalImage') as HTMLImageElement | null;
+  const modalVideoFrame = document.getElementById('modalVideoFrame') as HTMLIFrameElement | null;
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCounter = document.getElementById('modalCounter');
+  const modalPrevBtn = document.getElementById('modalPrevBtn');
+  const modalNextBtn = document.getElementById('modalNextBtn');
+  const closeBtn = document.querySelector('.modal-close');
 
-    solucionTriggers.forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        const targetId = trigger.getAttribute('data-target');
-        const targetPanel = targetId ? document.getElementById(targetId) : null;
-        const isAlreadyActive = trigger.classList.contains('active');
+  let currentModalImages: string[] = [];
+  let currentModalIndex = 0;
 
-        solucionTriggers.forEach(btn => {
-          btn.classList.remove('active');
-          btn.setAttribute('aria-expanded', 'false');
-        });
-        solucionPanels.forEach(panel => panel.classList.remove('active'));
+  const renderModalImage = () => {
+    if (!modalImg || currentModalImages.length === 0) return;
+    modalImg.src = currentModalImages[currentModalIndex];
+    const hasMany = currentModalImages.length > 1;
+    modalPrevBtn?.classList.toggle('hidden', !hasMany);
+    modalNextBtn?.classList.toggle('hidden', !hasMany);
+    if (modalCounter) {
+      modalCounter.textContent = hasMany ? `${currentModalIndex + 1} / ${currentModalImages.length}` : '';
+    }
+  };
 
-        if (!isAlreadyActive && targetPanel) {
-          trigger.classList.add('active');
-          trigger.setAttribute('aria-expanded', 'true');
-          targetPanel.classList.add('active');
-        }
-      });
-    });
+  const openLightbox = (images: string[], startIndex: number, title: string) => {
+    modalContent?.classList.remove('is-video-mode');
+    if (modalVideoFrame) modalVideoFrame.src = '';
+    currentModalImages = images;
+    currentModalIndex = startIndex;
+    if (modalTitle) modalTitle.textContent = title;
+    renderModalImage();
+    modal?.classList.add('active');
+    modal?.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
 
-    // 3. Filtros de Categoría en Portafolio
-    const filterButtons = document.querySelectorAll('.filtro-btn');
-    const portfolioCards = document.querySelectorAll('.portafolio-card');
+  const openVideoLightbox = (youtubeId: string, title: string) => {
+    modalContent?.classList.add('is-video-mode');
+    if (modalVideoFrame) {
+      modalVideoFrame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+    }
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalCounter) modalCounter.textContent = '';
+    modal?.classList.add('active');
+    modal?.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const selectedFilter = btn.getAttribute('data-filter') || 'todos';
+  const closeModal = () => {
+    modal?.classList.remove('active');
+    modal?.setAttribute('aria-hidden', 'true');
+    modalContent?.classList.remove('is-video-mode');
+    if (modalVideoFrame) modalVideoFrame.src = '';
+    document.body.style.overflow = '';
+  };
 
-        filterButtons.forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
+  modalPrevBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentModalIndex = (currentModalIndex - 1 + currentModalImages.length) % currentModalImages.length;
+    renderModalImage();
+  });
 
-        portfolioCards.forEach(card => {
-          const cardCategory = card.getAttribute('data-category');
-          const shouldShow = selectedFilter === 'todos' || cardCategory === selectedFilter;
-          card.classList.toggle('is-hidden', !shouldShow);
-        });
-      });
-    });
+  modalNextBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentModalIndex = (currentModalIndex + 1) % currentModalImages.length;
+    renderModalImage();
+  });
 
-    // 4. Lightbox Modal con navegación entre fotos y vista vertical para Shorts
-    const modal = document.getElementById('portfolioModal');
-    const modalContent = document.getElementById('modalContent');
-    const modalImg = document.getElementById('modalImage') as HTMLImageElement;
-    const modalVideoFrame = document.getElementById('modalVideoFrame') as HTMLIFrameElement;
-    const modalTitle = document.getElementById('modalTitle');
-    const modalCounter = document.getElementById('modalCounter');
-    const modalPrevBtn = document.getElementById('modalPrevBtn');
-    const modalNextBtn = document.getElementById('modalNextBtn');
-    const closeBtn = document.querySelector('.modal-close');
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
 
-    let currentModalImages: string[] = [];
-    let currentModalIndex = 0;
-
-    const renderModalImage = () => {
-      if (!modalImg || currentModalImages.length === 0) return;
-      modalImg.src = currentModalImages[currentModalIndex];
-      const hasMany = currentModalImages.length > 1;
-      modalPrevBtn?.classList.toggle('hidden', !hasMany);
-      modalNextBtn?.classList.toggle('hidden', !hasMany);
-      if (modalCounter) {
-        modalCounter.textContent = hasMany ? `${currentModalIndex + 1} / ${currentModalImages.length}` : '';
+  document.addEventListener('keydown', (e) => {
+    if (!modal?.classList.contains('active')) return;
+    if (e.key === 'Escape') closeModal();
+    if (!modalContent?.classList.contains('is-video-mode') && currentModalImages.length > 1) {
+      if (e.key === 'ArrowLeft') {
+        currentModalIndex = (currentModalIndex - 1 + currentModalImages.length) % currentModalImages.length;
+        renderModalImage();
       }
-    };
-
-    const openLightbox = (images: string[], startIndex: number, title: string) => {
-      modalContent?.classList.remove('is-video-mode');
-      if (modalVideoFrame) modalVideoFrame.src = '';
-      currentModalImages = images;
-      currentModalIndex = startIndex;
-      if (modalTitle) modalTitle.textContent = title;
-      renderModalImage();
-      modal?.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    };
-
-    const openVideoLightbox = (youtubeId: string, title: string) => {
-      modalContent?.classList.add('is-video-mode');
-      if (modalVideoFrame) {
-        modalVideoFrame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+      if (e.key === 'ArrowRight') {
+        currentModalIndex = (currentModalIndex + 1) % currentModalImages.length;
+        renderModalImage();
       }
-      if (modalTitle) modalTitle.textContent = title;
-      if (modalCounter) modalCounter.textContent = '';
-      modal?.classList.add('active');
-      document.body.style.overflow = 'hidden';
+    }
+  });
+
+  document.querySelectorAll<HTMLElement>('.portafolio-img-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const images = JSON.parse(trigger.dataset.images || '[]');
+      const title = trigger.dataset.title || '';
+      openLightbox(images, 0, title);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.short-expand-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const youtubeId = btn.dataset.youtubeId || '';
+      const title = btn.dataset.title || '';
+      if (youtubeId) openVideoLightbox(youtubeId, title);
+    });
+  });
+
+  // 3. Carruseles de galería con autoplay
+  document.querySelectorAll<HTMLElement>('.yaga-carousel').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('.yaga-carousel-track');
+    const slides = carousel.querySelectorAll<HTMLElement>('.yaga-carousel-slide');
+    const dots = carousel.querySelectorAll<HTMLButtonElement>('.carousel-dot');
+    const counter = carousel.querySelector<HTMLElement>('.carousel-counter');
+    const prevBtn = carousel.querySelector<HTMLButtonElement>('.carousel-arrow.prev');
+    const nextBtn = carousel.querySelector<HTMLButtonElement>('.carousel-arrow.next');
+    const images: string[] = JSON.parse(carousel.dataset.images || '[]');
+    const title = carousel.dataset.title || '';
+
+    let activeIndex = 0;
+    let autoplayTimer: number | undefined;
+
+    const goToSlide = (index: number) => {
+      activeIndex = (index + slides.length) % slides.length;
+      if (track) track.style.transform = `translateX(-${activeIndex * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
+      if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
     };
 
-    modalPrevBtn?.addEventListener('click', (e) => {
+    const startAutoplay = () => {
+      stopAutoplay();
+      autoplayTimer = window.setInterval(() => goToSlide(activeIndex + 1), 3800);
+    };
+
+    const stopAutoplay = () => {
+      if (autoplayTimer) clearInterval(autoplayTimer);
+    };
+
+    prevBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
-      currentModalIndex = (currentModalIndex - 1 + currentModalImages.length) % currentModalImages.length;
-      renderModalImage();
-    });
-
-    modalNextBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      currentModalIndex = (currentModalIndex + 1) % currentModalImages.length;
-      renderModalImage();
-    });
-
-    const closeModal = () => {
-      modal?.classList.remove('active');
-      modalContent?.classList.remove('is-video-mode');
-      if (modalVideoFrame) modalVideoFrame.src = '';
-      document.body.style.overflow = 'auto';
-    };
-
-    closeBtn?.addEventListener('click', closeModal);
-    modal?.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (!modal?.classList.contains('active')) return;
-      if (e.key === 'Escape') closeModal();
-      if (!modalContent?.classList.contains('is-video-mode') && currentModalImages.length > 1) {
-        if (e.key === 'ArrowLeft') {
-          currentModalIndex = (currentModalIndex - 1 + currentModalImages.length) % currentModalImages.length;
-          renderModalImage();
-        }
-        if (e.key === 'ArrowRight') {
-          currentModalIndex = (currentModalIndex + 1) % currentModalImages.length;
-          renderModalImage();
-        }
-      }
-    });
-
-    document.querySelectorAll('.portafolio-img-trigger').forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        const images = JSON.parse(trigger.getAttribute('data-images') || '[]');
-        const title = trigger.getAttribute('data-title') || '';
-        openLightbox(images, 0, title);
-      });
-    });
-
-    document.querySelectorAll('.short-expand-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const youtubeId = btn.getAttribute('data-youtube-id') || '';
-        const title = btn.getAttribute('data-title') || '';
-        if (youtubeId) openVideoLightbox(youtubeId, title);
-      });
-    });
-
-    // 5. Carrusel con Autoplay
-    document.querySelectorAll('.mc-carousel').forEach((carousel) => {
-      const track = carousel.querySelector('.mc-carousel-track') as HTMLElement;
-      const slides = carousel.querySelectorAll('.mc-carousel-slide');
-      const dots = carousel.querySelectorAll('.carousel-dot');
-      const counter = carousel.querySelector('.carousel-counter');
-      const prevBtn = carousel.querySelector('.carousel-arrow.prev');
-      const nextBtn = carousel.querySelector('.carousel-arrow.next');
-      const images: string[] = JSON.parse(carousel.getAttribute('data-images') || '[]');
-      const title = carousel.getAttribute('data-title') || '';
-
-      let activeIndex = 0;
-      let autoplayTimer: number | undefined;
-
-      const goToSlide = (index: number) => {
-        activeIndex = (index + slides.length) % slides.length;
-        if (track) track.style.transform = `translateX(-${activeIndex * 100}%)`;
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
-        if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
-      };
-
-      const startAutoplay = () => {
-        stopAutoplay();
-        autoplayTimer = window.setInterval(() => goToSlide(activeIndex + 1), 3800);
-      };
-
-      const stopAutoplay = () => {
-        if (autoplayTimer) clearInterval(autoplayTimer);
-      };
-
-      prevBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        goToSlide(activeIndex - 1);
-        startAutoplay();
-      });
-
-      nextBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        goToSlide(activeIndex + 1);
-        startAutoplay();
-      });
-
-      dots.forEach((dot) => {
-        dot.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const idx = Number(dot.getAttribute('data-slide-to') || 0);
-          goToSlide(idx);
-          startAutoplay();
-        });
-      });
-
-      slides.forEach((slide) => {
-        slide.addEventListener('click', () => {
-          const idx = Number(slide.getAttribute('data-index') || 0);
-          openLightbox(images, idx, title);
-        });
-      });
-
-      carousel.addEventListener('mouseenter', stopAutoplay);
-      carousel.addEventListener('mouseleave', startAutoplay);
-
+      goToSlide(activeIndex - 1);
       startAutoplay();
     });
-  </script>
 
-</body>
-</html>
+    nextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goToSlide(activeIndex + 1);
+      startAutoplay();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(dot.dataset.slideTo || 0);
+        goToSlide(idx);
+        startAutoplay();
+      });
+    });
+
+    slides.forEach((slide) => {
+      slide.addEventListener('click', () => {
+        const idx = Number(slide.dataset.index || 0);
+        openLightbox(images, idx, title);
+      });
+    });
+
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+
+    startAutoplay();
+  });
+</script>
+
+<style>
+  /* ==========================================
+     ATMÓSFERA Y PALETA NARANJA (MC)
+     ========================================== */
+  :global(:root) {
+    --default-color: #150e08;
+    --default-color-similar: #22160d;
+    --color-acento: #ff7300;
+    --texto-color-acento: #090502;
+    --texto-default-color: #f6efe9;
+    --titulos-default-color: #ffffff;
+  }
+
+  :global(body) {
+    background-color: #0b0704 !important;
+    background-image: radial-gradient(circle at 50% 0%, rgba(255, 115, 0, 0.14) 0%, transparent 55%) !important;
+  }
+
+  :global(.navbar-capsule),
+  :global(.footer-capsule) {
+    background-color: rgba(21, 14, 8, 0.92) !important;
+    border-color: rgba(255, 115, 0, 0.25) !important;
+  }
+
+  :global(.btn-principal) {
+    box-shadow: 0 0 22px rgba(255, 115, 0, 0.4) !important;
+  }
+
+  :global(.btn-principal:hover) {
+    box-shadow: 0 0 32px rgba(255, 115, 0, 0.7) !important;
+  }
+
+  .portafolio-page-wrapper {
+    max-width: 1120px;
+    margin: 2.75rem auto 6rem;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.25rem;
+  }
+
+  /* ==========================================
+     ENCABEZADO DE PORTAFOLIO
+     ========================================== */
+  .portafolio-header-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.1rem;
+  }
+
+  a.back-politica-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--texto-default-color);
+    opacity: 0.75;
+    text-decoration: none !important;
+    margin-bottom: 0.25rem;
+    transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  a.back-politica-link svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  a.back-politica-link:hover {
+    opacity: 1;
+    color: var(--color-acento);
+    transform: translateX(-3px);
+  }
+
+  /* Distintivo Naranja MC vivo con degradado */
+  .color-badge-naranja {
+    display: inline-block;
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--radius-capsule);
+    background: linear-gradient(135deg, #ff5500 0%, #ff9500 100%);
+    border: 1px solid rgba(255, 210, 150, 0.55);
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    box-shadow: 0 6px 26px rgba(255, 102, 0, 0.52), 0 0 14px rgba(255, 149, 0, 0.35);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  }
+
+  .portafolio-main-title {
+    font-size: clamp(2rem, 4.4vw, 3.15rem);
+    color: var(--titulos-default-color);
+  }
+
+  .portafolio-main-subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
+    color: var(--texto-default-color);
+    opacity: 0.88;
+    max-width: 650px;
+    line-height: 1.7;
+  }
+
+  /* ==========================================
+     PASTILLAS DE FILTRO
+     ========================================== */
+  .portafolio-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+
+  .filtro-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: var(--radius-capsule);
+    background-color: var(--default-color);
+    border: 1.5px solid rgba(255, 115, 0, 0.32);
+    color: var(--texto-default-color);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .filtro-btn svg {
+    width: 15px;
+    height: 15px;
+    color: var(--color-acento);
+    transition: color 0.25s ease;
+  }
+
+  .filtro-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-acento);
+  }
+
+  .filtro-btn.active {
+    background: linear-gradient(135deg, #ff5e00 0%, #ff8c00 100%);
+    border-color: var(--color-acento);
+    color: #ffffff;
+    box-shadow: 0 0 24px rgba(255, 115, 0, 0.5);
+  }
+
+  .filtro-btn.active svg {
+    color: #ffffff;
+  }
+
+  /* ==========================================
+     GRID Y TARJETAS DE PORTAFOLIO
+     ========================================== */
+  .portafolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .portafolio-card {
+    background-color: var(--default-color);
+    border: 1px solid rgba(255, 115, 0, 0.18);
+    border-radius: var(--radius-card);
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .portafolio-card.is-hidden {
+    display: none;
+  }
+
+  .portafolio-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 115, 0, 0.48);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 115, 0, 0.12);
+  }
+
+  .portafolio-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .tipo-badge {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 12px;
+    background-color: var(--default-color-similar);
+    border: 1px solid rgba(255, 115, 0, 0.35);
+    color: var(--color-acento);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tipo-badge svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .portafolio-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .portafolio-title-group h2 {
+    font-size: 1.05rem;
+    line-height: 1.38;
+    color: #ffffff;
+  }
+
+  .cliente-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-acento);
+    opacity: 0.95;
+  }
+
+  /* Contenedor Media (Videos 16:9, Shorts 9:16 y Galerías 1:1 sin recorte) */
+  .portafolio-media {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #080503;
+    border: 1px solid rgba(255, 115, 0, 0.14);
+  }
+
+  .media-video {
+    aspect-ratio: 16 / 9;
+  }
+
+  .media-video.is-short {
+    aspect-ratio: 9 / 16;
+    max-width: 285px;
+    margin: 0 auto;
+  }
+
+  .media-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* CUADRO 1:1 POR DEFAULT PARA CARRUSEL / IMÁGENES SIN RECORTAR */
+  .media-gallery {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+  }
+
+  .portafolio-img-trigger,
+  .yaga-carousel,
+  .yaga-carousel-slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+  }
+
+  .yaga-carousel-slide,
+  .portafolio-img-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .portafolio-img-trigger img,
+  .yaga-carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+  }
+
+  .portafolio-img-trigger:hover img,
+  .yaga-carousel-slide:hover img {
+    transform: scale(1.02);
+  }
+
+  /* Carrusel interno */
+  .yaga-carousel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .yaga-carousel-slide {
+    min-width: 100%;
+    flex-shrink: 0;
+  }
+
+  .carousel-counter {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(11, 7, 4, 0.85);
+    border: 1px solid rgba(255, 115, 0, 0.42);
+    color: var(--color-acento);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-capsule);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(11, 7, 4, 0.85);
+    border: 1px solid rgba(255, 115, 0, 0.5);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .carousel-arrow.prev {
+    left: 0.65rem;
+  }
+
+  .carousel-arrow.next {
+    right: 0.65rem;
+  }
+
+  .carousel-arrow:hover {
+    background-color: var(--color-acento);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .carousel-dots {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.4rem;
+    z-index: 3;
+    background: rgba(11, 7, 4, 0.75);
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-capsule);
+  }
+
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .carousel-dot.active {
+    background: var(--color-acento);
+    transform: scale(1.25);
+  }
+
+  .zoom-hint {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(11, 7, 4, 0.85);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-capsule);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .portafolio-media:hover .zoom-hint {
+    opacity: 1;
+  }
+
+  /* Botón pantalla completa para Shorts */
+  .short-expand-btn {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: var(--radius-capsule);
+    background-color: var(--default-color-similar);
+    border: 1px solid rgba(255, 115, 0, 0.4);
+    color: var(--color-acento);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  .short-expand-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .short-expand-btn:hover {
+    background-color: var(--color-acento);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .portafolio-desc {
+    font-size: 0.92rem;
+    color: var(--texto-default-color);
+    opacity: 0.88;
+    line-height: 1.65;
+  }
+
+  /* ==========================================
+     BLOQUE CONTACTO / ¡HAGAMOS UN PLAN!
+     ========================================== */
+  .cta-politica-card {
+    border: 1px solid rgba(255, 115, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.35rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .cta-politica-title {
+    font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+    color: var(--titulos-default-color);
+  }
+
+  .cta-avatar-ring {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, #ff5500, #ff9900);
+    box-shadow: 0 0 26px rgba(255, 115, 0, 0.38);
+    margin: 0.25rem 0;
+  }
+
+  .cta-avatar-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    background-color: var(--default-color-similar);
+  }
+
+  .cta-person-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .cta-person-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .cta-person-role {
+    font-size: 0.9rem;
+    color: var(--color-acento);
+    opacity: 0.95;
+  }
+
+  .cta-socials-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin: 0.25rem 0;
+  }
+
+  a.cta-social-pill {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--default-color-similar);
+    border: 1.5px solid rgba(255, 115, 0, 0.4);
+    color: var(--color-acento);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    transition:
+      transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      background-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.3s ease;
+  }
+
+  a.cta-social-pill svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  a.cta-social-pill:hover {
+    transform: translateY(-3px) scale(1.08);
+    background-color: var(--color-acento);
+    color: #ffffff;
+    box-shadow: 0 0 22px rgba(255, 115, 0, 0.65);
+  }
+
+  .cta-whatsapp-wrap {
+    margin: 0.25rem 0;
+  }
+
+  .cta-wa-btn {
+    padding: 0.95rem 2rem;
+    font-size: 0.95rem;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #ff5500 0%, #ff8c00 100%) !important;
+  }
+
+  .cta-politica-desc {
+    max-width: 600px;
+    font-size: 0.98rem;
+    color: var(--texto-default-color);
+    opacity: 0.86;
+    line-height: 1.7;
+  }
+
+  /* ==========================================
+     MODAL LIGHTBOX
+     ========================================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 5, 3, 0.94);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-content {
+    position: relative;
+    max-width: 920px;
+    width: 100%;
+    background-color: var(--default-color);
+    border: 1px solid rgba(255, 115, 0, 0.35);
+    border-radius: var(--radius-card);
+    padding: 2.25rem 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 1.15rem;
+    background: none;
+    border: none;
+    color: var(--texto-default-color);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .modal-close:hover {
+    color: var(--color-acento);
+    transform: scale(1.1);
+  }
+
+  .modal-img-stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-img-stage img {
+    max-width: 100%;
+    max-height: 72svh;
+    border-radius: 14px;
+    object-fit: contain;
+  }
+
+  .modal-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(11, 7, 4, 0.88);
+    border: 1.5px solid rgba(255, 115, 0, 0.5);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .modal-nav-btn.prev {
+    left: 0.5rem;
+  }
+
+  .modal-nav-btn.next {
+    right: 0.5rem;
+  }
+
+  .modal-nav-btn:hover {
+    background-color: var(--color-acento);
+    color: #ffffff;
+  }
+
+  .modal-nav-btn.hidden {
+    display: none;
+  }
+
+  .modal-video-stage {
+    display: none;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .modal-video-stage iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .modal-content.is-video-mode .modal-img-stage {
+    display: none;
+  }
+
+  .modal-content.is-video-mode .modal-video-stage {
+    display: block;
+  }
+
+  .modal-caption {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .modal-counter {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-acento);
+  }
+
+  /* ==========================================
+     RESPONSIVE MÓVIL
+     ========================================== */
+  @media (max-width: 820px) {
+    .portafolio-page-wrapper {
+      margin: 1.75rem auto 4.5rem;
+      padding: 0 0.85rem;
+      gap: 2.25rem;
+    }
+
+    .portafolio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .portafolio-card {
+      padding: 1.35rem;
+    }
+  }
+</style>

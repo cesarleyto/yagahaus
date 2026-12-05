@@ -1,206 +1,960 @@
 ---
+/* src/pages/politica.astro */
 import Layout from '../layouts/Layout.astro';
+import content from '../data/politica.json';
+
+const seoTitle = content.seo?.title || 'yaga.haus | Contenidos para tu campaña política';
+const seoDescription = content.seo?.description || '';
+const { hero, arsenal, portafolios, cta } = content;
+const heroAriaLabel = `${hero.prefijo} ${hero.palabras[0]}`;
 ---
 
-<Layout
-  title="Campañas Políticas"
-  description="Creamos productos digitales imparables. Spots, identidades visuales, narrativas territoriales y estrategias para conectar con su comunidad meta."
->
-  <main class="post-layout-wrapper">
-    <section class="content-block fondo-default politica-container">
-      <div class="politica-header">
-        <span class="tag-mono politica-tag">ESTRATEGIA &amp; PRODUCCIÓN ELECTORAL</span>
-        <h1 class="politica-title">Campañas Políticas</h1>
-        <p class="politica-desc">
-          Creamos productos digitales imparables. Spots, identidades visuales, narrativas territoriales y estrategias para conectar con su comunidad meta.
-        </p>
+<Layout title={seoTitle} description={seoDescription}>
+  <!-- 1. PORTADA HERO 100% PANTALLA COMPLETA -->
+  <section class="politica-fullscreen-hero">
+    <div
+      class="politica-hero-media"
+      style={`background-image: url('${hero.image}');`}
+      role="img"
+      aria-label={hero.imageAlt || heroAriaLabel}
+    ></div>
+    <div class="politica-hero-scrim" aria-hidden="true"></div>
+
+    <div class="politica-hero-center">
+      {hero.tag && (
+        <span class="tag-mono politica-pill-tag">{hero.tag}</span>
+      )}
+
+      <h1 class="politica-hero-statement">
+        <span class="politica-hero-prefix">{hero.prefijo}</span>
+        <span class="politica-typing-pill">
+          <span
+            class="politica-typing-text"
+            id="politicaTypingText"
+            data-words={JSON.stringify(hero.palabras)}
+          >{hero.palabras[0]}</span><span class="politica-typing-cursor" aria-hidden="true">|</span>
+        </span>
+      </h1>
+
+      {hero.description && (
+        <p class="politica-hero-desc">{hero.description}</p>
+      )}
+
+      {hero.buttonText && (
+        <div class="politica-hero-cta">
+          <a href={hero.buttonLink || '#contacto'} class="btn-principal">
+            <span>{hero.buttonText}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 2. BLOQUE NUESTRO ARSENAL (¿QUÉ HACEMOS?) -->
+  <div class="politica-section-container">
+    <section id="soluciones" class="content-block fondo-default arsenal-block">
+      <div class="section-centered-header">
+        <span class="tag-mono politica-pill-tag">{arsenal.tag}</span>
+        <h2 class="section-h2">{arsenal.title}</h2>
+        <p class="section-sub">{arsenal.subtitle}</p>
       </div>
 
-      <!-- Logos de Partido libres con dimensiones aisladas -->
-      <div class="partidos-grid">
-        <!-- 1. Movimiento Ciudadano -->
-        <a href="/mc" class="partido-link partido-mc" aria-label="Campañas Movimiento Ciudadano">
-          <img
-            src="/assets/logo/logomc.svg"
-            alt="Movimiento Ciudadano"
-            class="partido-logo"
-          />
-        </a>
+      <div class="arsenal-triggers" role="tablist" aria-label="Soluciones para campaña">
+        <button type="button" class="arsenal-pill" data-target="panel-produccion" aria-expanded="false">
+          <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+          <span>{arsenal.produccion.tabLabel}</span>
+          <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
 
-        <!-- 2. Morena -->
-        <a href="/campanas" class="partido-link partido-morena" aria-label="Campañas Morena">
-          <img
-            src="/assets/logo/logomorena.svg"
-            alt="Morena"
-            class="partido-logo"
-          />
-        </a>
+        <button type="button" class="arsenal-pill" data-target="panel-estrategia" aria-expanded="false">
+          <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+          <span>{arsenal.estrategia.tabLabel}</span>
+          <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="arsenal-pill" data-target="panel-activismo" aria-expanded="false">
+          <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+          <span>{arsenal.activismo.tabLabel}</span>
+          <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
       </div>
 
-      <!-- Enlace inferior a otros partidos -->
-      <div class="otros-partidos-footer">
-        <a href="/campanas" class="btn-outline otros-partidos-btn">
-          <span>y otros partidos</span>
+      <!-- Panel 1: Producción Audiovisual & Gráfica -->
+      <div id="panel-produccion" class="arsenal-panel" hidden>
+        <h3 class="panel-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+          <span>{arsenal.produccion.heading}</span>
+        </h3>
+
+        <div class="subservicios-grid">
+          {arsenal.produccion.items.map((sub) => (
+            <div class="subservicio-card">
+              {sub.icon === 'diseno' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              )}
+              {sub.icon === 'foto' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              )}
+              {sub.icon === 'spots' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                  <line x1="7" y1="2" x2="7" y2="22"></line>
+                  <line x1="17" y1="2" x2="17" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                </svg>
+              )}
+              {sub.icon === 'edicion' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+              )}
+              <span>{sub.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Panel 2: Estrategia de Crecimiento -->
+      <div id="panel-estrategia" class="arsenal-panel" hidden>
+        <h3 class="panel-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+          <span>{arsenal.estrategia.heading}</span>
+        </h3>
+        <p class="panel-copy">{arsenal.estrategia.descripcion}</p>
+      </div>
+
+      <!-- Panel 3: Activismo Digital -->
+      <div id="panel-activismo" class="arsenal-panel" hidden>
+        <h3 class="panel-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+          <span>{arsenal.activismo.heading}</span>
+        </h3>
+        <p class="panel-copy">{arsenal.activismo.descripcion}</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. BLOQUE DIVIDIDO 50% / 50% PANTALLA COMPLETA SIN BORDES REDONDEADOS -->
+  <section class="split-fullscreen-section" aria-label="Selecciona portafolio por color">
+    <!-- Mitad Izquierda: Portafolio Naranja -->
+    <a href={portafolios.naranja.url} class="split-half split-naranja" aria-label={portafolios.naranja.ariaLabel}>
+      <div
+        class="split-bg-img"
+        style={`background-image: url('${portafolios.naranja.imagen}');`}
+        aria-hidden="true"
+      ></div>
+      <div class="split-bottom-gradient" aria-hidden="true"></div>
+
+      <div class="split-overlay">
+        <span class="split-btn btn-campana-naranja">
+          <span>{portafolios.naranja.boton}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
-        </a>
+        </span>
       </div>
+    </a>
+
+    <!-- Mitad Derecha: Portafolio Guinda y otros -->
+    <a href={portafolios.guinda.url} class="split-half split-guinda" aria-label={portafolios.guinda.ariaLabel}>
+      <div
+        class="split-bg-img"
+        style={`background-image: url('${portafolios.guinda.imagen}');`}
+        aria-hidden="true"
+      ></div>
+      <div class="split-bottom-gradient" aria-hidden="true"></div>
+
+      <div class="split-overlay">
+        <span class="split-btn btn-campana-guinda">
+          <span>{portafolios.guinda.boton}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- 4. BLOQUE CONTACTO / ¡HAGAMOS UN PLAN! -->
+  <div class="politica-section-container politica-bottom-container">
+    <section id="contacto" class="content-block fondo-default cta-politica-card">
+      <h2 class="cta-politica-title">{cta.title}</h2>
+
+      {cta.foto && (
+        <div class="cta-avatar-ring">
+          <img src={cta.foto} alt={cta.nombre} loading="lazy" />
+        </div>
+      )}
+
+      <div class="cta-person-info">
+        <div class="cta-person-name">{cta.nombre}</div>
+        <div class="cta-person-role">{cta.cargo}</div>
+      </div>
+
+      <div class="cta-socials-row">
+        {cta.facebook && (
+          <a href={cta.facebook} target="_blank" rel="noopener noreferrer" class="cta-social-pill" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+            </svg>
+          </a>
+        )}
+
+        {cta.instagram && (
+          <a href={cta.instagram} target="_blank" rel="noopener noreferrer" class="cta-social-pill" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+          </a>
+        )}
+
+        {cta.correo && (
+          <a href={`mailto:${cta.correo}`} class="cta-social-pill" aria-label="Correo electrónico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+        )}
+      </div>
+
+      {cta.whatsappLink && (
+        <div class="cta-whatsapp-wrap">
+          <a href={cta.whatsappLink} target="_blank" rel="noopener noreferrer" class="btn-principal cta-wa-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+            </svg>
+            <span>{cta.whatsappNumero}</span>
+          </a>
+        </div>
+      )}
+
+      {cta.descripcion && (
+        <p class="cta-politica-desc">{cta.descripcion}</p>
+      )}
     </section>
-  </main>
+  </div>
 </Layout>
 
+<script>
+  // 1. Efecto Typing en Portada
+  const typingEl = document.getElementById('politicaTypingText');
+  if (typingEl) {
+    const words: string[] = JSON.parse(typingEl.dataset.words || '[]');
+    if (words.length > 0) {
+      let wordIdx = 0;
+      let charIdx = words[0].length;
+      let isDeleting = false;
+
+      const tick = () => {
+        const currentWord = words[wordIdx];
+
+        if (!isDeleting) {
+          charIdx++;
+          typingEl.textContent = currentWord.slice(0, charIdx);
+
+          if (charIdx === currentWord.length) {
+            isDeleting = true;
+            setTimeout(tick, 1750);
+            return;
+          }
+          setTimeout(tick, 75);
+        } else {
+          charIdx--;
+          typingEl.textContent = currentWord.slice(0, charIdx);
+
+          if (charIdx === 0) {
+            isDeleting = false;
+            wordIdx = (wordIdx + 1) % words.length;
+            setTimeout(tick, 280);
+            return;
+          }
+          setTimeout(tick, 42);
+        }
+      };
+
+      setTimeout(() => {
+        isDeleting = true;
+        tick();
+      }, 1900);
+    }
+  }
+
+  // 2. Acordeón de Nuestro Arsenal
+  const arsenalTriggers = document.querySelectorAll<HTMLButtonElement>('.arsenal-pill');
+  const arsenalPanels = document.querySelectorAll<HTMLElement>('.arsenal-panel');
+
+  arsenalTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const targetId = trigger.dataset.target;
+      const targetPanel = targetId ? document.getElementById(targetId) : null;
+      const isAlreadyOpen = trigger.classList.contains('active');
+
+      arsenalTriggers.forEach((btn) => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+
+      arsenalPanels.forEach((panel) => {
+        panel.classList.remove('active');
+        panel.hidden = true;
+      });
+
+      if (!isAlreadyOpen && targetPanel) {
+        trigger.classList.add('active');
+        trigger.setAttribute('aria-expanded', 'true');
+        targetPanel.hidden = false;
+        requestAnimationFrame(() => targetPanel.classList.add('active'));
+      }
+    });
+  });
+</script>
+
 <style>
-  .politica-container {
-    border: 1px solid rgba(51, 255, 105, 0.16);
+  /* Saca el header del flujo en esta página para que el Hero arranque en 0px */
+  :global(.header-wrapper) {
+    position: fixed !important;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+  }
+
+  :global(.header-wrapper .nav-capsule) {
+    pointer-events: auto;
+  }
+
+  .politica-pill-tag {
+    display: inline-block;
+    color: var(--color-acento);
+    background: rgba(51, 255, 105, 0.12);
+    border: 1px solid rgba(51, 255, 105, 0.32);
+    padding: 0.42rem 1.05rem;
+    border-radius: var(--radius-capsule);
+    letter-spacing: 0.07em;
+    width: fit-content;
+  }
+
+  /* ==========================================
+1. PORTADA HERO 100% PANTALLA COMPLETA
+     ========================================== */
+  .politica-fullscreen-hero {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--default-color);
+  }
+
+  .politica-hero-media {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 0;
+  }
+
+  .politica-fullscreen-hero:hover .politica-hero-media {
+    transform: scale(1.05);
+  }
+
+  .politica-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at center,
+      rgba(13, 18, 13, 0.5) 0%,
+      rgba(13, 18, 13, 0.86) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .politica-hero-center {
+    position: relative;
+    z-index: 2;
+    max-width: 960px;
+    padding: 5.5rem 1.5rem 2.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 3.5rem;
+    gap: 1.4rem;
   }
 
-  .politica-header {
-    max-width: 720px;
+  /* Bloque Tipográfico con Typing Animado */
+  .politica-hero-statement {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.1rem;
+    gap: 0.85rem;
+    margin: 0;
+    cursor: default;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
-  .politica-tag {
-    color: var(--color-acento);
-    background: rgba(51, 255, 105, 0.1);
-    border: 1px solid rgba(51, 255, 105, 0.28);
-    padding: 0.4rem 1rem;
-    border-radius: var(--radius-capsule);
-    letter-spacing: 0.06em;
+  .politica-hero-statement:hover {
+    transform: scale(1.03);
   }
 
-  .politica-title {
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
-    letter-spacing: -0.02em;
+  .politica-hero-prefix {
+    color: #ffffff;
+    font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
   }
 
-  .politica-desc {
+  .politica-typing-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.35em;
+    min-width: 3ch;
+    background-color: var(--color-acento);
+    color: var(--texto-color-acento);
+    font-size: clamp(2.35rem, 6.2vw, 4.65rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.12;
+    padding: 0.35rem 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(51, 255, 105, 0.35);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .politica-hero-statement:hover .politica-typing-pill {
+    box-shadow: 0 0 40px rgba(51, 255, 105, 0.7);
+  }
+
+  .politica-typing-cursor {
+    display: inline-block;
+    margin-left: 3px;
+    font-weight: 400;
+    opacity: 0.85;
+    animation: politicaCursorBlink 0.75s steps(2, start) infinite;
+  }
+
+  @keyframes politicaCursorBlink {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  .politica-hero-desc {
     font-size: clamp(1rem, 1.5vw, 1.12rem);
+    color: var(--texto-default-color);
+    opacity: 0.92;
+    line-height: 1.7;
+    max-width: 620px;
+  }
+
+  .politica-hero-cta {
+    margin-top: 0.35rem;
+  }
+
+  /* Contenedores centrados para bloques internos */
+  .politica-section-container {
+    max-width: 1080px;
+    margin: 4.5rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .politica-bottom-container {
+    margin-bottom: 6rem;
+  }
+
+  /* ==========================================
+2. NUESTRO ARSENAL (¿QUÉ HACEMOS?)
+     ========================================== */
+  .arsenal-block {
+    border: 1px solid rgba(51, 255, 105, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .section-centered-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.9rem;
+    max-width: 700px;
+  }
+
+  .section-h2 {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    color: var(--titulos-default-color);
+  }
+
+  .section-sub {
+    font-size: 1.02rem;
+    color: var(--texto-default-color);
+    opacity: 0.88;
+  }
+
+  .arsenal-triggers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .arsenal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.4rem;
+    border-radius: var(--radius-capsule);
+    background-color: var(--default-color-similar);
+    border: 1.5px solid rgba(51, 255, 105, 0.3);
+    color: var(--texto-default-color);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .pill-svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-acento);
+    transition: color 0.25s ease;
+  }
+
+  .chevron-svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-acento);
+    transition: transform 0.3s ease, color 0.25s ease;
+  }
+
+  .arsenal-pill:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-acento);
+    box-shadow: 0 10px 26px rgba(51, 255, 105, 0.16);
+  }
+
+  .arsenal-pill.active {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--texto-color-acento);
+    box-shadow: 0 0 26px rgba(51, 255, 105, 0.45);
+  }
+
+  .arsenal-pill.active .pill-svg,
+  .arsenal-pill.active .chevron-svg {
+    color: var(--texto-color-acento);
+  }
+
+  .arsenal-pill.active .chevron-svg {
+    transform: rotate(180deg);
+  }
+
+  .arsenal-panel {
+    width: 100%;
+    max-width: 860px;
+    background-color: var(--default-color-similar);
+    border: 1px solid rgba(51, 255, 105, 0.28);
+    border-radius: var(--radius-card);
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .arsenal-panel[hidden] {
+    display: none;
+  }
+
+  .arsenal-panel.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    color: var(--titulos-default-color);
+  }
+
+  .panel-heading svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-acento);
+    flex-shrink: 0;
+  }
+
+  .panel-copy {
+    font-size: 0.98rem;
     color: var(--texto-default-color);
     opacity: 0.9;
     line-height: 1.75;
-    max-width: 640px;
+    text-align: justify;
+  }
+
+  .subservicios-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .subservicio-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 16px;
+    background-color: var(--default-color);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--texto-default-color);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .subservicio-card:hover {
+    border-color: rgba(51, 255, 105, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .subservicio-card svg {
+    width: 22px;
+    height: 22px;
+    color: var(--color-acento);
+    flex-shrink: 0;
   }
 
   /* ==========================================
-     LOGOS DE PARTIDO LIBRES (SIN COLAPSO EN DESKTOP)
+3. BLOQUE DIVIDIDO 50% / 50% FULL-SCREEN SIN BORDES REDONDEADOS
      ========================================== */
-  .partidos-grid {
+  .split-fullscreen-section {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 260px));
-    justify-content: center;
-    align-items: center;
-    gap: 4.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
     width: 100%;
-    padding: 0.5rem 0;
+    min-height: 85svh;
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
   }
 
-  a.partido-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 170px;
-    background: transparent;
-    border: none;
-    padding: 0;
-    text-decoration: none;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  .partido-logo {
-    display: block;
+  a.split-half {
+    position: relative;
     width: 100%;
     height: 100%;
-    max-width: 240px;
-    max-height: 155px;
-    object-fit: contain;
-    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+    min-height: 75svh;
+    border-radius: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-decoration: none !important;
+  }
+
+  .split-bg-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1);
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 0;
+  }
+
+  a.split-half:hover .split-bg-img {
+    transform: scale(1.08);
+  }
+
+  .split-bottom-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.94) 0%,
+      rgba(0, 0, 0, 0.52) 38%,
+      rgba(0, 0, 0, 0) 75%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .split-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 3.5rem 1.5rem 3.25rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: center;
+  }
+
+  .split-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1rem 1.95rem;
+    border-radius: var(--radius-capsule);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     transition:
-      transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-      filter 0.35s ease;
+      transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      box-shadow 0.35s ease;
   }
 
-  a.partido-link:hover,
-  a.partido-link:focus-visible {
-    transform: translateY(-6px);
-    outline: none;
+  .split-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
   }
 
-  /* Hover específico Movimiento Ciudadano (Naranja sobre el contorno real) */
-  .partido-mc:hover .partido-logo,
-  .partido-mc:focus-visible .partido-logo {
-    transform: scale(1.08) rotate(-2deg);
-    filter:
-      drop-shadow(0 0 12px rgba(255, 131, 0, 0.7))
-      drop-shadow(0 0 28px rgba(255, 131, 0, 0.4));
+  a.split-half:hover .split-btn svg {
+    transform: translateX(4px);
   }
 
-  /* Hover específico Morena (Guinda sobre el contorno real) */
-  .partido-morena:hover .partido-logo,
-  .partido-morena:focus-visible .partido-logo {
-    transform: scale(1.08) rotate(2deg);
-    filter:
-      drop-shadow(0 0 12px rgba(181, 38, 30, 0.75))
-      drop-shadow(0 0 28px rgba(181, 38, 30, 0.45));
+  /* Botón Naranja con degradado y glow */
+  .btn-campana-naranja {
+    background: linear-gradient(135deg, #ff6b00 0%, #ff9500 100%);
+    color: #140a00;
+    box-shadow:
+      0 6px 22px rgba(255, 115, 0, 0.4),
+      0 0 18px rgba(255, 131, 0, 0.3);
+  }
+
+  a.split-naranja:hover .btn-campana-naranja {
+    transform: scale(1.07);
+    box-shadow:
+      0 0 32px rgba(255, 131, 0, 0.9),
+      0 12px 30px rgba(255, 115, 0, 0.55);
+  }
+
+  /* Botón Guinda (carmesí / ladrillo Morena) con degradado y glow */
+  .btn-campana-guinda {
+    background: linear-gradient(135deg, #6e1114 0%, #a31b21 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 6px 22px rgba(145, 22, 27, 0.45),
+      0 0 18px rgba(163, 27, 33, 0.35);
+  }
+
+  a.split-guinda:hover .btn-campana-guinda {
+    transform: scale(1.07);
+    box-shadow:
+      0 0 34px rgba(185, 34, 40, 0.95),
+      0 12px 30px rgba(130, 18, 22, 0.65);
   }
 
   /* ==========================================
-     BOTÓN INFERIOR "Y OTROS PARTIDOS"
+4. BLOQUE CONTACTO / ¡HAGAMOS UN PLAN!
      ========================================== */
-  .otros-partidos-footer {
+  .cta-politica-card {
+    border: 1px solid rgba(51, 255, 105, 0.22);
     display: flex;
-    justify-content: center;
-    padding-top: 0.25rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.35rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   }
 
-  .otros-partidos-btn {
-    border-color: rgba(51, 255, 105, 0.55);
-    color: var(--texto-default-color);
+  .cta-politica-title {
+    font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+    color: var(--titulos-default-color);
+  }
+
+  .cta-avatar-ring {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--color-acento), rgba(51, 255, 105, 0.25));
+    box-shadow: 0 0 26px rgba(51, 255, 105, 0.3);
+    margin: 0.25rem 0;
+  }
+
+  .cta-avatar-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    background-color: var(--default-color-similar);
+  }
+
+  .cta-person-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .cta-person-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .cta-person-role {
+    font-size: 0.9rem;
+    color: var(--color-acento);
+    opacity: 0.9;
+  }
+
+  .cta-socials-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin: 0.25rem 0;
+  }
+
+  a.cta-social-pill {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--default-color-similar);
+    border: 1.5px solid rgba(51, 255, 105, 0.35);
+    color: var(--color-acento);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
     transition:
       transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
       background-color 0.25s ease,
       color 0.25s ease,
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
+      box-shadow 0.3s ease;
   }
 
-  .otros-partidos-btn:hover {
+  a.cta-social-pill svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  a.cta-social-pill:hover {
+    transform: translateY(-3px) scale(1.08);
     background-color: var(--color-acento);
-    border-color: var(--color-acento);
     color: var(--texto-color-acento);
-    box-shadow: 0 12px 28px rgba(51, 255, 105, 0.3);
+    box-shadow: 0 0 22px rgba(51, 255, 105, 0.6);
+  }
+
+  .cta-whatsapp-wrap {
+    margin: 0.25rem 0;
+  }
+
+  .cta-wa-btn {
+    padding: 0.95rem 2rem;
+    font-size: 0.95rem;
+  }
+
+  .cta-politica-desc {
+    max-width: 600px;
+    font-size: 0.98rem;
+    color: var(--texto-default-color);
+    opacity: 0.85;
+    line-height: 1.7;
   }
 
   /* ==========================================
      RESPONSIVE MÓVIL
      ========================================== */
-  @media (max-width: 768px) {
-    .politica-container {
-      gap: 2.5rem;
+  @media (max-width: 820px) {
+    .politica-section-container {
+      margin: 2.75rem auto;
+      padding: 0 0.85rem;
     }
 
-    .partidos-grid {
-      grid-template-columns: minmax(0, 230px);
-      gap: 2.25rem;
+    .politica-bottom-container {
+      margin-bottom: 4.5rem;
     }
 
-    a.partido-link {
-      height: 145px;
+    .subservicios-grid {
+      grid-template-columns: 1fr;
     }
 
-    .partido-logo {
-      max-width: 220px;
-      max-height: 135px;
+    .arsenal-panel {
+      padding: 1.65rem 1.25rem;
+    }
+
+    .split-fullscreen-section {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    a.split-half {
+      min-height: 50svh;
+    }
+
+    .split-btn {
+      font-size: 0.84rem;
+      padding: 0.9rem 1.45rem;
     }
   }
 </style>
