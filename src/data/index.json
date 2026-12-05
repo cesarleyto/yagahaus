@@ -1,0 +1,54 @@
+{
+  "hero": {
+    "imagenes": [
+      "/assets/images/estudio1.jpg",
+      "/assets/images/head.jpg"
+    ],
+    "logoAlt": "yaga.haus — Estudio Creativo",
+    "prefijo": "CREAMOS",
+    "palabras": [
+      "PODCASTS",
+      "FOTOGRAFÍA",
+      "MÚSICA",
+      "IDENTIDAD VISUAL",
+      "INGENIERÍA DE DATOS",
+      "POSICIONAMIENTO",
+      "CAMPAÑAS POLÍTICAS"
+    ]
+  },
+  "intro": {
+    "tag": "ESTUDIO CREATIVO · TEHUANTEPEC",
+    "titulo": "Un lugar pensado para que tus ideas suenen y conecten."
+  },
+  "selectorHint": "SELECCIONA UNA CATEGORÍA",
+  "servicios": [
+    {
+      "id": "podcast",
+      "etiquetaCorta": "AUDIO / VIDEO",
+      "titulo": "Podcast, Entrevistas y Cápsulas",
+      "descripcion": "Grabación de audio y video en un set diseñado para conversar cómodo y verse impecable. Ideal para podcasts, entrevistas, cápsulas informativas y contenido listo para publicar en tus plataformas."
+    },
+    {
+      "id": "fotografia",
+      "etiquetaCorta": "FOTOGRAFÍA",
+      "titulo": "Estudio Fotográfico",
+      "descripcion": "Sesiones de retrato profesional, fotografía de producto, editorial y branding personal con iluminación controlada para que tu imagen proyecte seguridad y cercanía."
+    },
+    {
+      "id": "musica",
+      "etiquetaCorta": "MÚSICA",
+      "titulo": "Grabación y Producción Musical",
+      "descripcion": "Habitación con tratamiento acústico lista para capturar voces e instrumentos con claridad, respaldada por experiencia en composición, escritura de canciones y producción en Logic Pro para llevar tu tema desde la idea hasta el master."
+    },
+    {
+      "id": "estrategia",
+      "etiquetaCorta": "POSICIONAMIENTO",
+      "titulo": "Estrategias Digitales",
+      "descripcion": "Identidad visual, desarrollo web a medida, posicionamiento en buscadores, embudos de conversión y campañas políticas o comerciales diseñadas para transformar atención en resultados reales."
+    }
+  ],
+  "ctaFinal": {
+    "texto": "¡Hablemos de tu proyecto!",
+    "url": "/contacto"
+  }
+}

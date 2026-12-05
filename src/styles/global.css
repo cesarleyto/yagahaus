@@ -105,10 +105,16 @@ h1, h2, h3, h4 {
   font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem;
   text-transform: uppercase; text-decoration: none;
   padding: 0.8rem 1.5rem; border-radius: var(--radius-capsule);
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto Brinco */
+  box-shadow: 0 4px 18px rgba(51, 255, 105, 0.2);
+  transition:
+    transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.3s ease;
   border: none; cursor: pointer;
 }
-.btn-principal:hover { transform: scale(1.05); }
+.btn-principal:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 28px rgba(51, 255, 105, 0.65), 0 8px 25px rgba(51, 255, 105, 0.35);
+}
 
 /* Botón Outline */
 .btn-outline {

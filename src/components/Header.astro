@@ -3,12 +3,29 @@
 import nav from '../data/nav.json';
 import settings from '../data/settings.json';
 
-const enlaces = nav?.enlaces || [];
+interface SubEnlace {
+  texto: string;
+  url: string;
+}
+
+interface EnlaceNav {
+  texto: string;
+  url?: string;
+  submenu?: SubEnlace[];
+}
+
+const enlaces: EnlaceNav[] = nav?.enlaces || [];
 const botones = nav?.botones || [];
 const redes = settings?.redes || [];
+const showSocials = nav?.showSocials ?? true;
 
 // Detectar página activa
 const pathname = Astro.url.pathname;
+
+const isUrlActive = (url?: string) => {
+  if (!url) return false;
+  return pathname === url || (pathname.startsWith(url) && url !== '/');
+};
 
 // SOPORTE TOTAL PARA LAS 7 REDES SOCIALES DEL FORMULARIO
 const getSocialSvg = (platform: string) => {
@@ -29,15 +46,50 @@ const getSocialSvg = (platform: string) => {
   <header class="nav-capsule">
     
     <div class="nav-desktop-only">
-      <a href="/" style="display: flex; align-items: center;">
-        <img src="/assets/logo/logo.svg" alt={settings.title} style="height: 28px; width: auto;" />
+      <a href="/" class="nav-logo-link" aria-label="Inicio">
+        <img src="/assets/logo/logo.svg" alt={settings.title} class="nav-logo-img" />
       </a>
 
       <nav style="display: flex; gap: 1.5rem; align-items: center;">
         {enlaces.map((enlace) => {
-          const isActive = pathname === enlace.url || (pathname.startsWith(enlace.url) && enlace.url !== '/');
+          const hasSubmenu = Array.isArray(enlace.submenu) && enlace.submenu.length > 0;
+          const isParentActive = hasSubmenu
+            ? enlace.submenu!.some((sub) => isUrlActive(sub.url))
+            : isUrlActive(enlace.url);
+
+          if (hasSubmenu) {
+            return (
+              <div class="nav-dropdown" data-dropdown>
+                <button
+                  type="button"
+                  class={`nav-link nav-dropdown-trigger ${isParentActive ? 'active' : ''}`}
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                >
+                  <span>{enlace.texto}</span>
+                  <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+
+                <div class="nav-dropdown-menu" role="menu">
+                  {enlace.submenu!.map((sub) => (
+                    <a
+                      href={sub.url}
+                      role="menuitem"
+                      class={`nav-dropdown-item ${isUrlActive(sub.url) ? 'active' : ''}`}
+                    >
+                      <span class="dropdown-dot" aria-hidden="true"></span>
+                      <span>{sub.texto}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          }
+
           return (
-            <a href={enlace.url} class={`nav-link ${isActive ? 'active' : ''}`}>
+            <a href={enlace.url} class={`nav-link ${isParentActive ? 'active' : ''}`}>
               {enlace.texto}
             </a>
           );
@@ -55,11 +107,13 @@ const getSocialSvg = (platform: string) => {
         ))}
       </div>
 
-      <div style="display: flex; gap: 0.75rem; align-items: center; padding-right: 1rem; padding-left: 0.5rem;">
-        {redes.map((red: any) => (
-          <a href={red.url} target="_blank" rel="noopener noreferrer" class="social-nav-link" aria-label={red.red} set:html={getSocialSvg(red.red)} />
-        ))}
-      </div>
+      {showSocials && redes.length > 0 && (
+        <div style="display: flex; gap: 0.75rem; align-items: center; padding-right: 1rem; padding-left: 0.5rem;">
+          {redes.map((red: any) => (
+            <a href={red.url} target="_blank" rel="noopener noreferrer" class="social-nav-link" aria-label={red.red} set:html={getSocialSvg(red.red)} />
+          ))}
+        </div>
+      )}
     </div>
 
     <div class="nav-mobile-only" style="gap: 0.5rem;">
@@ -69,7 +123,7 @@ const getSocialSvg = (platform: string) => {
         </svg>
       </button>
 
-      <button class="menu-toggle" style="background:none; border:none; cursor:pointer; display: flex; align-items: center;" aria-label="Abrir Menú">
+      <button class="menu-toggle nav-logo-mobile-btn" aria-label="Abrir Menú">
         <img src="/assets/logo/logo.svg" alt={settings.title} style="height: 24px; width: auto;" />
       </button>
     </div>
@@ -87,9 +141,38 @@ const getSocialSvg = (platform: string) => {
     </button>
 
     <nav class="mobile-nav-links">
-      {enlaces.map((enlace) => (
-        <a href={enlace.url} class="nav-link menu-toggle-link" style="font-size: 1.25rem;">{enlace.texto}</a>
-      ))}
+      {enlaces.map((enlace) => {
+        const hasSubmenu = Array.isArray(enlace.submenu) && enlace.submenu.length > 0;
+
+        if (hasSubmenu) {
+          return (
+            <div class="mobile-submenu-block">
+              <span class="mobile-submenu-label">{enlace.texto}</span>
+              <div class="mobile-submenu-items">
+                {enlace.submenu!.map((sub) => (
+                  <a
+                    href={sub.url}
+                    class={`nav-link mobile-sub-link menu-toggle-link ${isUrlActive(sub.url) ? 'active' : ''}`}
+                  >
+                    <span class="mobile-sub-dot" aria-hidden="true"></span>
+                    <span>{sub.texto}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <a
+            href={enlace.url}
+            class={`nav-link menu-toggle-link ${isUrlActive(enlace.url) ? 'active' : ''}`}
+            style="font-size: 1.15rem;"
+          >
+            {enlace.texto}
+          </a>
+        );
+      })}
     </nav>
 
     <div class="mobile-nav-buttons">
@@ -103,16 +186,19 @@ const getSocialSvg = (platform: string) => {
       ))}
     </div>
 
-    <div class="mobile-nav-socials">
-      {redes.map((red: any) => (
-        <a href={red.url} target="_blank" rel="noopener noreferrer" class="social-nav-link" set:html={getSocialSvg(red.red)} />
-      ))}
-    </div>
+    {showSocials && redes.length > 0 && (
+      <div class="mobile-nav-socials">
+        {redes.map((red: any) => (
+          <a href={red.url} target="_blank" rel="noopener noreferrer" class="social-nav-link" set:html={getSocialSvg(red.red)} />
+        ))}
+      </div>
+    )}
 
   </div>
 </div>
 
 <script>
+  // Menú móvil
   const toggles = document.querySelectorAll('.menu-toggle');
   const links = document.querySelectorAll('.menu-toggle-link');
   const modal = document.getElementById('mobileMenu');
@@ -138,6 +224,44 @@ const getSocialSvg = (platform: string) => {
       document.body.style.overflow = '';
     }
   });
+
+  // Submenú desplegable en escritorio (clic + hover + cierre al hacer clic fuera)
+  const dropdowns = document.querySelectorAll<HTMLElement>('[data-dropdown]');
+
+  dropdowns.forEach((dropdown) => {
+    const trigger = dropdown.querySelector<HTMLButtonElement>('.nav-dropdown-trigger');
+
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dropdown.classList.contains('is-open');
+
+      dropdowns.forEach((d) => {
+        d.classList.remove('is-open');
+        d.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+
+      if (willOpen) {
+        dropdown.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', () => {
+    dropdowns.forEach((d) => {
+      d.classList.remove('is-open');
+      d.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      dropdowns.forEach((d) => {
+        d.classList.remove('is-open');
+        d.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
 </script>
 
 <style>
@@ -147,7 +271,167 @@ const getSocialSvg = (platform: string) => {
   
   .nav-desktop-only { display: flex; align-items: center; gap: 2rem; }
   .nav-mobile-only { display: none; align-items: center; }
-  
+
+  /* ==========================================
+     EFECTO HOVER + GLOW EN EL LOGOTIPO
+     ========================================== */
+  a.nav-logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none !important;
+    transition:
+      transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      filter 0.3s ease;
+  }
+
+  .nav-logo-img {
+    height: 28px;
+    width: auto;
+    display: block;
+    transition: filter 0.3s ease;
+  }
+
+  a.nav-logo-link:hover {
+    transform: scale(1.09);
+    filter: drop-shadow(0 0 12px rgba(51, 255, 105, 0.75)) drop-shadow(0 0 24px rgba(51, 255, 105, 0.4));
+  }
+
+  .nav-logo-mobile-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition:
+      transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      filter 0.3s ease;
+  }
+
+  .nav-logo-mobile-btn:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 12px rgba(51, 255, 105, 0.75));
+  }
+
+  /* ==========================================
+     SUBMENÚ DESPLEGABLE (ESCRITORIO)
+     ========================================== */
+  .nav-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-dropdown-trigger {
+    background: none;
+    border: none;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .dropdown-chevron {
+    width: 15px;
+    height: 15px;
+    color: var(--color-acento);
+    transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .nav-dropdown:hover .dropdown-chevron,
+  .nav-dropdown.is-open .dropdown-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-dropdown:hover .nav-dropdown-trigger,
+  .nav-dropdown.is-open .nav-dropdown-trigger {
+    color: var(--titulos-default-color);
+  }
+
+  /* Puente invisible para que no se cierre al mover el mouse hacia abajo */
+  .nav-dropdown::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 16px;
+  }
+
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    min-width: 280px;
+    background-color: var(--default-color);
+    border: 1px solid rgba(51, 255, 105, 0.28);
+    border-radius: 20px;
+    padding: 0.65rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 24px rgba(51, 255, 105, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.25s ease;
+    z-index: 200;
+  }
+
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown.is-open .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  a.nav-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: 12px;
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--texto-default-color);
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .dropdown-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    border-radius: 50%;
+    background-color: var(--color-acento);
+    box-shadow: 0 0 8px rgba(51, 255, 105, 0.7);
+    transition: transform 0.2s ease;
+  }
+
+  a.nav-dropdown-item:hover,
+  a.nav-dropdown-item.active {
+    background-color: rgba(51, 255, 105, 0.12);
+    color: var(--color-acento);
+    transform: translateX(3px);
+  }
+
+  a.nav-dropdown-item:hover .dropdown-dot {
+    transform: scale(1.3);
+  }
+
+  /* ==========================================
+     MÓVIL (LISTA EXPANDIDA DE ENTRADA)
+     ========================================== */
   .hamburger-btn {
     background: none; border: none; color: var(--titulos-default-color, #000); cursor: pointer; display: flex; align-items: center;
   }
@@ -175,9 +459,60 @@ const getSocialSvg = (platform: string) => {
     color: var(--texto-default-color, #000); cursor: pointer;
   }
 
-  .mobile-nav-links { display: flex; flex-direction: column; gap: 1.2rem; align-items: center; }
-  .mobile-nav-buttons { display: flex; flex-direction: column; gap: 0.8rem; align-items: center; }
-  .mobile-nav-socials { display: flex; justify-content: center; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); width: 100%; }
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .mobile-submenu-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .mobile-submenu-label {
+    font-family: var(--font-main);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--texto-default-color);
+    opacity: 0.7;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-submenu-items {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding-left: 0.75rem;
+    width: 100%;
+  }
+
+  a.mobile-sub-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.98rem !important;
+    text-align: left;
+    line-height: 1.3;
+  }
+
+  .mobile-sub-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    border-radius: 50%;
+    background-color: var(--color-acento);
+    box-shadow: 0 0 8px rgba(51, 255, 105, 0.75);
+  }
+
+  .mobile-nav-buttons { display: flex; flex-direction: column; gap: 0.8rem; align-items: center; width: 100%; }
+  .mobile-nav-socials { display: flex; justify-content: center; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); width: 100%; }
 
   /* === RESPONSIVE === */
   @media (max-width: 900px) {

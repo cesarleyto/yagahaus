@@ -1,14 +1,15 @@
 {
-  "title": "yaga.haus | Posicionamiento digital. Sobre cada métrica, cada nodo, cada conversión.",
-  "description": "El motor de desarrollo para marcas que exigen control total. No revendemos plantillas; desplegamos código a medida, embudos de conversión y ecosistemas web optimizados para el algoritmo. Analizamos tus necesidades, trazamos tu embudo y definimos el stack tecnológico exacto.",
-  "keywords": "desarrollo web a medida, headless CMS, optimización Core Web Vitals, embudos de conversión, SEO técnico, infraestructura digital, automatización de marketing, meta API conversiones, desarrollo web oaxaca, smart links creadores.",
-  "address": "",
+  "title": "yaga.haus | Estudio Creativo: Podcast, Fotografía, Música y Estrategia Digital.",
+  "description": "Estudio creativo y de producción en Tehuantepec. Grabamos podcasts, sesiones fotográficas, música y construimos identidad visual, campañas políticas y ecosistemas web de alto rendimiento para que proyectes tu marca con autoridad y conviertas audiencia en resultados reales.",
+  "keywords": "estudio creativo tehuantepec, estudio de podcast oaxaca, estudio fotografico istmo, produccion musical tehuantepec, identidad visual, campañas politicas oaxaca, desarrollo web a medida, posicionamiento digital, embudos de conversion, SEO tecnico.",
+  "address": "Emiliano Zapata No. 2, Barrio Santa María, Tehuantepec, Oax.",
   "email": "hola@yaga.haus",
   "telefonos": [
     {
       "tipo": "WhatsApp",
-      "nombre": "Whatsapp: 971 103 5995",
+      "nombre": "WhatsApp: 971 103 5995",
       "numero": "529711035995"
     }
-  ]
+  ],
+  "redes": []
 }

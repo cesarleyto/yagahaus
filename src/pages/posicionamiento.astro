@@ -1,0 +1,20 @@
+---
+/* src/pages/posicionamiento.astro */
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Servicios from '../components/Servicios.astro';
+import LastPost from '../components/LastPost.astro';
+import settings from '../data/settings.json';
+
+const nameProyecto = settings?.title || "Posicionamiento Web";
+const descGeneral = settings?.description || "";
+const SEOTitle = `${nameProyecto}`;
+---
+
+<Layout title={SEOTitle} description={descGeneral}>
+  <Hero />
+  <Servicios />
+  <main class="page-container" style="max-width: 1200px; margin: 8rem auto 6rem; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 6rem;">
+  <LastPost />
+  </main>
+</Layout>

@@ -2,21 +2,34 @@
   "showSocials": true,
   "enlaces": [
     {
-      "texto": "INICIO",
+      "texto": "ESTUDIO CREATIVO",
       "url": "/"
+    },
+    {
+      "texto": "SERVICIOS",
+      "submenu": [
+        {
+          "texto": "POSICIONAMIENTO",
+          "url": "/posicionamiento"
+        },
+        {
+          "texto": "CAMPAÑAS POLÍTICAS",
+          "url": "/politica"
+        },
+        {
+          "texto": "PODCAST: CUÉNTALE A MALENI",
+          "url": "/maleniruiz"
+        }
+      ]
     },
     {
       "texto": "BLOG",
       "url": "/blog"
-    },
-    {
-      "texto": "CAMPAÑAS POLÍTICAS",
-      "url": "/politica"
     }
   ],
   "botones": [
     {
-      "texto": "¡Contáctenos!",
+      "texto": "Contáctenos",
       "url": "/contacto"
     }
   ]
