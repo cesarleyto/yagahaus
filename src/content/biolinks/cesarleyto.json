@@ -1,0 +1,62 @@
+{
+  "slug": "cesarleyto",
+  "nombre": "CÉSAR LEYTO",
+  "avatar": "/assets/biolinks/cesarleyto.jpeg.avif",
+  "bio": "Nuevo EP 2027 ✨",
+  "tema": {
+    "fondoPrincipal": "#090305",
+    "fondoTarjeta": "#14070a",
+    "overlayOpacidad": 0.62,
+    "textoPrincipal": "#ffffff",
+    "textoSecundario": "#f3d5dc",
+    "acento": "#e11d48",
+    "gradienteInicio": "#2b050d",
+    "gradienteFin": "#0a0204"
+  },
+  "redes": [
+    {
+      "plataforma": "spotify",
+      "titulo": "Spotify • Escucha mi música",
+      "url": "https://open.spotify.com/intl-es/artist/765m7IqSuVEYCCObgNBC6o"
+    },
+    {
+      "plataforma": "instagram",
+      "titulo": "Instagram • @cesarleyto",
+      "url": "https://instagram.com/cesarleyto"
+    },
+    {
+      "plataforma": "tiktok",
+      "titulo": "TikTok • @cesarleytomx",
+      "url": "https://www.tiktok.com/@cesarleytomx"
+    },
+    {
+      "plataforma": "youtube",
+      "titulo": "YouTube • /cesarleyto",
+      "url": "https://youtube.com/cesarleyto"
+    },
+    {
+      "plataforma": "facebook",
+      "titulo": "Facebook • /cesarleyto",
+      "url": "https://facebook.com/cesarleyto"
+    },
+    {
+      "plataforma": "x",
+      "titulo": "X • @cesarleyto",
+      "url": "https://x.com/cesarleyto"
+    }
+  ],
+  "enlacesExtra": [
+    {
+      "titulo": "Taller YAGACUT • Diseño y Corte CNC / Láser",
+      "url": "https://yaga.haus/@yagacut"
+    }
+  ],
+  "videos": [
+    {
+      "plataforma": "youtube",
+      "titulo": "Playlist Oficial • César Leyto",
+      "url": "https://www.youtube.com/watch?v=ZEVpQa1SUzo&list=PLUJmm0pHWvpJ3V6IOJzGIZKCkrhiVPsOL&index=1",
+      "formato": "horizontal"
+    }
+  ]
+}
