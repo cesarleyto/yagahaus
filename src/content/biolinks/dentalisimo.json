@@ -1,0 +1,67 @@
+{
+  "slug": "dentalisimo",
+  "nombre": "Dentalísimo - Dra. Mayela Leyto",
+  "avatar": "/assets/biolinks/dentalisimo.jpg",
+  "bio": "🦷 Dentalísimo es una clínica integral de servicios odontológicos en Tehuantepec, Oaxaca.\n\n🧸 Odontología Infantil\n✨ Ortodoncia y Ortopedia\n😁 Diseño de Sonrisa\n💻 Odontología Digital\n🫧 Limpieza y Blanqueamiento\n⚕️ Cirugía e Implantología\n🩺 Endodoncia\n💆🏻‍♀️ Cirugía Estética Facial",
+  "tema": {
+    "fondoPrincipal": "#ffffff",
+    "fondoTarjeta": "#1995B2",
+    "overlayOpacidad": 0.85,
+    "textoPrincipal": "#ffffff",
+    "textoSecundario": "#e0fbfc",
+    "acento": "#1995B2",
+    "gradienteInicio": "#00b4d8",
+    "gradienteFin": "#0077b6"
+  },
+  "redes": [
+    {
+      "plataforma": "whatsapp",
+      "titulo": "WhatsApp • +52 971 104 5697",
+      "url": "https://wa.me/529711045697"
+    },
+    {
+      "plataforma": "tiktok",
+      "titulo": "TikTok • @dramayelaleyto",
+      "url": "https://www.tiktok.com/@dramayelaleyto"
+    },
+    {
+      "plataforma": "facebook",
+      "titulo": "Facebook • /dentalisimo",
+      "url": "https://www.facebook.com/dentalisimo"
+    }
+  ],
+  "contenido": [
+    {
+      "tipo": "enlace",
+      "titulo": "📅 Agenda tu cita por WhatsApp",
+      "url": "https://wa.me/529711045697?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Dental%C3%ADsimo"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "📞 Agenda vía llamada • 971 104 5697",
+      "url": "tel:+529711045697"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "🧸✨ Dentalísimo KIDS • Atención infantil",
+      "url": "https://dentalisimo.com/blog/dentalisimo-kids/"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "🌐 Sitio Web • www.dentalisimo.com",
+      "url": "https://dentalisimo.com"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "📍 Ubicación en Google Maps • Tehuantepec",
+      "url": "https://maps.app.goo.gl/87tjiw1h6mG1gQrJ7"
+    },
+    {
+      "tipo": "video",
+      "plataforma": "tiktok",
+      "titulo": "Dra. Mayela Leyto • Dentalísimo",
+      "url": "https://www.tiktok.com/@dramayelaleyto/video/7701575655552470290",
+      "formato": "vertical"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "ld",
+  "nombre": "Leaders Classroom",
+  "avatar": "/assets/biolinks/leadersclassroom.avif.jpeg",
+  "bio": "Aprende inglés de la forma más completa 🥇\nPrincipiantes, avanzados, adultos y niños.\n📍 Clases presenciales en Tehuantepec y en línea en todo el mundo.",
+  "tema": {
+    "fondoPrincipal": "#040a17",
+    "fondoTarjeta": "#081226",
+    "overlayOpacidad": 0.65,
+    "textoPrincipal": "#ffffff",
+    "textoSecundario": "#cbd5e1",
+    "acento": "#0084ff",
+    "gradienteInicio": "#002b7f",
+    "gradienteFin": "#030712"
+  },
+  "redes": [
+    {
+      "plataforma": "whatsapp",
+      "titulo": "WhatsApp • +52 971 132 2262",
+      "url": "https://wa.me/529711322262"
+    },
+    {
+      "plataforma": "instagram",
+      "titulo": "Instagram • @leadersclassroom",
+      "url": "https://instagram.com/leadersclassroom"
+    },
+    {
+      "plataforma": "facebook",
+      "titulo": "Facebook • @leadersclassroom",
+      "url": "https://facebook.com/leadersclassroom"
+    }
+  ],
+  "contenido": [
+    {
+      "tipo": "enlace",
+      "titulo": "Informes vía WhatsApp: ¡Inscríbete ahora!",
+      "url": "https://wa.me/529711322262?text=Hola%2C%20quiero%20informes%20de%20clases%20de%20ingl%C3%A9s"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "Cursos TOEFL / Inglés para titulación",
+      "url": "https://wa.me/529711322262?text=Hola%2C%20me%20interesan%20informes%20sobre%20los%20Cursos%20TOEFL%20e%20Ingl%C3%A9s%20para%20titulaci%C3%B3n"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "Oxford Placement Test • Evalúa tu nivel",
+      "url": "https://wa.me/529711322262?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20el%20Oxford%20Placement%20Test"
+    },
+    {
+      "tipo": "video",
+      "plataforma": "facebook",
+      "titulo": "Conoce nuestras clases • Leaders Classroom",
+      "url": "https://www.facebook.com/reel/1417007205513912",
+      "formato": "vertical"
+    },
+    {
+      "tipo": "video",
+      "plataforma": "facebook",
+      "titulo": "Aprende inglés con nosotros",
+      "url": "https://www.facebook.com/reel/831556051422382",
+      "formato": "vertical"
+    }
+  ]
+}
