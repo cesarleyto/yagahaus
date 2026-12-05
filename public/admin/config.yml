@@ -12,10 +12,10 @@ logo_url: "/assets/logo/logocms.svg"
 
 collections:
   # ==========================================
-  # 1. AJUSTES GLOBALES (Settings, Nav, Portada, Destacado)
+  # 1. AJUSTES GLOBALES (Settings, Nav, Inicio, Portada, Destacado)
   # ==========================================
   - name: "configuracion"
-    label: "⚙️ Ajustes"
+    label: "⚙️ Ajustes Generales"
     editor:
       preview: false
     files:
@@ -43,18 +43,27 @@ collections:
               - { label: "Red", name: "red", widget: "select", options: ["Facebook", "Instagram", "TikTok", "Spotify", "LinkedIn", "X", "YouTube"] }
               - { label: "URL de la cuenta", name: "url", widget: "string" }
 
-      - label: "Navegación (Menú)"
+      - label: "Navegación (Menú y Submenús)"
         name: "nav"
         file: "src/data/nav.json"
         fields:
           - { label: "Mostrar Redes Sociales en menú", name: "showSocials", widget: "boolean", default: true }
-          - label: "Enlaces Simples"
+          - label: "Enlaces del Menú"
             name: "enlaces"
             widget: "list"
             required: false
+            summary: "{{fields.texto}} ({{fields.url}})"
             fields:
-              - { label: "Texto", name: "texto", widget: "string" }
-              - { label: "URL (Ej: /sobre-nosotros)", name: "url", widget: "string" }
+              - { label: "Texto del Enlace", name: "texto", widget: "string" }
+              - { label: "URL (Dejar vacío si lleva submenú)", name: "url", widget: "string", required: false, hint: "Ej: /blog o /paginas/mi-pagina" }
+              - label: "Submenú (Opcional)"
+                name: "submenu"
+                widget: "list"
+                required: false
+                summary: "{{fields.texto}} -> {{fields.url}}"
+                fields:
+                  - { label: "Texto", name: "texto", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
           - label: "Botones Principales"
             name: "botones"
             widget: "list"
@@ -63,7 +72,48 @@ collections:
               - { label: "Texto del Botón", name: "texto", widget: "string" }
               - { label: "URL", name: "url", widget: "string" }
 
-      - label: "Portada (Home)"
+      - label: "Página de Inicio (Home Principal)"
+        name: "index_home"
+        file: "src/data/index.json"
+        fields:
+          - label: "Hero Principal"
+            name: "hero"
+            widget: "object"
+            fields:
+              - label: "Imágenes de Fondo / Carrusel"
+                name: "imagenes"
+                widget: "list"
+                field: { label: "Imagen", name: "imagen", widget: "image" }
+              - { label: "Texto Alternativo del Logo", name: "logoAlt", widget: "string" }
+              - { label: "Prefijo Animado", name: "prefijo", widget: "string", default: "CREAMOS" }
+              - label: "Palabras Rotativas"
+                name: "palabras"
+                widget: "list"
+                field: { label: "Palabra", name: "palabra", widget: "string" }
+          - label: "Introducción"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Etiqueta (Tag)", name: "tag", widget: "string" }
+              - { label: "Título", name: "titulo", widget: "string" }
+          - { label: "Texto Selector de Servicios", name: "selectorHint", widget: "string" }
+          - label: "Lista de Servicios"
+            name: "servicios"
+            widget: "list"
+            summary: "{{fields.titulo}} ({{fields.etiquetaCorta}})"
+            fields:
+              - { label: "ID Único", name: "id", widget: "string" }
+              - { label: "Etiqueta Corta", name: "etiquetaCorta", widget: "string" }
+              - { label: "Título del Servicio", name: "titulo", widget: "string" }
+              - { label: "Descripción", name: "descripcion", widget: "text" }
+          - label: "Botón de Cierre (CTA Final)"
+            name: "ctaFinal"
+            widget: "object"
+            fields:
+              - { label: "Texto", name: "texto", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+
+      - label: "Portada (Respaldo)"
         name: "portada"
         file: "src/data/portada.json"
         fields:
@@ -101,15 +151,119 @@ collections:
           - { label: "Descripción del Blog", name: "description", widget: "text" }
 
   # ==========================================
-  # 2. LANDING CAMPAÑA MC (src/data/mc.json)
+  # 2. CAMPAÑAS POLÍTICAS (Hub + Portafolios Naranja y Guinda)
   # ==========================================
-  - name: "campana_mc"
-    label: "🦅 Campaña MC"
+  - name: "campanas_politicas"
+    label: "🗳️ Campañas Políticas"
     editor:
       preview: false
     files:
-      - label: "Contenido Landing MC"
-        name: "mc"
+      - label: "Configuración de Página de Campañas Políticas (/politica)"
+        name: "politica_hub"
+        file: "src/data/politica.json"
+        media_folder: "/public/assets/images/politica"
+        public_folder: "/assets/images/politica"
+        fields:
+          - label: "🔍 SEO y Vista Previa"
+            name: "seo"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Título de la Pestaña", name: "title", widget: "string" }
+              - { label: "Descripción SEO", name: "description", widget: "text" }
+
+          - label: "🚀 Portada (Hero)"
+            name: "hero"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Etiqueta Superior (Tag)", name: "tag", widget: "string" }
+              - { label: "Prefijo Animado", name: "prefijo", widget: "string" }
+              - label: "Palabras Rotativas"
+                name: "palabras"
+                widget: "list"
+                field: { label: "Palabra", name: "palabra", widget: "string" }
+              - { label: "Descripción", name: "description", widget: "text" }
+              - { label: "Texto del Botón", name: "buttonText", widget: "string" }
+              - { label: "Enlace del Botón", name: "buttonLink", widget: "string", default: "#contacto" }
+              - { label: "Imagen de Portada", name: "image", widget: "image" }
+              - { label: "Texto Alternativo (ALT)", name: "imageAlt", widget: "string" }
+
+          - label: "🎯 Nuestro Arsenal (Tabs)"
+            name: "arsenal"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Etiqueta (Tag)", name: "tag", widget: "string" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Subtítulo", name: "subtitle", widget: "string" }
+              - label: "Tab 1: Producción"
+                name: "produccion"
+                widget: "object"
+                fields:
+                  - { label: "Nombre de Pestaña", name: "tabLabel", widget: "string" }
+                  - { label: "Encabezado", name: "heading", widget: "string" }
+                  - label: "Servicios de Producción"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Ícono", name: "icon", widget: "select", options: ["diseno", "foto", "spots", "edicion"] }
+                      - { label: "Etiqueta", name: "label", widget: "string" }
+              - label: "Tab 2: Estrategia"
+                name: "estrategia"
+                widget: "object"
+                fields:
+                  - { label: "Nombre de Pestaña", name: "tabLabel", widget: "string" }
+                  - { label: "Encabezado", name: "heading", widget: "string" }
+                  - { label: "Descripción", name: "descripcion", widget: "text" }
+              - label: "Tab 3: Activismo Digital"
+                name: "activismo"
+                widget: "object"
+                fields:
+                  - { label: "Nombre de Pestaña", name: "tabLabel", widget: "string" }
+                  - { label: "Encabezado", name: "heading", widget: "string" }
+                  - { label: "Descripción", name: "descripcion", widget: "text" }
+
+          - label: "🗂️ Accesos a Portafolios"
+            name: "portafolios"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Portafolio Naranja"
+                name: "naranja"
+                widget: "object"
+                fields:
+                  - { label: "Texto del Botón", name: "boton", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string", default: "/mc" }
+                  - { label: "Imagen", name: "imagen", widget: "image" }
+                  - { label: "Aria Label", name: "ariaLabel", widget: "string" }
+              - label: "Portafolio Guinda y otros"
+                name: "guinda"
+                widget: "object"
+                fields:
+                  - { label: "Texto del Botón", name: "boton", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string", default: "/campanas" }
+                  - { label: "Imagen", name: "imagen", widget: "image" }
+                  - { label: "Aria Label", name: "ariaLabel", widget: "string" }
+
+          - label: "📞 Bloque de Contacto (CTA)"
+            name: "cta"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Título del Bloque", name: "title", widget: "string" }
+              - { label: "Foto de Perfil", name: "foto", widget: "image" }
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Cargo / Firma", name: "cargo", widget: "string" }
+              - { label: "URL Facebook", name: "facebook", widget: "string", required: false }
+              - { label: "URL Instagram", name: "instagram", widget: "string", required: false }
+              - { label: "Correo Electrónico", name: "correo", widget: "string", required: false }
+              - { label: "Número de WhatsApp (Visible)", name: "whatsappNumero", widget: "string" }
+              - { label: "Enlace Directo wa.me", name: "whatsappLink", widget: "string" }
+              - { label: "Texto de Cierre", name: "descripcion", widget: "text" }
+
+      - label: "Configuración de Campañas Naranjas (/mc)"
+        name: "campana_naranja"
         file: "src/data/mc.json"
         media_folder: "/public/assets/images/mc"
         public_folder: "/assets/images/mc"
@@ -121,27 +275,14 @@ collections:
             fields:
               - { label: "Título de la Pestaña", name: "title", widget: "string" }
               - { label: "Descripción SEO", name: "description", widget: "text" }
-              - { label: "Imagen para Redes Sociales (WhatsApp/FB)", name: "ogImage", widget: "image" }
+              - { label: "Imagen para Redes Sociales", name: "ogImage", widget: "image", required: false }
 
-          - label: "🚀 Portada (Hero)"
-            name: "hero"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Etiqueta Superior (Badge)", name: "tag", widget: "string" }
-              - { label: "Título Principal", name: "title", widget: "string" }
-              - { label: "Descripción", name: "description", widget: "text" }
-              - { label: "Texto del Botón", name: "buttonText", widget: "string" }
-              - { label: "Enlace del Botón", name: "buttonLink", widget: "string", default: "#contacto" }
-              - { label: "Fotografía Principal", name: "image", widget: "image" }
-              - { label: "Texto Alternativo de Imagen (ALT)", name: "imageAlt", widget: "string" }
-
-          - label: "🎬 Portafolio de Campaña"
+          - label: "🎬 Portafolio Naranja"
             name: "portafolio"
             widget: "object"
             fields:
-              - { label: "Título de la Sección", name: "title", widget: "string" }
-              - { label: "Subtítulo", name: "subtitle", widget: "text" }
+              - { label: "Título de la Sección (Opcional)", name: "title", widget: "string", required: false }
+              - { label: "Subtítulo (Opcional)", name: "subtitle", widget: "text", required: false }
               - label: "Proyectos y Piezas"
                 name: "items"
                 widget: "list"
@@ -156,10 +297,11 @@ collections:
                       - { label: "Video (YouTube)", value: "video" }
                       - { label: "Galería de Imágenes / Gráficos", value: "imagen" }
                       - { label: "Estrategia", value: "estrategia" }
-                  - { label: "¿Es Video Vertical (YouTube Short)?", name: "esShort", widget: "boolean", default: false, required: false, hint: "Actívalo solo si es un video vertical/Short para adaptarlo en celulares." }
+                  - { label: "¿Es Video Vertical (YouTube Short)?", name: "esShort", widget: "boolean", default: false, required: false }
                   - { label: "Título del Proyecto", name: "titulo", widget: "string" }
                   - { label: "Cliente / Candidato", name: "cliente", widget: "string", required: false }
                   - { label: "ID de YouTube (Solo si es Video)", name: "youtubeId", widget: "string", required: false, hint: "Ej: si el link es youtu.be/6I1HZ_fiFnE, escribe solo 6I1HZ_fiFnE" }
+                  - { label: "Descripción del Proyecto / Caso", name: "descripcion", widget: "text", required: false }
                   - label: "Imágenes / Carrusel (Si es Imagen o Estrategia)"
                     name: "imagenes"
                     widget: "list"
@@ -167,26 +309,269 @@ collections:
                     summary: "{{fields.src}}"
                     fields:
                       - { label: "Imagen", name: "src", widget: "image" }
-                  - { label: "Descripción del Caso", name: "descripcion", widget: "text", required: false }
+                      - { label: "Descripción individual (Opcional)", name: "descripcion", widget: "text", required: false }
 
-          - label: "📞 Bloque de Contacto (CTA)"
-            name: "cta"
+      - label: "Configuración de Campañas Guinda y Otros (/campanas)"
+        name: "campana_guinda"
+        file: "src/data/campanas.json"
+        media_folder: "/public/assets/images/politica"
+        public_folder: "/assets/images/politica"
+        fields:
+          - label: "🔍 SEO y Vista Previa (Open Graph)"
+            name: "seo"
             widget: "object"
             collapsed: true
             fields:
-              - { label: "Título del Bloque", name: "title", widget: "string" }
-              - { label: "Foto de Perfil", name: "foto", widget: "image" }
-              - { label: "Nombre", name: "nombre", widget: "string" }
-              - { label: "Cargo / Firma", name: "cargo", widget: "string" }
-              - { label: "URL Facebook", name: "facebook", widget: "string", required: false }
-              - { label: "URL Instagram", name: "instagram", widget: "string", required: false }
-              - { label: "Correo Electrónico", name: "correo", widget: "string", required: false }
-              - { label: "Número de WhatsApp (Visible en el botón)", name: "whatsappNumero", widget: "string", hint: "Ej: 971 103 5995" }
-              - { label: "Enlace Directo wa.me", name: "whatsappLink", widget: "string" }
-              - { label: "Texto de Cierre", name: "descripcion", widget: "text" }
+              - { label: "Título de la Pestaña", name: "title", widget: "string" }
+              - { label: "Descripción SEO", name: "description", widget: "text" }
+              - { label: "Imagen para Redes Sociales", name: "ogImage", widget: "image", required: false }
+
+          - label: "🎬 Portafolio Guinda y Otros"
+            name: "portafolio"
+            widget: "object"
+            fields:
+              - { label: "Título de la Sección (Opcional)", name: "title", widget: "string", required: false }
+              - { label: "Subtítulo (Opcional)", name: "subtitle", widget: "text", required: false }
+              - label: "Proyectos y Piezas"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.titulo}} ({{fields.tipo}})"
+                media_folder: "/public/assets/images/politica/ejemplos"
+                public_folder: "/assets/images/politica/ejemplos"
+                fields:
+                  - label: "Tipo de Pieza"
+                    name: "tipo"
+                    widget: "select"
+                    options:
+                      - { label: "Video (YouTube)", value: "video" }
+                      - { label: "Galería de Imágenes / Gráficos", value: "imagen" }
+                      - { label: "Estrategia", value: "estrategia" }
+                  - { label: "¿Es Video Vertical (YouTube Short)?", name: "esShort", widget: "boolean", default: false, required: false }
+                  - { label: "Título del Proyecto", name: "titulo", widget: "string" }
+                  - { label: "Cliente / Candidato", name: "cliente", widget: "string", required: false }
+                  - { label: "ID de YouTube (Solo si es Video)", name: "youtubeId", widget: "string", required: false, hint: "Ej: si el link es youtu.be/6I1HZ_fiFnE, escribe solo 6I1HZ_fiFnE" }
+                  - { label: "Descripción del Proyecto / Caso", name: "descripcion", widget: "text", required: false }
+                  - label: "Imágenes / Carrusel (Si es Imagen o Estrategia)"
+                    name: "imagenes"
+                    widget: "list"
+                    required: false
+                    summary: "{{fields.src}}"
+                    fields:
+                      - { label: "Imagen", name: "src", widget: "image" }
+                      - { label: "Descripción individual (Opcional)", name: "descripcion", widget: "text", required: false }
 
   # ==========================================
-  # 3. SISTEMA RELACIONAL (Categorías y Autores)
+  # 3. LANDING PODCAST: CUÉNTALE A MALENI RUIZ
+  # ==========================================
+  - name: "podcast_maleni"
+    label: "🎙️ Cuéntale a Maleni Ruiz"
+    editor:
+      preview: false
+    files:
+      - label: "Contenido Página Maleni Ruiz (/maleniruiz)"
+        name: "maleniruiz"
+        file: "src/data/maleniruiz.json"
+        media_folder: "/public/assets/images/maleniruiz"
+        public_folder: "/assets/images/maleniruiz"
+        fields:
+          - label: "🔍 SEO y Metadatos"
+            name: "seo"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Título de la Pestaña", name: "title", widget: "string" }
+              - { label: "Descripción SEO", name: "description", widget: "text" }
+              - { label: "Imagen Open Graph (WhatsApp/FB)", name: "ogImage", widget: "image" }
+              - { label: "Favicon", name: "favicon", widget: "string", default: "/favicon.ico" }
+
+          - label: "🏷️ Marca y Logotipos"
+            name: "brand"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Nombre del Programa", name: "name", widget: "string" }
+              - { label: "Logo Navegación", name: "navLogo", widget: "image" }
+              - { label: "Logo Footer YAGA", name: "footerYagaLogo", widget: "image" }
+              - { label: "Logo Producido por YAGA.HAUS", name: "producerLogo", widget: "image" }
+              - { label: "Alt Productora", name: "producerAlt", widget: "string" }
+              - { label: "URL Productora", name: "producerUrl", widget: "string" }
+              - { label: "Logo Maleni Ruiz Noticias", name: "maleniNoticiasLogo", widget: "image" }
+              - { label: "Alt Maleni Noticias", name: "maleniNoticiasAlt", widget: "string" }
+              - { label: "URL Maleni Noticias", name: "maleniNoticiasUrl", widget: "string" }
+
+          - label: "🧭 Menú Interno de la Página"
+            name: "nav"
+            widget: "list"
+            collapsed: true
+            fields:
+              - { label: "Etiqueta", name: "label", widget: "string" }
+              - { label: "Ancla / Enlace", name: "href", widget: "string" }
+
+          - label: "🚀 Portada (Hero)"
+            name: "hero"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Retrato Maleni Ruiz", name: "portraitImage", widget: "image" }
+              - { label: "Alt Retrato", name: "portraitAlt", widget: "string" }
+              - { label: "Logo Cuéntale a Maleni", name: "logoImage", widget: "image" }
+              - { label: "Alt Logo", name: "logoAlt", widget: "string" }
+              - { label: "Descripción Principal", name: "description", widget: "text" }
+              - { label: "Texto del Botón", name: "buttonText", widget: "string" }
+              - { label: "Enlace del Botón", name: "buttonLink", widget: "string", default: "#paquete" }
+
+          - label: "👩‍💼 Sección: ¿Quién es Maleni Ruiz?"
+            name: "quienEs"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Etiqueta (Tag)", name: "tag", widget: "string" }
+              - { label: "Imagen de Fondo", name: "bgImage", widget: "image" }
+              - { label: "Alt Imagen de Fondo", name: "bgAlt", widget: "string" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Insignia (Badge)", name: "badge", widget: "string" }
+              - { label: "Biografía / Descripción", name: "description", widget: "text" }
+
+          - label: "📊 Sección: Alcance y Métricas"
+            name: "porqueMaleni"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Etiqueta (Tag)", name: "tag", widget: "string" }
+              - { label: "Título Página de Facebook", name: "facebookPageTitle", widget: "string" }
+              - { label: "URL Página de Facebook", name: "facebookPageUrl", widget: "string" }
+              - label: "Métricas Clave"
+                name: "metricas"
+                widget: "list"
+                summary: "{{fields.valor}} — {{fields.icono}}"
+                fields:
+                  - { label: "Ícono", name: "icono", widget: "select", options: ["seguidores", "visualizaciones", "espectadores", "electorado"] }
+                  - { label: "Cifra / Valor", name: "valor", widget: "string" }
+                  - { label: "Descripción", name: "etiqueta", widget: "text" }
+
+          - label: "🎬 Sección: Paquete Podcast y Cotización"
+            name: "paquete"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Etiqueta (Tag)", name: "tag", widget: "string" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Subtítulo", name: "subtitle", widget: "text" }
+              - { label: "Imagen de Fondo", name: "bgImage", widget: "image" }
+              - { label: "Alt Imagen de Fondo", name: "bgAlt", widget: "string" }
+              - { label: "Foto del Estudio", name: "showcaseImage", widget: "image" }
+              - { label: "Alt Foto del Estudio", name: "showcaseAlt", widget: "string" }
+              - { label: "Pie de Foto Estudio", name: "showcaseCaption", widget: "string" }
+              - label: "Entregables del Paquete"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { label: "Ícono", name: "icono", widget: "select", options: ["microfono", "shorts", "difusion", "camara", "locacion", "estudio"] }
+                  - { label: "Título", name: "titulo", widget: "string" }
+                  - { label: "Descripción", name: "descripcion", widget: "text" }
+              - { label: "Título Llamado a la Acción", name: "ctaTitle", widget: "string" }
+              - { label: "Texto del Botón WhatsApp", name: "ctaText", widget: "string" }
+              - { label: "Enlace Directo wa.me", name: "whatsappLink", widget: "string" }
+
+  # ==========================================
+  # 4. BIOLINKS (Perfiles /@slug sin arroba en nombre de archivo)
+  # ==========================================
+  - name: "biolinks"
+    label: "🔗 Biolinks (/@usuario)"
+    folder: "src/content/biolinks"
+    media_folder: "/public/assets/biolinks"
+    public_folder: "/assets/biolinks"
+    extension: "json"
+    format: "json"
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: "nombre"
+    fields:
+      - label: "Identificador URL (Slug sin @)"
+        name: "slug"
+        widget: "string"
+        required: false
+        pattern: ['^[a-z0-9-]+$', "Solo minúsculas, números y guiones. NO escribas el símbolo @."]
+        hint: "Escribe solo el nombre (ej: yagacut o cliente1). El sistema agregará el @ automáticamente para que la URL sea yaga.haus/@yagacut"
+      - { label: "Nombre del Perfil / Marca", name: "nombre", widget: "string" }
+      - { label: "Foto de Perfil (Cuadrada 1:1)", name: "avatar", widget: "image" }
+      - { label: "Descripción / Biografía", name: "bio", widget: "text" }
+
+      - label: "🎨 Paleta de Colores y Estilo"
+        name: "tema"
+        widget: "object"
+        collapsed: false
+        fields:
+          - { label: "Color de Fondo Principal", name: "fondoPrincipal", widget: "color", allowInput: true, default: "#050505" }
+          - { label: "Color de Fondo de Tarjeta", name: "fondoTarjeta", widget: "color", allowInput: true, default: "#0f0f0f" }
+          - { label: "Opacidad de Capa sobre Blur (0 a 1)", name: "overlayOpacidad", widget: "number", value_type: "float", min: 0, max: 1, step: 0.05, default: 0.65 }
+          - { label: "Color de Texto Principal", name: "textoPrincipal", widget: "color", allowInput: true, default: "#ffffff" }
+          - { label: "Color de Texto Secundario (Bio)", name: "textoSecundario", widget: "color", allowInput: true, default: "#d4d4d8" }
+          - { label: "Color de Acento y Glow (Marca)", name: "acento", widget: "color", allowInput: true, default: "#39ff14" }
+          - { label: "Degradado Fondo — Inicio", name: "gradienteInicio", widget: "color", allowInput: true, default: "#000000" }
+          - { label: "Degradado Fondo — Fin", name: "gradienteFin", widget: "color", allowInput: true, default: "#18181b" }
+
+      - label: "📱 Redes Sociales y Plataformas"
+        name: "redes"
+        widget: "list"
+        required: false
+        summary: "{{fields.titulo}} ({{fields.plataforma}})"
+        fields:
+          - label: "Plataforma"
+            name: "plataforma"
+            widget: "select"
+            options:
+              - { label: "Instagram", value: "instagram" }
+              - { label: "TikTok", value: "tiktok" }
+              - { label: "Facebook", value: "facebook" }
+              - { label: "YouTube", value: "youtube" }
+              - { label: "X (Twitter)", value: "x" }
+              - { label: "Spotify", value: "spotify" }
+              - { label: "Apple Music", value: "apple" }
+              - { label: "Amazon Music", value: "amazon" }
+              - { label: "Snapchat", value: "snapchat" }
+              - { label: "WhatsApp", value: "whatsapp" }
+              - { label: "Threads", value: "threads" }
+              - { label: "LinkedIn", value: "linkedin" }
+          - { label: "Título del Botón", name: "titulo", widget: "string", hint: "Ej: Instagram • @usuario" }
+          - { label: "Enlace (URL completa con https://)", name: "url", widget: "string" }
+
+      - label: "🔗 Enlaces Genéricos / Botones Extra"
+        name: "enlacesExtra"
+        widget: "list"
+        required: false
+        summary: "{{fields.titulo}}"
+        fields:
+          - { label: "Título del Botón", name: "titulo", widget: "string", hint: "Ej: Cotizar proyecto por WhatsApp" }
+          - { label: "Enlace (URL completa con https://)", name: "url", widget: "string" }
+
+      - label: "🎬 Videos Embebidos"
+        name: "videos"
+        widget: "list"
+        required: false
+        summary: "{{fields.titulo}} ({{fields.plataforma}})"
+        fields:
+          - label: "Plataforma de Video"
+            name: "plataforma"
+            widget: "select"
+            options:
+              - { label: "YouTube (Video o Short)", value: "youtube" }
+              - { label: "TikTok", value: "tiktok" }
+              - { label: "Instagram (Reel o Post)", value: "instagram" }
+              - { label: "Facebook (Video o Reel)", value: "facebook" }
+          - { label: "Título sobre el Video (Opcional)", name: "titulo", widget: "string", required: false }
+          - { label: "Enlace del Video (URL)", name: "url", widget: "string" }
+          - label: "Formato de Pantalla"
+            name: "formato"
+            widget: "select"
+            required: false
+            options:
+              - { label: "Horizontal (16:9)", value: "horizontal" }
+              - { label: "Vertical (9:16 Reels / TikTok / Shorts)", value: "vertical" }
+
+  # ==========================================
+  # 5. SISTEMA RELACIONAL (Categorías y Autores)
   # ==========================================
   - name: "categorias"
     label: "🏷️ Categorías del Blog"
@@ -218,22 +603,23 @@ collections:
           - { label: "URL", name: "url", widget: "string" }
 
   # ==========================================
-  # 4. CONSTRUCTORES DE CONTENIDO (Páginas y Blog)
+  # 6. CONSTRUCTORES DE CONTENIDO (Páginas en /paginas/ y Blog)
   # ==========================================
   - name: "paginas"
-    label: "📄 Páginas"
+    label: "📄 Páginas (/paginas/...)"
     folder: "src/content/paginas"
     media_folder: "/public/assets/images/paginas"
     public_folder: "/assets/images/paginas"
     create: true
     slug: "{{fields.slug}}"
+    preview_path: "paginas/{{slug}}"
     fields:
       - { label: "Título de la Página", name: "title", widget: "string" }
       - label: "Enlace de la página (URL)"
         name: "slug"
         widget: "string"
         pattern: ['^[a-z0-9-]+$', "Error: Solo usa minúsculas, números y guiones medio. Sin espacios ni acentos."]
-        hint: "Ej: sobre-nosotros. Este será el link. Para ponerlo en tu Menú de Navegación escribirás: /sobre-nosotros"
+        hint: "Ej: sobre-nosotros. Como las páginas viven en su carpeta, en tu Menú de Navegación escribirás: /paginas/sobre-nosotros"
       - { label: "Descripción SEO (Obligatoria)", name: "description", widget: "text" }
       - { label: "Fecha de publicación (Obligatoria)", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: true }
       - { label: "Imagen de Portada (Opcional)", name: "heroImage", widget: "image", required: false }
@@ -246,6 +632,7 @@ collections:
     public_folder: "/assets/images/blog"
     create: true
     slug: "{{slug}}"
+    preview_path: "blog/{{slug}}"
     fields:
       - { label: "Título del post", name: "title", widget: "string" }
       - { label: "Descripción SEO (Obligatoria)", name: "description", widget: "text" }

@@ -1,0 +1,117 @@
+{
+  "nombre": "ESTUDIO CREATIVO DEMO",
+  "avatar": "/assets/biolinks/ejemplo.jpg",
+  "bio": "Plantilla de prueba con paleta vibrante, todas las plataformas sociales, plataformas de música, enlaces personalizados y embeds de video en vivo.",
+  "tema": {
+    "fondoPrincipal": "#13071c",
+    "fondoTarjeta": "#1d0c2b",
+    "overlayOpacidad": 0.58,
+    "textoPrincipal": "#ffffff",
+    "textoSecundario": "#f3e8ff",
+    "acento": "#ff2e93",
+    "gradienteInicio": "#3b0764",
+    "gradienteFin": "#831843"
+  },
+  "redes": [
+    {
+      "plataforma": "instagram",
+      "titulo": "Instagram • Fotos y Reels",
+      "url": "https://instagram.com/yagacut"
+    },
+    {
+      "plataforma": "tiktok",
+      "titulo": "TikTok • Videos cortos",
+      "url": "https://tiktok.com/@yagacut"
+    },
+    {
+      "plataforma": "facebook",
+      "titulo": "Facebook • Página oficial",
+      "url": "https://facebook.com/yagacut"
+    },
+    {
+      "plataforma": "youtube",
+      "titulo": "YouTube • Canal oficial",
+      "url": "https://youtube.com"
+    },
+    {
+      "plataforma": "x",
+      "titulo": "X (Twitter) • Actualizaciones",
+      "url": "https://x.com"
+    },
+    {
+      "plataforma": "spotify",
+      "titulo": "Spotify • Escucha nuestra playlist",
+      "url": "https://open.spotify.com"
+    },
+    {
+      "plataforma": "apple",
+      "titulo": "Apple Music • Catálogo completo",
+      "url": "https://music.apple.com"
+    },
+    {
+      "plataforma": "amazon",
+      "titulo": "Amazon Music • Disponible ahora",
+      "url": "https://music.amazon.com"
+    },
+    {
+      "plataforma": "snapchat",
+      "titulo": "Snapchat • Historias exclusivas",
+      "url": "https://snapchat.com"
+    },
+    {
+      "plataforma": "whatsapp",
+      "titulo": "WhatsApp • Atención directa",
+      "url": "https://wa.me/529710000000"
+    },
+    {
+      "plataforma": "threads",
+      "titulo": "Threads • Comunidad",
+      "url": "https://threads.net"
+    },
+    {
+      "plataforma": "linkedin",
+      "titulo": "LinkedIn • Perfil profesional",
+      "url": "https://linkedin.com"
+    }
+  ],
+  "enlacesExtra": [
+    {
+      "titulo": "Visita nuestro sitio web principal",
+      "url": "https://yaga.haus"
+    },
+    {
+      "titulo": "Descarga nuestro catálogo PDF",
+      "url": "https://yaga.haus"
+    },
+    {
+      "titulo": "Agenda una cita o cotización",
+      "url": "https://yaga.haus"
+    }
+  ],
+  "videos": [
+    {
+      "plataforma": "youtube",
+      "titulo": "Ejemplo YouTube (Horizontal 16:9)",
+      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "formato": "horizontal"
+    },
+    {
+      "plataforma": "tiktok",
+      "titulo": "Ejemplo TikTok (Vertical 9:16)",
+      "url": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+      "formato": "vertical"
+    },
+    {
+      "plataforma": "instagram",
+      "titulo": "Ejemplo Instagram Reel / Post",
+      "url": "https://www.instagram.com/reel/C-8x1y2u3z4/",
+      "formato": "vertical"
+    },
+    {
+      "plataforma": "facebook",
+      "titulo": "Ejemplo Facebook Video",
+      "url": "https://www.facebook.com/facebook/videos/10153231379946729/",
+      "formato": "horizontal"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "Su entrevista / podcast con Maleni Ruiz",
+    "title": "Su Entrevista/Podcast con Maleni Ruiz",
     "description": "La oportunidad ideal para posicionar su imagen pública en la región. Converse con una periodista profesional de amplia trayectoria y respaldo de producción en estudio.",
     "ogImage": "/assets/images/maleniruiz/og-image.jpg",
     "favicon": "/favicon.ico"
@@ -17,10 +17,22 @@
     "maleniNoticiasUrl": "https://www.facebook.com/maleniruiznoticias"
   },
   "nav": [
-    { "label": "Inicio", "href": "#inicio" },
-    { "label": "Quién es Maleni", "href": "#quien-es" },
-    { "label": "Audiencia", "href": "#porque-maleni" },
-    { "label": "Paquete Podcast", "href": "#paquete" }
+    {
+      "label": "Inicio",
+      "href": "#inicio"
+    },
+    {
+      "label": "Quién es Maleni",
+      "href": "#quien-es"
+    },
+    {
+      "label": "Audiencia",
+      "href": "#porque-maleni"
+    },
+    {
+      "label": "Paquete Podcast",
+      "href": "#paquete"
+    }
   ],
   "hero": {
     "portraitImage": "/assets/images/maleniruiz/maleni-hero.webp",

@@ -1,0 +1,103 @@
+---
+/* src/pages/paginas/[slug].astro */
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('paginas');
+  return paginas.map((pagina: any) => ({
+    params: { slug: pagina.id }, 
+    props: { pagina },
+  }));
+}
+
+const { pagina } = Astro.props as { pagina: any };
+const { Content } = await render(pagina);
+
+// Formateador de fechas (Solo actuará si le pasamos una fecha válida)
+const formatDate = (date: Date) => {
+  if (!date) return "";
+  return new Intl.DateTimeFormat('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(date));
+};
+
+// Reconstrucción del Markdown original (Frontmatter + Cuerpo) para descarga directa
+const rawDate = pagina.data.pubDate ? new Date(pagina.data.pubDate).toISOString().split('T')[0] : '';
+const markdownContent = [
+  '---',
+  `title: '${String(pagina.data.title || '').replace(/'/g, "''")}'`,
+  pagina.data.description ? `description: '${String(pagina.data.description).replace(/'/g, "''")}'` : null,
+  rawDate ? `pubDate: ${rawDate}` : null,
+  pagina.data.heroImage ? `heroImage: ${pagina.data.heroImage}` : null,
+  '---',
+  '',
+  pagina.body || ''
+].filter((line) => line !== null).join('\n');
+
+const markdownDataUri = `data:text/markdown;charset=utf-8,${encodeURIComponent(markdownContent)}`;
+const cleanSlug = String(pagina.id).replace(/\.md$/, '');
+---
+
+<Layout 
+  title={pagina.data.title} 
+  description={pagina.data.description} 
+  image={pagina.data.heroImage}
+>
+  
+  <div class="post-layout-wrapper">
+    
+    {pagina.data.heroImage && (
+      <div class="post-hero-wrapper">
+        <div class="hero-aspect-ratio" style={`background-image: url('${pagina.data.heroImage}');`}>
+          <div class="hero-dark-gradient"></div>
+          
+          <div class="hero-text-overlay">
+            <h1 class="hero-title">
+              {pagina.data.title}
+            </h1>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <main class="content-block fondo-default">
+      <article class="contenido-cliente">
+        <Content />
+      </article>
+
+      {/* PIE DE PÁGINA: FECHA DE ACTUALIZACIÓN (OPCIONAL) + DESCARGAR MD */}
+      <div class="post-meta-footer">
+        {pagina.data.pubDate ? (
+          <p class="post-meta-date">
+            Última actualización: {formatDate(pagina.data.pubDate)}
+          </p>
+        ) : (
+          <span></span>
+        )}
+
+        <a 
+          href={markdownDataUri} 
+          download={`${cleanSlug}.md`} 
+          class="download-md-link"
+          title="Descargar fuente en formato Markdown"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Descargar MD</span>
+        </a>
+      </div>
+    </main>
+
+    <div style="display: flex; justify-content: center; width: 100%;">
+      <a href="/" class="btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);">
+          <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+        <span>Volver al Inicio</span>
+      </a>
+    </div>
+
+  </div>
+</Layout>
