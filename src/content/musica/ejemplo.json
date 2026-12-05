@@ -1,0 +1,130 @@
+{
+  "slug": "ejemplo",
+  "portada": "/assets/biolinks/cesarleyto.jpeg.avif",
+  "etiqueta": "SENCILLO",
+  "fechaLanzamiento": "2027-01-15T00:00:00-06:00",
+  "titulo": "Noches de Neón (Demo Pre-Save)",
+  "subtituloArtista": "César Leyto ft. Artista Invitado",
+  "tema": {
+    "fondoPrincipal": "#090305",
+    "fondoTarjeta": "#14070a",
+    "overlayOpacidad": 0.65,
+    "textoPrincipal": "#ffffff",
+    "textoSecundario": "#f3d5dc",
+    "acento": "#e11d48",
+    "gradienteInicio": "#2b050d",
+    "gradienteFin": "#0a0204"
+  },
+  "contenido": [
+    {
+      "tipo": "tienda",
+      "plataforma": "spotify",
+      "titulo": "Pre-save / Escuchar en Spotify",
+      "url": "https://open.spotify.com/intl-es/artist/765m7IqSuVEYCCObgNBC6o"
+    },
+    {
+      "tipo": "tienda",
+      "plataforma": "apple",
+      "titulo": "Pre-add / Escuchar en Apple Music",
+      "url": "https://music.apple.com"
+    },
+    {
+      "tipo": "tienda",
+      "plataforma": "amazon",
+      "titulo": "Escuchar en Amazon Music",
+      "url": "https://music.amazon.com"
+    },
+    {
+      "tipo": "tienda",
+      "plataforma": "youtube_music",
+      "titulo": "Escuchar en YouTube Music",
+      "url": "https://music.youtube.com"
+    },
+    {
+      "tipo": "tienda",
+      "plataforma": "deezer",
+      "titulo": "Escuchar en Deezer",
+      "url": "https://www.deezer.com"
+    },
+    {
+      "tipo": "tienda",
+      "plataforma": "tidal",
+      "titulo": "Escuchar en Tidal",
+      "url": "https://tidal.com"
+    },
+    {
+      "tipo": "tienda",
+      "plataforma": "soundcloud",
+      "titulo": "Escuchar en SoundCloud",
+      "url": "https://soundcloud.com"
+    },
+    {
+      "tipo": "tienda",
+      "plataforma": "bandcamp",
+      "titulo": "Descargar en Bandcamp",
+      "url": "https://bandcamp.com"
+    },
+    {
+      "tipo": "tienda",
+      "plataforma": "otra",
+      "titulo": "Claro Música / Otras tiendas",
+      "url": "https://yaga.haus"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "Merch Oficial y Preventa Física",
+      "url": "https://yaga.haus"
+    },
+    {
+      "tipo": "video",
+      "plataforma": "youtube",
+      "titulo": "Video Oficial / Visualizer",
+      "url": "https://www.youtube.com/watch?v=ZEVpQa1SUzo",
+      "formato": "horizontal"
+    }
+  ],
+  "artistas": [
+    {
+      "nombre": "César Leyto",
+      "avatar": "/assets/biolinks/cesarleyto.jpeg.avif",
+      "redes": [
+        {
+          "plataforma": "instagram",
+          "titulo": "Instagram • @cesarleyto",
+          "url": "https://instagram.com/cesarleyto"
+        },
+        {
+          "plataforma": "tiktok",
+          "titulo": "TikTok • @cesarleytomx",
+          "url": "https://www.tiktok.com/@cesarleytomx"
+        },
+        {
+          "plataforma": "spotify",
+          "titulo": "Spotify • César Leyto",
+          "url": "https://open.spotify.com/intl-es/artist/765m7IqSuVEYCCObgNBC6o"
+        },
+        {
+          "plataforma": "youtube",
+          "titulo": "YouTube • /cesarleyto",
+          "url": "https://youtube.com/cesarleyto"
+        }
+      ]
+    },
+    {
+      "nombre": "Artista Invitado (Ejemplo Colaboración)",
+      "avatar": "/assets/biolinks/ejemplo.jpg",
+      "redes": [
+        {
+          "plataforma": "instagram",
+          "titulo": "Instagram • Artista Invitado",
+          "url": "https://instagram.com"
+        },
+        {
+          "plataforma": "spotify",
+          "titulo": "Spotify • Artista Invitado",
+          "url": "https://open.spotify.com"
+        }
+      ]
+    }
+  ]
+}

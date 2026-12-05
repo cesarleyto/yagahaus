@@ -96,7 +96,7 @@ collections:
             fields:
               - { label: "Etiqueta (Tag)", name: "tag", widget: "string" }
               - { label: "Título", name: "titulo", widget: "string" }
-          - { label: "Texto Selector de Servicios", name: "selectorHint", widget: "string" }
+              - { label: "Texto Selector de Servicios", name: "selectorHint", widget: "string" }
           - label: "Lista de Servicios"
             name: "servicios"
             widget: "list"
@@ -584,7 +584,140 @@ collections:
                   - { label: "Vertical (9:16 Reels / TikTok / Shorts)", value: "vertical" }
 
   # ==========================================
-  # 5. SISTEMA RELACIONAL (Categorías y Autores)
+  # 5. MÚSICA Y LANZAMIENTOS (/m/slug — Pre-save y Campañas)
+  # ==========================================
+  - name: "musica"
+    label: "🎵 Música y Lanzamientos (/m/...)"
+    folder: "src/content/musica"
+    media_folder: "/public/assets/musica"
+    public_folder: "/assets/musica"
+    extension: "json"
+    format: "json"
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: "titulo"
+    fields:
+      - label: "Identificador URL (Slug)"
+        name: "slug"
+        widget: "string"
+        pattern: ['^[a-z0-9-]+$', "Solo minúsculas, números y guiones. Ej: vales-mil o presave-ep"]
+        hint: "La URL quedará corta como: yaga.haus/m/tu-slug"
+      - { label: "Portada del Lanzamiento (Cuadrada 1:1)", name: "portada", widget: "image" }
+      - { label: "Etiqueta de Formato (En mayúsculas)", name: "etiqueta", widget: "string", default: "SENCILLO", hint: "Ej: SENCILLO, SINGLE, EP, ÁLBUM, PLAYLIST, REMIX" }
+      - label: "Fecha y Hora de Lanzamiento"
+        name: "fechaLanzamiento"
+        widget: "datetime"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm"
+        hint: "Si la fecha es futura mostrará reloj en cuenta regresiva; si ya pasó mostrará 'Lanzado el [fecha]'."
+      - { label: "Título de la Canción / Proyecto", name: "titulo", widget: "string" }
+      - { label: "Subtítulo de Artista(s)", name: "subtituloArtista", widget: "string", hint: "Ej: César Leyto o César Leyto ft. Invitado" }
+
+      - label: "🎨 Paleta de Colores y Estilo"
+        name: "tema"
+        widget: "object"
+        collapsed: true
+        fields:
+          - { label: "Color de Fondo Principal", name: "fondoPrincipal", widget: "color", allowInput: true, default: "#050505" }
+          - { label: "Color de Fondo de Tarjeta", name: "fondoTarjeta", widget: "color", allowInput: true, default: "#0f0f0f" }
+          - { label: "Opacidad de Capa sobre Blur (0 a 1)", name: "overlayOpacidad", widget: "number", value_type: "float", min: 0, max: 1, step: 0.05, default: 0.65 }
+          - { label: "Color de Texto Principal", name: "textoPrincipal", widget: "color", allowInput: true, default: "#ffffff" }
+          - { label: "Color de Texto Secundario", name: "textoSecundario", widget: "color", allowInput: true, default: "#d4d4d8" }
+          - { label: "Color de Acento y Glow", name: "acento", widget: "color", allowInput: true, default: "#39ff14" }
+          - { label: "Degradado Fondo — Inicio", name: "gradienteInicio", widget: "color", allowInput: true, default: "#000000" }
+          - { label: "Degradado Fondo — Fin", name: "gradienteFin", widget: "color", allowInput: true, default: "#18181b" }
+
+      - label: "🎧 Tiendas Musicales, Enlaces y Videos (Arrastra para ordenar)"
+        name: "contenido"
+        widget: "list"
+        typeKey: "tipo"
+        required: false
+        types:
+          - label: "🎵 Plataforma / Tienda Musical"
+            name: "tienda"
+            summary: "🎵 {{fields.titulo}} ({{fields.plataforma}})"
+            fields:
+              - label: "Plataforma Musical"
+                name: "plataforma"
+                widget: "select"
+                options:
+                  - { label: "Spotify", value: "spotify" }
+                  - { label: "Apple Music", value: "apple" }
+                  - { label: "Amazon Music", value: "amazon" }
+                  - { label: "YouTube Music", value: "youtube_music" }
+                  - { label: "Deezer", value: "deezer" }
+                  - { label: "Tidal", value: "tidal" }
+                  - { label: "SoundCloud", value: "soundcloud" }
+                  - { label: "Bandcamp", value: "bandcamp" }
+                  - { label: "Otra plataforma (Ícono genérico)", value: "otra" }
+              - { label: "Texto del Botón", name: "titulo", widget: "string", hint: "Ej: Escuchar en Spotify / Pre-save en Apple Music" }
+              - { label: "Enlace (URL)", name: "url", widget: "string" }
+
+          - label: "🔗 Botón de Enlace Genérico"
+            name: "enlace"
+            summary: "🔗 {{fields.titulo}}"
+            fields:
+              - { label: "Texto del Botón", name: "titulo", widget: "string", hint: "Ej: Letra oficial, Merch o Descarga" }
+              - { label: "Enlace (URL)", name: "url", widget: "string" }
+
+          - label: "🎬 Video o Visualizer Embebido"
+            name: "video"
+            summary: "🎬 {{fields.titulo}} ({{fields.plataforma}})"
+            fields:
+              - label: "Plataforma"
+                name: "plataforma"
+                widget: "select"
+                options:
+                  - { label: "YouTube (Video, Short o Playlist)", value: "youtube" }
+                  - { label: "TikTok", value: "tiktok" }
+                  - { label: "Instagram (Reel o Post)", value: "instagram" }
+                  - { label: "Facebook (Video o Reel)", value: "facebook" }
+              - { label: "Título sobre el Video (Opcional)", name: "titulo", widget: "string", required: false }
+              - { label: "Enlace (URL)", name: "url", widget: "string" }
+              - label: "Formato de Pantalla"
+                name: "formato"
+                widget: "select"
+                required: false
+                options:
+                  - { label: "Horizontal (16:9)", value: "horizontal" }
+                  - { label: "Vertical (9:16 Reels / TikTok / Shorts)", value: "vertical" }
+
+      - label: "🎤 Perfiles de Artista(s) al Pie (1 o más para colaboraciones)"
+        name: "artistas"
+        widget: "list"
+        required: false
+        summary: "🎤 {{fields.nombre}}"
+        fields:
+          - { label: "Nombre del Artista", name: "nombre", widget: "string" }
+          - { label: "Foto de Perfil del Artista", name: "avatar", widget: "image" }
+          - label: "Redes Sociales del Artista"
+            name: "redes"
+            widget: "list"
+            required: false
+            summary: "{{fields.plataforma}} — {{fields.titulo}}"
+            fields:
+              - label: "Plataforma"
+                name: "plataforma"
+                widget: "select"
+                options:
+                  - { label: "Instagram", value: "instagram" }
+                  - { label: "TikTok", value: "tiktok" }
+                  - { label: "YouTube", value: "youtube" }
+                  - { label: "Spotify", value: "spotify" }
+                  - { label: "Apple Music", value: "apple" }
+                  - { label: "Amazon Music", value: "amazon" }
+                  - { label: "Facebook", value: "facebook" }
+                  - { label: "X (Twitter)", value: "x" }
+                  - { label: "Threads", value: "threads" }
+                  - { label: "WhatsApp", value: "whatsapp" }
+                  - { label: "Snapchat", value: "snapchat" }
+                  - { label: "LinkedIn", value: "linkedin" }
+              - { label: "Texto Alternativo / Tooltip", name: "titulo", widget: "string", hint: "Ej: Instagram • @cesarleyto" }
+              - { label: "Enlace (URL)", name: "url", widget: "string" }
+
+  # ==========================================
+  # 6. SISTEMA RELACIONAL (Categorías y Autores)
   # ==========================================
   - name: "categorias"
     label: "🏷️ Categorías del Blog"
@@ -616,7 +749,7 @@ collections:
           - { label: "URL", name: "url", widget: "string" }
 
   # ==========================================
-  # 6. CONSTRUCTORES DE CONTENIDO (Páginas en /paginas/ y Blog)
+  # 7. CONSTRUCTORES DE CONTENIDO (Páginas en /paginas/ y Blog)
   # ==========================================
   - name: "paginas"
     label: "📄 Páginas (/paginas/...)"

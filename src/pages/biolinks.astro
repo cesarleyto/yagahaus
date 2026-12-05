@@ -1,0 +1,454 @@
+---
+/* src/pages/biolinks.astro */
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const todosBiolinks = await getCollection('biolinks');
+const todaMusica = await getCollection('musica');
+
+const perfiles = todosBiolinks
+  .map((entry) => {
+    const cleanSlug = (entry.data.slug || entry.id.replace(/\.json$/i, '')).replace(/^@+/, '');
+    return {
+      slug: cleanSlug,
+      href: `/@${cleanSlug}`,
+      nombre: entry.data.nombre,
+      avatar: entry.data.avatar,
+      acento: entry.data.tema?.acento || 'var(--accent)',
+    };
+  })
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+const lanzamientos = todaMusica
+  .map((entry) => {
+    const cleanSlug = (entry.data.slug || entry.id.replace(/\.json$/i, '')).replace(/^\/+|\/+$/g, '');
+    return {
+      slug: cleanSlug,
+      href: `/m/${cleanSlug}`,
+      titulo: entry.data.titulo,
+      artista: entry.data.subtituloArtista,
+      portada: entry.data.portada,
+      acento: entry.data.tema?.acento || 'var(--accent)',
+    };
+  })
+  .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
+---
+
+<Layout
+  title="Biolinks | YAGA.HAUS"
+  description="Biolinks"
+>
+  <main class="biolinks-index-page">
+    <!-- Pantalla de bloqueo con clave -->
+    <section id="gate-overlay" class="gate-wrapper" aria-label="Acceso restringido">
+      <div class="gate-card">
+        <div class="gate-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h1 class="gate-title">Biolinks</h1>
+        <form id="gate-form" class="gate-form" autocomplete="off">
+          <input
+            id="gate-input"
+            type="password"
+            placeholder="Clave de acceso"
+            aria-label="Clave de acceso"
+            required
+          />
+          <button type="submit" class="btn-principal">Entrar</button>
+        </form>
+        <p id="gate-error" class="gate-error" role="alert" hidden>
+          Clave incorrecta. Intenta de nuevo.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contenido protegido: Cuadrículas -->
+    <section id="biolinks-content" class="index-container" hidden>
+      <!-- Lista 1: Biolinks -->
+      <header class="index-header">
+        <h1 class="index-title">Biolinks</h1>
+      </header>
+
+      {perfiles.length === 0 ? (
+        <p class="empty-msg">No hay biolinks registrados aún.</p>
+      ) : (
+        <div class="biolinks-grid">
+          {perfiles.map((item) => (
+            <a
+              href={item.href}
+              class="biolink-card"
+              style={`--card-accent: ${item.acento}; text-decoration: none;`}
+            >
+              <div class="avatar-ring">
+                <img
+                  src={item.avatar}
+                  alt={item.nombre}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="biolink-name">{item.nombre}</span>
+              <span class="biolink-handle">@{item.slug}</span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <!-- Lista 2: Biolinks Save (/m/) -->
+      <div class="section-divider"></div>
+
+      <header class="index-header">
+        <h2 class="index-title">Biolinks Save</h2>
+      </header>
+
+      {lanzamientos.length === 0 ? (
+        <p class="empty-msg">No hay lanzamientos registrados aún.</p>
+      ) : (
+        <div class="biolinks-grid">
+          {lanzamientos.map((item) => (
+            <a
+              href={item.href}
+              class="biolink-card"
+              style={`--card-accent: ${item.acento}; text-decoration: none;`}
+            >
+              <div class="cover-ring">
+                <img
+                  src={item.portada}
+                  alt={`${item.titulo} - ${item.artista}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="biolink-name">{item.titulo}</span>
+              <span class="biolink-sub">{item.artista}</span>
+              <span class="biolink-handle">/m/{item.slug}</span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div class="admin-action">
+        <a
+          href="/admin/index.html"
+          class="btn-principal"
+          style="text-decoration: none;"
+        >
+          Ir al Administrador
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script is:inline>
+  (function () {
+    const CLAVE_VALIDA = 'biolinks';
+    const STORAGE_KEY = 'yagahaus_biolinks_unlocked';
+
+    const gate = document.getElementById('gate-overlay');
+    const content = document.getElementById('biolinks-content');
+    const form = document.getElementById('gate-form');
+    const input = document.getElementById('gate-input');
+    const errorMsg = document.getElementById('gate-error');
+
+    function desbloquear() {
+      if (gate) gate.hidden = true;
+      if (content) content.hidden = false;
+    }
+
+    if (sessionStorage.getItem(STORAGE_KEY) === 'true') {
+      desbloquear();
+      return;
+    }
+
+    if (input) input.focus();
+
+    form?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const valor = (input?.value || '').trim();
+
+      if (valor === CLAVE_VALIDA) {
+        sessionStorage.setItem(STORAGE_KEY, 'true');
+        if (errorMsg) errorMsg.hidden = true;
+        desbloquear();
+      } else {
+        if (errorMsg) errorMsg.hidden = false;
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    });
+  })();
+</script>
+
+<style>
+  .biolinks-index-page {
+    min-height: calc(100vh - 160px);
+    padding: 4rem 1.25rem 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Gate de clave */
+  .gate-wrapper {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+  }
+
+  .gate-wrapper[hidden],
+  .index-container[hidden] {
+    display: none !important;
+  }
+
+  .gate-card {
+    background: rgba(18, 18, 22, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.25rem;
+    padding: 2.25rem 1.75rem;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+  }
+
+  .gate-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 1rem;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--accent, currentColor);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .gate-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.35rem;
+    color: #ffffff;
+  }
+
+  .gate-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .gate-form input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .gate-form input:focus {
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .gate-form .btn-principal {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .gate-error {
+    margin: 0.85rem 0 0;
+    font-size: 0.85rem;
+    color: #fb7185;
+  }
+
+  /* Índice y Cuadrículas */
+  .index-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .index-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .index-title {
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0;
+    color: #ffffff;
+  }
+
+  .section-divider {
+    height: 1px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 3.75rem 0 3.25rem;
+  }
+
+  .empty-msg {
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  .biolinks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .biolink-card,
+  .biolink-card:hover,
+  .biolink-card:focus,
+  .biolink-card:visited {
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+
+  .biolink-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.75rem 1.15rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff;
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .biolink-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--card-accent) !important;
+    box-shadow: 0 14px 34px -10px color-mix(in srgb, var(--card-accent) 45%, transparent);
+  }
+
+  .biolink-card * {
+    text-decoration: none !important;
+  }
+
+  /* Avatar circular para Biolinks */
+  .avatar-ring {
+    width: 96px;
+    height: 96px;
+    border-radius: 999px;
+    padding: 3px;
+    margin-bottom: 1rem;
+    border: 2px solid color-mix(in srgb, var(--card-accent) 65%, transparent);
+    transition: transform 0.28s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .biolink-card:hover .avatar-ring {
+    transform: scale(1.06);
+    border-color: var(--card-accent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--card-accent) 50%, transparent);
+  }
+
+  .avatar-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 999px;
+    display: block;
+  }
+
+  /* Portada cuadrada redondeada para Biolinks Save */
+  .cover-ring {
+    width: 104px;
+    height: 104px;
+    border-radius: 18px;
+    padding: 3px;
+    margin-bottom: 1rem;
+    border: 2px solid color-mix(in srgb, var(--card-accent) 65%, transparent);
+    transition: transform 0.28s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .biolink-card:hover .cover-ring {
+    transform: scale(1.06);
+    border-color: var(--card-accent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--card-accent) 50%, transparent);
+  }
+
+  .cover-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+  }
+
+  .biolink-name {
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+    color: #ffffff;
+  }
+
+  .biolink-sub {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 0.3rem;
+  }
+
+  .biolink-handle {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--card-accent);
+    opacity: 0.9;
+  }
+
+  /* Contenedor botón Administrador */
+  .admin-action {
+    margin-top: 3.25rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .admin-action .btn-principal,
+  .admin-action .btn-principal:hover,
+  .admin-action .btn-principal:focus,
+  .admin-action .btn-principal:visited {
+    text-decoration: none !important;
+  }
+
+  @media (max-width: 480px) {
+    .biolinks-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .biolink-card {
+      padding: 1.35rem 0.85rem;
+    }
+
+    .avatar-ring {
+      width: 80px;
+      height: 80px;
+    }
+
+    .cover-ring {
+      width: 86px;
+      height: 86px;
+    }
+  }
+</style>

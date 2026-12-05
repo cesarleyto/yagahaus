@@ -1,0 +1,1229 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const lanzamientos = await getCollection('musica');
+  return lanzamientos.map((item) => {
+    const cleanSlug = (item.data.slug || item.id.replace(/\.json$/i, '')).replace(/^\/+|\/+$/g, '');
+    return {
+      params: { slug: cleanSlug },
+      props: { item },
+    };
+  });
+}
+
+const { item } = Astro.props;
+const {
+  portada,
+  etiqueta = 'SENCILLO',
+  fechaLanzamiento,
+  titulo,
+  subtituloArtista,
+  tema,
+  contenido = [],
+  artistas = [],
+} = item.data;
+
+const fullUrl = Astro.url.href;
+const ogImageUrl = new URL(portada, Astro.url.origin).href;
+const pageTitle = `${titulo} — ${subtituloArtista} | yaga.haus`;
+const metaDescription = `${etiqueta.toUpperCase()} • ${titulo} de ${subtituloArtista}. Escúchalo en tu plataforma favorita.`;
+
+function formatFechaEspanol(isoStr: string) {
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return isoStr;
+  return d.toLocaleDateString('es-MX', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'America/Mexico_City',
+  });
+}
+
+const fechaFormateada = formatFechaEspanol(fechaLanzamiento);
+
+function getEmbedData(video: { plataforma: string; url: string; formato?: 'horizontal' | 'vertical' }) {
+  const { plataforma, url, formato } = video;
+
+  if (plataforma === 'youtube') {
+    const isShort = url.includes('/shorts/');
+    const videoMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+    const listMatch = url.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+    const id = videoMatch ? videoMatch[1] : '';
+    const listId = listMatch ? listMatch[1] : '';
+
+    let embedUrl = url;
+    if (id && listId) {
+      embedUrl = `https://www.youtube.com/embed/${id}?list=${listId}`;
+    } else if (listId) {
+      embedUrl = `https://www.youtube.com/embed/videoseries?list=${listId}`;
+    } else if (id) {
+      embedUrl = `https://www.youtube.com/embed/${id}`;
+    }
+
+    return {
+      src: embedUrl,
+      aspect: formato || (isShort ? 'vertical' : 'horizontal'),
+    };
+  }
+
+  if (plataforma === 'tiktok') {
+    const match = url.match(/\/video\/(\d+)/);
+    const id = match ? match[1] : '';
+    return {
+      src: id ? `https://www.tiktok.com/embed/v2/${id}` : url,
+      aspect: formato || 'vertical',
+    };
+  }
+
+  if (plataforma === 'instagram') {
+    const cleanUrl = url.split('?')[0].replace(/\/$/, '');
+    return {
+      src: cleanUrl.endsWith('/embed') ? cleanUrl : `${cleanUrl}/embed`,
+      aspect: formato || 'vertical',
+    };
+  }
+
+  if (plataforma === 'facebook') {
+    const isReel = url.includes('/reel/');
+    return {
+      src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`,
+      aspect: formato || (isReel ? 'vertical' : 'horizontal'),
+    };
+  }
+
+  return { src: url, aspect: formato || 'horizontal' };
+}
+
+const icons: Record<string, string> = {
+  // Tiendas musicales
+  spotify: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>`,
+  apple: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94.99-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.17-.53 2.84-1.34z"/></svg>`,
+  amazon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.958 10.09c0 1.232.029 2.256-.591 3.351-.502.891-1.301 1.438-2.186 1.438-1.214 0-1.922-.924-1.922-2.292 0-2.692 2.415-3.182 4.7-3.182v.685zm3.186 7.705a.66.66 0 0 1-.753.074c-1.06-.879-1.249-1.287-1.832-2.126-1.75 1.785-2.99 2.319-5.259 2.319-2.685 0-4.773-1.656-4.773-4.971 0-2.589 1.403-4.351 3.401-5.214 1.732-.759 4.152-.897 6.002-1.105v-.413c0-.759.059-1.656-.387-2.311-.387-.586-1.127-.828-1.78-.828-1.209 0-2.287.621-2.55 1.908-.054.286-.262.567-.548.581l-3.063-.331c-.258-.058-.544-.266-.471-.662C6.819 1.654 9.914.5 12.691.5c1.435 0 3.311.382 4.442 1.469 1.435 1.339 1.298 3.124 1.298 5.069v4.593c0 1.381.573 1.986 1.112 2.733.19.266.232.584-.01.782-.602.503-1.674 1.438-2.263 1.961l-.126-.312zm3.896 2.132C18.31 21.849 14.374 23 11.025 23 6.265 23 1.983 21.239-1.24 18.308c-.253-.229-.027-.541.277-.363 3.498 2.036 7.826 3.261 12.297 3.261 3.016 0 6.333-.625 9.383-1.919.46-.195.845.302.323.64z"/></svg>`,
+  youtube_music: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg>`,
+  deezer: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.81 4.16v3.03H24V4.16h-5.19zM6.27 8.38v3.027h5.189V8.38H6.27zm12.54 0v3.027H24V8.38h-5.19zM6.27 12.594v3.027h5.189v-3.027H6.27zm6.271 0v3.027h5.19v-3.027h-5.19zm6.27 0v3.027H24v-3.027h-5.19zM0 16.81v3.029h5.19v-3.03H0zm6.27 0v3.029h5.189v-3.03H6.27zm6.271 0v3.029h5.19v-3.03h-5.19zm6.27 0v3.029H24v-3.03h-5.19z"/></svg>`,
+  tidal: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.012 3.992L8.008 7.996 4.004 3.992 0 7.996 4.004 12l4.004-4.004L12.012 12l-4.004 4.004 4.004 4.004 4.004-4.004L12.012 12l4.004-4.004-4.004-4.004zm4.004 4.004L20.02 12l4.004-4.004-4.004-4.004-4.004 4.004z"/></svg>`,
+  soundcloud: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.56 8.87V17h8.76c1.85-.13 3.38-1.66 3.38-3.54 0-1.94-1.57-3.52-3.52-3.52-.54 0-1.05.13-1.51.35-.35-2.77-2.71-4.91-5.58-4.91-.55 0-1.08.08-1.53.23v3.26zm-2.3 1.38V17h1.15V9.97c-.4.06-.78.15-1.15.28zm-2.3 1.48V17h1.15v-5.61c-.41.09-.79.21-1.15.34zm-2.3 1.29V17h1.15v-4.27c-.41.08-.8.18-1.15.29zm-2.3 1.15V17h1.15v-3.08c-.41.07-.8.15-1.15.25zM0 15.32c0 .93.75 1.68 1.68 1.68h.07v-3.35h-.07C.75 13.65 0 14.4 0 15.32z"/></svg>`,
+  bandcamp: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>`,
+
+  // Redes sociales
+  instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
+  tiktok: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+  facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>`,
+  youtube: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+  x: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+  snapchat: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-3.1 0-5.4 2.2-5.4 5.3 0 .8.2 1.7.3 2.2-.3.2-.7.2-1.1.1-.4-.1-.9-.1-1.2.2-.3.3-.3.8 0 1.1.3.3.8.5 1.3.7.3.1.5.2.5.4 0 .2-.2.5-.5.9-.9 1.2-2.2 2.2-3.7 2.6-.4.1-.7.4-.6.8.1.4.5.7 1.1.8.8.2 1.5.3 2.1.5.2.1.3.4.4.8.1.4.3.8.8.8.4 0 .9-.2 1.5-.3.7-.2 1.5-.3 2.4-.3.9 0 1.7.1 2.4.3.6.1 1.1.3 1.5.3.5 0 .7-.4.8-.8.1-.4.2-.7.4-.8.6-.2 1.3-.3 2.1-.5.6-.1 1-.4 1.1-.8.1-.4-.2-.7-.6-.8-1.5-.4-2.8-1.4-3.7-2.6-.3-.4-.5-.7-.5-.9 0-.2.2-.3.5-.4.5-.2 1-.4 1.3-.7.3-.3.3-.8 0-1.1-.3-.3-.8-.3-1.2-.2-.4.1-.8.1-1.1-.1.1-.5.3-1.4.3-2.2C17.4 4.2 15.1 2 12 2z"/></svg>`,
+  whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.49l4.614-1.471A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.77 9.77 0 0 1-4.983-1.363l-.357-.212-3.702 1.18 1.201-3.606-.233-.37A9.772 9.772 0 0 1 2.182 12c0-5.414 4.404-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.414-4.404 9.818-9.818 9.818z"/></svg>`,
+  threads: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>`,
+  linkedin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" type="image/jpeg" href={portada} />
+    <link rel="canonical" href={fullUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="music.song" />
+    <meta property="og:site_name" content="yaga.haus" />
+    <meta property="og:url" content={fullUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:alt" content={`${titulo} - ${subtituloArtista}`} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+
+  <body
+    style={`
+      --bg-main: ${tema.fondoPrincipal};
+      --bg-card: ${tema.fondoTarjeta};
+      --overlay-opacity: ${tema.overlayOpacidad};
+      --text-main: ${tema.textoPrincipal};
+      --text-muted: ${tema.textoSecundario};
+      --accent: ${tema.acento};
+      --grad-start: ${tema.gradienteInicio};
+      --grad-end: ${tema.gradienteFin};
+    `}
+  >
+    <!-- Fondo fijo con blur y degradado -->
+    <div class="fixed-bg" aria-hidden="true">
+      <img src={portada} alt="" class="bg-image" />
+      <div class="bg-overlay"></div>
+    </div>
+
+    <main class="page-wrapper">
+      <article class="bio-card">
+        <!-- Barra superior -->
+        <header class="card-topbar">
+          <a href="/" class="brand-icon-wrap" title="Ir a yaga.haus">
+            <span class="custom-svg-mask brand-icon"></span>
+          </a>
+
+          <button
+            type="button"
+            id="openShareBtn"
+            class="share-trigger-btn"
+            aria-label="Compartir lanzamiento"
+            title="Compartir lanzamiento"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </button>
+        </header>
+
+        <!-- 1. Portada de tamaño casi completo del módulo -->
+        <section class="release-hero">
+          <div class="cover-glow-wrap">
+            <div class="cover-frame">
+              <img src={portada} alt={`${titulo} - ${subtituloArtista}`} class="cover-img" />
+            </div>
+          </div>
+
+          <!-- 2. Etiquetas: Formato (Mayúsculas) + Reloj Cuenta Regresiva / Lanzado el -->
+          <div class="badges-row">
+            <span class="release-badge format-badge">{etiqueta}</span>
+
+            <span
+              id="releaseCountdownBadge"
+              class="release-badge date-badge"
+              data-release-date={fechaLanzamiento}
+              data-formatted-date={fechaFormateada}
+            >
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span id="releaseCountdownText">Lanzado el {fechaFormateada}</span>
+            </span>
+          </div>
+
+          <!-- 3. Título del Track + Subtítulo Artista -->
+          <h1 class="release-title">{titulo}</h1>
+          <p class="release-artist-sub">{subtituloArtista}</p>
+        </section>
+
+        <!-- 4. Flujo intercalable de Tiendas Musicales, Enlaces Genéricos y Videos -->
+        {contenido.length > 0 && (
+          <section class="content-stream" aria-label="Plataformas y contenido">
+            {contenido.map((bloque, idx) => {
+              if (bloque.tipo === 'tienda') {
+                const svgIcon = icons[bloque.plataforma];
+                return (
+                  <a
+                    href={bloque.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-btn"
+                    style={`animation-delay: ${0.05 * idx}s`}
+                  >
+                    <span class="link-icon">
+                      {svgIcon ? (
+                        <Fragment set:html={svgIcon} />
+                      ) : (
+                        <span class="custom-svg-mask link-brand-svg"></span>
+                      )}
+                    </span>
+                    <span class="link-label">{bloque.titulo}</span>
+                    <span class="link-arrow" aria-hidden="true">↗</span>
+                  </a>
+                );
+              }
+
+              if (bloque.tipo === 'enlace') {
+                return (
+                  <a
+                    href={bloque.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-btn link-btn-generic"
+                    style={`animation-delay: ${0.05 * idx}s`}
+                  >
+                    <span class="link-icon">
+                      <span class="custom-svg-mask link-brand-svg"></span>
+                    </span>
+                    <span class="link-label">{bloque.titulo}</span>
+                    <span class="link-arrow" aria-hidden="true">↗</span>
+                  </a>
+                );
+              }
+
+              if (bloque.tipo === 'video') {
+                const embed = getEmbedData(bloque);
+                return (
+                  <div class="video-card" style={`animation-delay: ${0.05 * idx}s`}>
+                    {bloque.titulo && <p class="video-title">{bloque.titulo}</p>}
+                    <div class={`video-frame ${embed.aspect}`}>
+                      <iframe
+                        src={embed.src}
+                        title={bloque.titulo || `Video de ${bloque.plataforma}`}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                      />
+                    </div>
+                  </div>
+                );
+              }
+            })}
+          </section>
+        )}
+
+        <!-- 5. Módulo inferior de Artista(s) (Título centrado + Foto chica izquierda + Nombre y Redes derecha) -->
+        {artistas.length > 0 && (
+          <section class="artists-credits" aria-label="Artistas participantes">
+            <h2 class="artists-section-heading">Sigue en redes sociales</h2>
+
+            {artistas.map((artista) => (
+              <div class="artist-credit-card">
+                <div class="artist-mini-avatar">
+                  <img src={artista.avatar} alt={artista.nombre} loading="lazy" />
+                </div>
+
+                <div class="artist-credit-info">
+                  <h3 class="artist-credit-name">{artista.nombre}</h3>
+
+                  {artista.redes && artista.redes.length > 0 && (
+                    <nav class="artist-socials-row" aria-label={`Redes sociales de ${artista.nombre}`}>
+                      {artista.redes.map((red) => (
+                        <a
+                          href={red.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="artist-social-pill"
+                          title={red.titulo}
+                          aria-label={red.titulo}
+                        >
+                          <span class="sr-only">{red.titulo}</span>
+                          <span class="artist-social-svg" set:html={icons[red.plataforma]} />
+                        </a>
+                      ))}
+                    </nav>
+                  )}
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <!-- Disclaimer interno -->
+        <footer class="card-footer">
+          <p>
+            © Biolinks desarrollado por{' '}
+            <a href="https://yaga.haus" target="_blank" rel="noopener noreferrer">
+              <strong>yaga.haus</strong>
+            </a>
+          </p>
+        </footer>
+      </article>
+
+      <!-- Logo completo externo contrastado -->
+      <a href="/" class="external-logo-wrap" aria-label="Volver al inicio" title="Ir al inicio">
+        <span class="external-logo-mask" role="img" aria-label="Biolinks"></span>
+      </a>
+    </main>
+
+    <!-- Modal de Compartir -->
+    <div id="shareModal" class="modal-backdrop" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+        <div class="modal-header">
+          <h2 id="shareModalTitle">Compartir lanzamiento</h2>
+          <button type="button" id="closeShareBtn" class="modal-close" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="share-socials">
+          <a
+            href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${titulo} — ${subtituloArtista} ${fullUrl}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-social-item"
+          >
+            <span class="share-circle" set:html={icons.whatsapp} />
+            <span>WhatsApp</span>
+          </a>
+
+          <a
+            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-social-item"
+          >
+            <span class="share-circle" set:html={icons.facebook} />
+            <span>Facebook</span>
+          </a>
+
+          <a
+            href={`fb-messenger://share/?link=${encodeURIComponent(fullUrl)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-social-item"
+          >
+            <span class="share-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259S17.523 2 12 2zm.993 12.468-2.547-2.717-4.97 2.717 5.467-5.803 2.609 2.717 4.908-2.717-5.467 5.803z"/></svg>
+            </span>
+            <span>Messenger</span>
+          </a>
+
+          <a
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Escucha "${titulo}" de ${subtituloArtista}`)}&url=${encodeURIComponent(fullUrl)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-social-item"
+          >
+            <span class="share-circle" set:html={icons.x} />
+            <span>X</span>
+          </a>
+        </div>
+
+        <div class="copy-url-box">
+          <input type="text" id="slugUrlInput" value={fullUrl} readonly />
+          <button type="button" id="copyUrlBtn">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        min-height: 100dvh;
+        overflow-x: hidden;
+      }
+
+      @keyframes cardEntrance {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes itemSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes subtleGlowPulse {
+        0%, 100% {
+          box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 32%, transparent), 0 16px 36px rgba(0, 0, 0, 0.58);
+        }
+        50% {
+          box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 52%, transparent), 0 20px 44px rgba(0, 0, 0, 0.68);
+        }
+      }
+
+      @keyframes dotPulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.8); }
+      }
+
+      /* Fondo fijo con blur */
+      .fixed-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        background: var(--bg-main);
+      }
+
+      .bg-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.15);
+        filter: blur(30px) saturate(1.15);
+      }
+
+      .bg-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, var(--grad-start), var(--bg-main) 55%, var(--grad-end));
+        opacity: var(--overlay-opacity);
+      }
+
+      /* Contenedor principal */
+      .page-wrapper {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem 3rem;
+        gap: 1.85rem;
+      }
+
+      /* Tarjeta central */
+      .bio-card {
+        width: 100%;
+        max-width: 560px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 100%), var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 30px;
+        padding: 1.75rem 1.85rem 2rem;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(18px);
+        animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      }
+
+      @media (max-width: 600px) {
+        .bio-card {
+          padding: 1.4rem 1.25rem 1.75rem;
+          border-radius: 26px;
+        }
+      }
+
+      .bio-card:hover {
+        border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 36px color-mix(in srgb, var(--accent) 22%, transparent);
+      }
+
+      /* Barra superior */
+      .card-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+
+      .brand-icon-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+      }
+
+      .custom-svg-mask {
+        display: inline-block;
+        background-color: var(--accent);
+        -webkit-mask-image: url('/assets/logo/iconobiolinks.svg');
+        mask-image: url('/assets/logo/iconobiolinks.svg');
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+      }
+
+      .brand-icon {
+        width: 30px;
+        height: 30px;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+      }
+
+      .brand-icon-wrap:hover .brand-icon {
+        transform: scale(1.15) rotate(-6deg);
+        filter: drop-shadow(0 0 10px var(--accent));
+      }
+
+      .share-trigger-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-main);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .share-trigger-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .share-trigger-btn:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--bg-main);
+        box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 70%, transparent);
+        transform: translateY(-3px) scale(1.06);
+      }
+
+      /* Hero de Lanzamiento */
+      .release-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 1.75rem;
+      }
+
+      /* Portada grande casi al ancho completo del módulo */
+      .cover-glow-wrap {
+        width: 100%;
+        max-width: 440px;
+        margin-bottom: 1.25rem;
+        border-radius: 26px;
+        transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .cover-glow-wrap:hover {
+        transform: translateY(-6px) scale(1.02);
+      }
+
+      .cover-frame {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 26px;
+        overflow: hidden;
+        border: 2.5px solid color-mix(in srgb, var(--accent) 70%, rgba(255, 255, 255, 0.25));
+        animation: subtleGlowPulse 4s ease-in-out infinite;
+        transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .cover-glow-wrap:hover .cover-frame {
+        animation: none;
+        border-color: var(--accent);
+        box-shadow:
+          0 0 28px var(--accent),
+          0 0 60px color-mix(in srgb, var(--accent) 55%, transparent),
+          0 18px 38px rgba(0, 0, 0, 0.7);
+      }
+
+      .cover-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .cover-glow-wrap:hover .cover-img {
+        transform: scale(1.04);
+      }
+
+      /* Fila de Badges: Formato + Cuenta regresiva / Lanzado el */
+      .badges-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.55rem;
+        margin-bottom: 1rem;
+      }
+
+      .release-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-main);
+      }
+
+      .format-badge {
+        border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--accent);
+      }
+
+      .date-badge {
+        text-transform: none;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .date-badge.is-upcoming {
+        border-color: color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.15));
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .date-badge.is-upcoming .badge-dot {
+        animation: dotPulse 1.4s ease-in-out infinite;
+      }
+
+      /* Título del track + Subtítulo Artista */
+      .release-title {
+        font-size: clamp(1.55rem, 4vw, 1.95rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.18;
+        margin-bottom: 0.35rem;
+        background: linear-gradient(90deg, var(--text-main), color-mix(in srgb, var(--accent) 48%, var(--text-main)));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .release-artist-sub {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        letter-spacing: -0.01em;
+      }
+
+      /* Flujo intercalado de tiendas, enlaces y videos */
+      .content-stream {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      .link-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.95rem;
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border-radius: 17px;
+        text-decoration: none;
+        color: var(--text-main);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        animation: itemSlideIn 0.45s ease both;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .link-btn:hover {
+        transform: translateY(-3px) scale(1.015);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), rgba(255, 255, 255, 0.06));
+        border-color: var(--accent);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px color-mix(in srgb, var(--accent) 40%, transparent);
+      }
+
+      .link-btn:active {
+        transform: translateY(0) scale(0.99);
+      }
+
+      .link-icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        color: var(--text-main);
+        transition: color 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .link-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .link-brand-svg {
+        width: 22px;
+        height: 22px;
+        background-color: var(--text-main);
+        transition: background-color 0.25s ease;
+      }
+
+      .link-btn:hover .link-icon {
+        color: var(--accent);
+        transform: scale(1.12);
+      }
+
+      .link-btn:hover .link-brand-svg {
+        background-color: var(--accent);
+      }
+
+      .link-label {
+        flex: 1;
+        text-align: left;
+        font-size: 0.97rem;
+        font-weight: 600;
+      }
+
+      .link-arrow {
+        font-size: 0.95rem;
+        opacity: 0.45;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .link-btn:hover .link-arrow {
+        opacity: 1;
+        transform: translate(3px, -3px);
+      }
+
+      /* Videos embebidos */
+      .video-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 0.85rem;
+        animation: itemSlideIn 0.45s ease both;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .video-card:hover {
+        border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      .video-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 0.65rem;
+        padding-left: 0.25rem;
+      }
+
+      .video-frame {
+        position: relative;
+        width: 100%;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #000000;
+      }
+
+      .video-frame.horizontal {
+        aspect-ratio: 16 / 9;
+      }
+
+      .video-frame.vertical {
+        aspect-ratio: 9 / 16;
+        max-height: 540px;
+        margin: 0 auto;
+      }
+
+      .video-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* Módulo inferior de Artista(s) participantes */
+      .artists-credits {
+        margin-top: 1.85rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .artists-section-heading {
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        letter-spacing: 0.02em;
+        margin-bottom: 0.15rem;
+      }
+
+      .artist-credit-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1.05rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.25s ease;
+      }
+
+      .artist-credit-card:hover {
+        border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+        background: rgba(255, 255, 255, 0.065);
+        transform: translateY(-2px);
+      }
+
+      .artist-mini-avatar {
+        width: 64px;
+        height: 64px;
+        flex-shrink: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 2px solid color-mix(in srgb, var(--accent) 65%, rgba(255, 255, 255, 0.2));
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      }
+
+      .artist-mini-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .artist-credit-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .artist-credit-name {
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1.2;
+      }
+
+      .artist-socials-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .artist-social-pill {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--text-main);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        text-decoration: none;
+        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .artist-social-svg {
+        width: 15px;
+        height: 15px;
+        display: grid;
+        place-items: center;
+      }
+
+      .artist-social-svg svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .artist-social-pill:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--bg-main);
+        transform: translateY(-2px) scale(1.1);
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 55%, transparent);
+      }
+
+      /* Footer interno */
+      .card-footer {
+        margin-top: 1.75rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        opacity: 0.85;
+      }
+
+      .card-footer a {
+        color: var(--text-main);
+        text-decoration: none;
+        transition: color 0.25s ease;
+      }
+
+      .card-footer a:hover {
+        color: var(--accent);
+      }
+
+      /* Logo externo contrastado */
+      .external-logo-wrap {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        padding: 0.35rem 0.75rem;
+        border-radius: 12px;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .external-logo-wrap:hover {
+        transform: translateY(-3px) scale(1.05);
+      }
+
+      .external-logo-mask {
+        display: inline-block;
+        width: 142px;
+        height: 38px;
+        background-color: var(--text-main);
+        opacity: 0.9;
+        -webkit-mask-image: url('/assets/logo/biolinks.svg');
+        mask-image: url('/assets/logo/biolinks.svg');
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        transition: opacity 0.25s ease, filter 0.25s ease, background-color 0.25s ease;
+      }
+
+      .external-logo-wrap:hover .external-logo-mask {
+        opacity: 1;
+        filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 65%, transparent));
+      }
+
+      /* Modal de Compartir */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(8px);
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+      }
+
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-width: 410px;
+        background: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 22px;
+        padding: 1.35rem;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.2rem;
+      }
+
+      .modal-header h2 {
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .modal-close {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+      }
+
+      .share-socials {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .share-social-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .share-circle {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--text-main);
+        display: grid;
+        place-items: center;
+        transition: all 0.25s ease;
+      }
+
+      .share-circle svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .share-social-item:hover .share-circle {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--bg-main);
+        box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 60%, transparent);
+      }
+
+      .copy-url-box {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 12px;
+        padding: 0.4rem 0.45rem 0.4rem 0.75rem;
+      }
+
+      .copy-url-box input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        outline: none;
+        min-width: 0;
+      }
+
+      .copy-url-box button {
+        background: var(--accent);
+        color: var(--bg-main);
+        border: none;
+        border-radius: 8px;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: filter 0.2s ease, background-color 0.2s ease;
+      }
+
+      .copy-url-box button:hover {
+        filter: brightness(1.12);
+      }
+
+      .copy-url-box button.copied {
+        background: #10b981;
+        color: #ffffff;
+      }
+    </style>
+
+    <script>
+      // 1. Reloj de cuenta regresiva / Lanzado el
+      const badge = document.getElementById('releaseCountdownBadge');
+      const badgeText = document.getElementById('releaseCountdownText');
+
+      if (badge && badgeText) {
+        const rawDate = badge.getAttribute('data-release-date') || '';
+        const formattedDate = badge.getAttribute('data-formatted-date') || rawDate;
+        const targetTime = new Date(rawDate).getTime();
+
+        function updateCountdown() {
+          if (Number.isNaN(targetTime)) {
+            badgeText!.textContent = `Lanzado el ${formattedDate}`;
+            return;
+          }
+
+          const now = Date.now();
+          const diff = targetTime - now;
+
+          if (diff <= 0) {
+            badge!.classList.remove('is-upcoming');
+            badgeText!.textContent = `Lanzado el ${formattedDate}`;
+            return;
+          }
+
+          badge!.classList.add('is-upcoming');
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / (1000 * 60)) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+
+          const pad = (n: number) => String(n).padStart(2, '0');
+          const clock = `${pad(hours)}:${pad(mins)}:${pad(secs)} hrs`;
+
+          if (days > 0) {
+            const diasLabel = days === 1 ? 'día' : 'días';
+            badgeText!.textContent = `Faltan ${days} ${diasLabel} • ${clock}`;
+          } else {
+            badgeText!.textContent = `Faltan ${clock}`;
+          }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      }
+
+      // 2. Modal de Compartir
+      const modal = document.getElementById('shareModal');
+      const openBtn = document.getElementById('openShareBtn');
+      const closeBtn = document.getElementById('closeShareBtn');
+      const copyBtn = document.getElementById('copyUrlBtn');
+      const urlInput = document.getElementById('slugUrlInput') as HTMLInputElement | null;
+
+      openBtn?.addEventListener('click', () => {
+        if (modal) modal.hidden = false;
+      });
+
+      closeBtn?.addEventListener('click', () => {
+        if (modal) modal.hidden = true;
+      });
+
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) modal.hidden = true;
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.hidden) {
+          modal.hidden = true;
+        }
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        if (!urlInput || !copyBtn) return;
+        await navigator.clipboard.writeText(urlInput.value);
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '✓ ¡Copiado!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+          copyBtn.classList.remove('copied');
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
