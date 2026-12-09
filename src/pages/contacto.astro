@@ -1,82 +1,447 @@
 ---
 /* src/pages/contacto.astro */
 import Layout from '../layouts/Layout.astro';
-import ContactoForm from '../components/ContactoForm.astro';
+import settings from '../data/settings.json';
+
+// Obtiene el teléfono principal desde settings.json
+const canalPrincipal =
+  settings?.telefonos?.find((t: any) => t.tipo === 'WhatsApp') ||
+  settings?.telefonos?.[0];
+
+const rawPhone = (canalPrincipal?.numero || '529711035995').replace(/\D/g, '');
+const telHref = `tel:+${rawPhone}`;
+
+const asuntosAgencia = [
+  "Desarrollo de App",
+  "Chatbot AI automatizado para ventas o atención",
+  "Profesionista de la salud y quiero agendar más",
+  "Automatización de agendas y cartera de clientes",
+  "Creación de contenidos para redes",
+  "Identidad visual y marca",
+  "Consultoría técnica",
+  "Otro motivo"
+];
 ---
 
-<Layout title="Contacto | dev.yaga.haus">
-  <section class="contacto-container fondo-default-similar">
-    
-    <header class="contacto-header">
-      <h1 class="page-title">Inicia tu <span class="highlight-text">despliegue.</span></h1>
-      <p class="subtitle">
-        Cuéntanos qué necesitas y evaluaremos cómo nuestra infraestructura y código a medida pueden escalar tus conversiones. Sé lo más específico posible.
-      </p>
-    </header>
+<Layout
+  title="Contacto | yaga.haus"
+  description="Inicia tu proyecto digital, desarrollo web a medida, agente de IA o estrategia de conversión con yaga.haus."
+>
+  <div class="contacto-page-shell" id="contactoPageShell">
+    <!-- Fondo atmosférico fixed idéntico a blog/index.astro -->
+    <div
+      class="universe-bg-image"
+      style="background-image: url('/assets/images/head.jpg');"
+      aria-hidden="true"
+    ></div>
+    <div class="universe-gradient-layer" aria-hidden="true"></div>
+    <div class="universe-grid-layer" aria-hidden="true"></div>
 
-    <div class="form-wrapper fondo-default">
-      <ContactoForm />
-    </div>
-  </section>
+    <section class="contacto-container">
+      <header class="contacto-header">
+        <span class="tag-mono contacto-tag">CONTACTO DIRECTO · YAGA.HAUS</span>
+        <h1 class="page-title">Inicia tu <span class="highlight-text">despliegue.</span></h1>
+        <p class="subtitle">
+          Cuéntanos qué quieres construir o automatizar. Evaluamos tu caso sin rodeos y lo aterrizamos directo por WhatsApp o llamada.
+        </p>
+      </header>
+
+      <div class="form-wrapper">
+        <form id="whatsappAgenciaForm" class="agencia-wa-form" data-phone={rawPhone}>
+          <!-- Campo 1: Nombre -->
+          <div class="form-group">
+            <label for="nombreCliente" class="form-label">Tu nombre, empresa o proyecto</label>
+            <input
+              type="text"
+              id="nombreCliente"
+              name="nombre"
+              class="form-control"
+              placeholder="Ej. Dr. Luis Rojas / Clínica o Marca"
+              required
+            />
+          </div>
+
+          <!-- Campo 2: Desplegable de 8 opciones + Otro motivo -->
+          <div class="form-group">
+            <label for="asuntoAgencia" class="form-label">¿Qué necesitas desarrollar?</label>
+            <div class="select-wrapper">
+              <select id="asuntoAgencia" name="asunto" class="form-control form-select" required>
+                {asuntosAgencia.map((opcion) => (
+                  <option value={opcion}>{opcion}</option>
+                ))}
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Campo 3: Mensaje breve -->
+          <div class="form-group">
+            <label for="mensajeCliente" class="form-label">Detalles del proyecto</label>
+            <textarea
+              id="mensajeCliente"
+              name="mensaje"
+              rows="4"
+              class="form-control form-textarea"
+              placeholder="Describe tu objetivo, qué procesos quieres automatizar o el alcance que tienes en mente..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- Fila de botones: Enviar WhatsApp + Llamar -->
+          <div class="form-actions-row">
+            <button type="submit" class="btn-wa-submit">
+              <!-- Ícono oficial WhatsApp -->
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.461 3.473 1.336 4.984L2 22l5.188-1.359a9.923 9.923 0 0 0 4.844 1.258h.004c5.512 0 9.965-4.453 9.965-9.969 0-2.664-1.039-5.168-2.926-7.055A9.903 9.903 0 0 0 12.031 2zm5.82 14.273c-.246.695-1.434 1.328-1.988 1.414-.508.078-1.152.113-1.859-.113-.43-.137-.98-.32-1.688-.625-2.973-1.281-4.914-4.277-5.063-4.477-.148-.199-1.211-1.609-1.211-3.07 0-1.461.766-2.18 1.039-2.477.273-.297.594-.371.793-.371.199 0 .398.004.57.012.184.008.43-.07.672.512.246.598.84 2.055.914 2.203.074.148.125.32.023.52-.098.199-.148.32-.297.492-.148.172-.313.383-.445.516-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.148.473.125.645-.074.176-.199.742-.867.941-1.164.199-.297.398-.246.672-.148.273.098 1.734.816 2.031.965.297.148.496.223.57.348.074.125.074.719-.172 1.414z" />
+              </svg>
+              <span>Enviar WhatsApp</span>
+            </button>
+
+            <a href={telHref} class="btn-call-secondary" aria-label="Llamar directamente a yaga.haus">
+              <!-- Ícono Llamada -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Llamar</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
 </Layout>
 
+<script>
+  // Sube el contenedor al borde superior 0px si el Layout mete un wrapper
+  const shellEl = document.getElementById('contactoPageShell');
+  if (shellEl) {
+    const syncTop = () => {
+      shellEl.style.marginTop = '0px';
+      const rect = shellEl.getBoundingClientRect();
+      const offsetTop = rect.top + window.scrollY;
+      if (offsetTop > 0) {
+        shellEl.style.marginTop = `-${offsetTop}px`;
+      }
+    };
+    syncTop();
+    window.addEventListener('resize', syncTop);
+  }
+
+  // Envío directo a WhatsApp con formato limpio
+  const waForm = document.getElementById('whatsappAgenciaForm') as HTMLFormElement | null;
+  if (waForm) {
+    waForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const phone = waForm.dataset.phone || '529711035995';
+      const nombreInput = document.getElementById('nombreCliente') as HTMLInputElement;
+      const asuntoSelect = document.getElementById('asuntoAgencia') as HTMLSelectElement;
+      const mensajeTextarea = document.getElementById('mensajeCliente') as HTMLTextAreaElement;
+
+      const nombre = nombreInput?.value.trim() || '';
+      const asunto = asuntoSelect?.value.trim() || '';
+      const mensaje = mensajeTextarea?.value.trim() || '';
+
+      const textoWhatsApp =
+        `Hola *yaga.haus*, me comunico desde su sitio web.\n\n` +
+        `• *Nombre / Proyecto:* ${nombre}\n` +
+        `• *Solución de interés:* ${asunto}\n` +
+        `• *Detalles:* ${mensaje}`;
+
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(textoWhatsApp)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>
+
 <style>
+  :global(html),
+  :global(body) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
   /* ==========================================
-     LAYOUT DE CONTACTO (0% Hardcodeo)
+     FONDO ATMOSFÉRICO FIXED IDÉNTICO AL BLOG
      ========================================== */
-
-  .contacto-container { 
-    /* Margen superior para compensar el header si está fijo, igual que en precios */
-    align-items: center; 
-    min-height: calc(100vh - 200px);
-    max-width: 1200px;  margin: 8rem auto 6rem; padding: 0 1.5rem; display: flex; flex-direction: column;
+  .contacto-page-shell {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background-color: var(--default-color);
   }
 
-  /* --- CABECERA --- */
-  .contacto-header { 
-    width: 100%; 
-    max-width: 800px; 
-    text-align: center; 
-    margin-bottom: 3.5rem; 
+  .universe-bg-image {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6;
+    transform: scale(1.06);
+    filter: grayscale(40%);
+    z-index: 0;
+    pointer-events: none;
   }
 
-  .page-title { 
-    /* Usamos clamp para responsivo fluido sin media queries extra */
-    font-size: clamp(2.5rem, 5vw, 3.5rem); 
-    line-height: 1.1; 
-    margin: 0 0 1rem 0; 
+  .universe-gradient-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(51, 255, 105, 0.09) 0%, transparent 55%),
+      radial-gradient(circle at center, rgba(13, 18, 13, 0.55) 0%, #090d09 100%);
+    pointer-events: none;
   }
 
-  .highlight-text { 
-    color: var(--color-acento); 
+  .universe-grid-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(51, 255, 105, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(51, 255, 105, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+    pointer-events: none;
   }
 
-  .subtitle { 
-    /* Usa el color de texto global con opacidad para jerarquía */
-    color: var(--texto-default-color); 
-    opacity: 0.8;
-    font-size: 1.15rem; 
-    line-height: 1.6; 
-    margin: 0 auto; 
-    max-width: 600px;
+  /* ==========================================
+     CONTENIDO Y FORMULARIO
+     ========================================== */
+  .contacto-container {
+    position: relative;
+    z-index: 3;
+    align-items: center;
+    min-height: 100svh;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 7.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* --- CAJA DEL FORMULARIO --- */
-  .form-wrapper { 
-    width: 100%; 
-    max-width: 700px; 
-    padding: 3rem; 
-    border-radius: var(--radius-card); 
-    /* Borde sutil basado en el color de texto */
-    border: 1px solid var(--texto-default-color);
-    /* Modificamos la opacidad del borde con un hack de CSS para mantener tu variable pura */
-    border-color: color-mix(in srgb, var(--texto-default-color) 15%, transparent);
-    margin-bottom: 2rem;
+  .contacto-header {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+    margin-bottom: 3rem;
   }
-  
+
+  .contacto-tag {
+    display: inline-block;
+    background-color: rgba(51, 255, 105, 0.12);
+    color: var(--color-acento);
+    border: 1px solid rgba(51, 255, 105, 0.35);
+    padding: 0.45rem 1.15rem;
+    border-radius: var(--radius-capsule);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+  }
+
+  .page-title {
+    font-size: clamp(2.35rem, 5vw, 3.45rem);
+    line-height: 1.12;
+    margin: 0 0 1rem 0;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .highlight-text {
+    color: var(--color-acento);
+  }
+
+  .subtitle {
+    color: var(--texto-default-color);
+    opacity: 0.85;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    margin: 0 auto;
+    max-width: 580px;
+  }
+
+  .form-wrapper {
+    width: 100%;
+    max-width: 660px;
+    padding: 2.75rem;
+    border-radius: var(--radius-card, 24px);
+    background-color: rgba(13, 18, 13, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(51, 255, 105, 0.22);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+  }
+
+  .agencia-wa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .form-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-acento);
+    font-weight: 700;
+  }
+
+  .form-control {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 0.95rem 1.15rem;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+
+  .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .form-control:focus {
+    border-color: var(--color-acento);
+    background-color: rgba(51, 255, 105, 0.04);
+    box-shadow: 0 0 0 3px rgba(51, 255, 105, 0.14);
+  }
+
+  .select-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  .form-select {
+    appearance: none;
+    padding-right: 2.75rem;
+    cursor: pointer;
+  }
+
+  .form-select option {
+    background-color: #0d120d;
+    color: #ffffff;
+  }
+
+  .select-chevron {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--color-acento);
+    pointer-events: none;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 115px;
+    line-height: 1.6;
+  }
+
+  /* ==========================================
+     BOTONES DE ACCIÓN (WHATSAPP + LLAMADA)
+     ========================================== */
+  .form-actions-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn-wa-submit {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1rem 1.75rem;
+    border-radius: var(--radius-capsule);
+    border: 1px solid rgba(51, 255, 105, 0.75);
+    background: linear-gradient(135deg, #33ff69 0%, #19c949 100%);
+    color: var(--texto-color-acento);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(51, 255, 105, 0.28);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+  }
+
+  .btn-wa-submit:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(51, 255, 105, 0.52);
+  }
+
+  .btn-wa-submit svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .btn-call-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 1rem 1.55rem;
+    border-radius: var(--radius-capsule);
+    border: 1.5px solid rgba(51, 255, 105, 0.45);
+    background-color: rgba(51, 255, 105, 0.08);
+    color: var(--color-acento);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .btn-call-secondary:hover {
+    background-color: var(--color-acento);
+    color: var(--texto-color-acento);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(51, 255, 105, 0.35);
+  }
+
+  .btn-call-secondary svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
   /* RESPONSIVE MÓVIL */
-  @media (max-width: 850px) {
-    .contacto-container { padding: 5rem 1.5rem 3rem 1.5rem; }
-    .form-wrapper { padding: 2rem 1.5rem; }
+  @media (max-width: 640px) {
+    .contacto-container {
+      padding: 6.25rem 1.25rem 4rem;
+    }
+
+    .form-wrapper {
+      padding: 1.85rem 1.35rem;
+    }
+
+    .form-actions-row {
+      flex-direction: column;
+    }
+
+    .btn-wa-submit,
+    .btn-call-secondary {
+      width: 100%;
+    }
   }
 </style>

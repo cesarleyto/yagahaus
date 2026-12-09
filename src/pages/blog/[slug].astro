@@ -71,109 +71,198 @@ const getSocialSvg = (platform: string) => {
   description={post.data.description} 
   image={post.data.heroImage}
 >
-  
-  <div class="post-layout-wrapper">
-    
-    {post.data.heroImage && (
-      <div class="post-hero-wrapper">
-        <div class="hero-aspect-ratio" style={`background-image: url('${post.data.heroImage}');`}>
-          <div class="hero-dark-gradient"></div>
-          
-          <div class="hero-text-overlay">
-            {post.data.category && (
-              <span class="btn-principal tag-mono" style="padding: 0.4rem 1.2rem; font-size: 0.75rem; pointer-events: none; margin-bottom: 1.25rem; align-self: flex-start; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-                {post.data.category}
-              </span>
-            )}
-            <h1 class="hero-title">
-              {post.data.title}
-            </h1>
+  <div class="blog-slug-shell" id="blogSlugShell">
+    <!-- Fondo atmosférico fixed idéntico al index -->
+    <div
+      class="universe-bg-image"
+      style="background-image: url('/assets/images/head.jpg');"
+      aria-hidden="true"
+    ></div>
+    <div class="universe-gradient-layer" aria-hidden="true"></div>
+    <div class="universe-grid-layer" aria-hidden="true"></div>
+
+    <div class="post-layout-wrapper post-slug-content">
+      {post.data.heroImage && (
+        <div class="post-hero-wrapper">
+          <div class="hero-aspect-ratio" style={`background-image: url('${post.data.heroImage}');`}>
+            <div class="hero-dark-gradient"></div>
+            
+            <div class="hero-text-overlay">
+              {post.data.category && (
+                <span class="btn-principal tag-mono" style="padding: 0.4rem 1.2rem; font-size: 0.75rem; pointer-events: none; margin-bottom: 1.25rem; align-self: flex-start; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                  {post.data.category}
+                </span>
+              )}
+              <h1 class="hero-title">
+                {post.data.title}
+              </h1>
+            </div>
           </div>
         </div>
-      </div>
-    )}
+      )}
 
-    <main class="content-block fondo-default">
-      <article class="contenido-cliente">
-        <Content />
-      </article>
+      <main class="content-block fondo-default post-glass-card">
+        <article class="contenido-cliente">
+          <Content />
+        </article>
 
-      {/* PIE DEL ARTÍCULO: FECHA DE PUBLICACIÓN + DESCARGAR MD */}
-      <div class="post-meta-footer">
-        {post.data.pubDate ? (
-          <p class="post-meta-date">
-            Fecha de publicación: {formatDate(post.data.pubDate)}
-          </p>
-        ) : (
-          <span></span>
-        )}
+        {/* PIE DEL ARTÍCULO: FECHA DE PUBLICACIÓN + DESCARGAR MD */}
+        <div class="post-meta-footer">
+          {post.data.pubDate ? (
+            <p class="post-meta-date">
+              Fecha de publicación: {formatDate(post.data.pubDate)}
+            </p>
+          ) : (
+            <span></span>
+          )}
 
-        <a 
-          href={markdownDataUri} 
-          download={`${cleanSlug}.md`} 
-          class="download-md-link"
-          title="Descargar fuente en formato Markdown"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
+          <a 
+            href={markdownDataUri} 
+            download={`${cleanSlug}.md`} 
+            class="download-md-link"
+            title="Descargar fuente en formato Markdown"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Descargar MD</span>
+          </a>
+        </div>
+      </main>
+
+      <div style="display: flex; justify-content: center; width: 100%;">
+        <a href="/blog" class="btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);">
+            <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
           </svg>
-          <span>Descargar MD</span>
+          <span>Volver al Blog</span>
         </a>
       </div>
-    </main>
 
-    <div style="display: flex; justify-content: center; width: 100%;">
-      <a href="/blog" class="btn-outline">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);">
-          <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-        <span>Volver al Blog</span>
-      </a>
-    </div>
-
-    {autorData && (
-      <section class="author-capsule fondo-default">
-        
-        {/* AVATAR */}
-        <div class="author-avatar-container">
-          <img src={autorData.avatar || "/assets/images/autores/placeholder.jpg"} alt={autorData.name} class="author-avatar" />
-        </div>
-
-        {/* INFO DEL AUTOR */}
-        <div class="author-text-container">
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--titulos-default-color);">
-            Publicado por
-          </span>
-          <h3 style="font-size: 1.35rem; margin: 0; color: var(--titulos-default-color);">
-            {autorData.name}
-          </h3>
-          <p style="font-size: 0.95rem; opacity: 0.8; margin: 0; color: var(--texto-default-color);">
-            {autorData.description}
-          </p>
-        </div>
-
-        {/* REDES SOCIALES DEL AUTOR */}
-        {autorData.redes && autorData.redes.length > 0 && (
-          <div class="author-socials-container">
-            {autorData.redes.map((redObj: any) => (
-              <a href={redObj.url} target="_blank" rel="noopener noreferrer" class="social-author-link" title={redObj.red} set:html={getSocialSvg(redObj.red)} />
-            ))}
+      {autorData && (
+        <section class="author-capsule fondo-default post-glass-card">
+          
+          {/* AVATAR */}
+          <div class="author-avatar-container">
+            <img src={autorData.avatar || "/assets/images/autores/placeholder.jpg"} alt={autorData.name} class="author-avatar" />
           </div>
-        )}
 
-      </section>
-    )}
+          {/* INFO DEL AUTOR */}
+          <div class="author-text-container">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--titulos-default-color);">
+              Publicado por
+            </span>
+            <h3 style="font-size: 1.35rem; margin: 0; color: var(--titulos-default-color);">
+              {autorData.name}
+            </h3>
+            <p style="font-size: 0.95rem; opacity: 0.85; margin: 0; color: var(--texto-default-color);">
+              {autorData.description}
+            </p>
+          </div>
 
+          {/* REDES SOCIALES DEL AUTOR */}
+          {autorData.redes && autorData.redes.length > 0 && (
+            <div class="author-socials-container">
+              {autorData.redes.map((redObj: any) => (
+                <a href={redObj.url} target="_blank" rel="noopener noreferrer" class="social-author-link" title={redObj.red} set:html={getSocialSvg(redObj.red)} />
+              ))}
+            </div>
+          )}
+
+        </section>
+      )}
+    </div>
   </div>
 </Layout>
 
+<script>
+  // Sube el contenedor al borde superior 0px si el Layout mete un wrapper
+  const slugShell = document.getElementById('blogSlugShell');
+  if (slugShell) {
+    const syncTop = () => {
+      slugShell.style.marginTop = '0px';
+      const rect = slugShell.getBoundingClientRect();
+      const offsetTop = rect.top + window.scrollY;
+      if (offsetTop > 0) {
+        slugShell.style.marginTop = `-${offsetTop}px`;
+      }
+    };
+    syncTop();
+    window.addEventListener('resize', syncTop);
+  }
+</script>
+
 <style>
+  :global(html),
+  :global(body) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* ==========================================
+     FONDO ATMOSFÉRICO FIXED IDÉNTICO AL INDEX
+     ========================================== */
+  .blog-slug-shell {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background-color: var(--default-color);
+  }
+
+  .universe-bg-image {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6;
+    transform: scale(1.06);
+    filter: grayscale(40%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .universe-gradient-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(51, 255, 105, 0.09) 0%, transparent 55%),
+      radial-gradient(circle at center, rgba(13, 18, 13, 0.55) 0%, #090d09 100%);
+    pointer-events: none;
+  }
+
+  .universe-grid-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(51, 255, 105, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(51, 255, 105, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+    pointer-events: none;
+  }
+
+  .post-slug-content {
+    position: relative;
+    z-index: 3;
+    padding-top: 7.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .post-glass-card {
+    background-color: rgba(13, 18, 13, 0.9) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
   /* ESTRUCTURA BASE DEL MÓDULO DE AUTOR (DESKTOP) */
   .author-capsule {
     border-radius: var(--radius-card, 24px); 
-    box-shadow: 0 15px 40px rgba(0,0,0,0.04); 
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35); 
     padding: 2.5rem; 
     display: flex; 
     align-items: center; 
@@ -184,7 +273,7 @@ const getSocialSvg = (platform: string) => {
     height: 120px; 
     border-radius: 9999px; 
     overflow: hidden; 
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25); 
     flex-shrink: 0;
   }
   .author-avatar { width: 100%; height: 100%; object-fit: cover; }
@@ -203,6 +292,9 @@ const getSocialSvg = (platform: string) => {
 
   /* RESPONSIVE: DETALLES DE COLAPSADO AL CENTRO PARA AUTOR */
   @media (max-width: 768px) {
+    .post-slug-content {
+      padding-top: 6.25rem;
+    }
     .author-capsule {
       flex-direction: column;
       text-align: center;

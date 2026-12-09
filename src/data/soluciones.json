@@ -1,0 +1,84 @@
+{
+  "seo": {
+    "title": "Herramientas y Arquitectura | yaga.haus",
+    "description": "Aplicaciones, IA aplicada, desarrollo web, posicionamiento, campañas estratégicas, branding y contenido."
+  },
+  "fondoImagen": "/assets/images/head.jpg",
+  "intro": {
+    "tag": "ESTRATEGIA · ARQUITECTURA · DATOS",
+    "titulo": "Brindamos soluciones para escalar y convertir"
+  },
+  "selectorHint": "EXPLORA NUESTRAS ÁREAS DE ESPECIALIDAD",
+  "servicios": [
+    {
+      "id": "aplicaciones",
+      "etiquetaCorta": "APLICACIONES",
+      "titulo": "Aplicaciones Web y Móviles a Medida",
+      "descripcion": "Diseñamos y desarrollamos plataformas operativas, portales de clientes, sistemas de reservas y herramientas internas adaptadas a las reglas reales de tu negocio.",
+      "entregables": [
+        "Web Apps & PWAs",
+        "Paneles Administrativos",
+        "Integración de APIs"
+      ]
+    },
+    {
+      "id": "ia",
+      "etiquetaCorta": "IA APLICADA",
+      "titulo": "IA Aplicada y Automatización de Flujos",
+      "descripcion": "Implementamos agentes conversacionales, asistentes conectados a tus bases de conocimiento y flujos automatizados que califican prospectos, agendan citas y reducen carga operativa.",
+      "entregables": [
+        "Agentes Conversacionales",
+        "Automatización de Procesos",
+        "Conexión con CRM y Agenda"
+      ]
+    },
+    {
+      "id": "web",
+      "etiquetaCorta": "DESARROLLO WEB",
+      "titulo": "Desarrollo Web",
+      "descripcion": "Construimos sitios web a medida con código limpio, arquitectura moderna, tiempos de carga mínimos y estructura orientada a convertir visitas en oportunidades comerciales.",
+      "entregables": [
+        "Sitios Corporativos",
+        "Landing Pages",
+        "Arquitectura Astro"
+      ]
+    },
+    {
+      "id": "posicionamiento",
+      "etiquetaCorta": "POSICIONAMIENTO",
+      "titulo": "Posicionamiento y Analítica de Datos",
+      "descripcion": "Estructuramos tu presencia orgánica y de búsqueda mediante SEO técnico, arquitectura de contenidos, medición de conversiones y tableros de atribución para capturar demanda real.",
+      "entregables": [
+        "SEO Técnico y Contenidos",
+        "Analítica y Atribución",
+        "Optimización de Conversión"
+      ]
+    },
+    {
+      "id": "campanas",
+      "etiquetaCorta": "CAMPAÑAS",
+      "titulo": "Campañas Estratégicas",
+      "descripcion": "Planificamos y ejecutamos campañas digitales políticas y comerciales basadas en segmentación de audiencias, narrativa clara, pauta dirigida y embudos de captación medibles.",
+      "entregables": [
+        "Campañas Políticas",
+        "Pauta y Segmentación",
+        "Embudos de Adquisición"
+      ]
+    },
+    {
+      "id": "branding",
+      "etiquetaCorta": "BRANDING Y CONTENIDO",
+      "titulo": "Branding y Contenido",
+      "descripcion": "Creamos identidades visuales, sistemas gráficos y piezas editoriales o audiovisuales coherentes que diferencian tu marca y sostienen su comunicación en todos los canales digitales.",
+      "entregables": [
+        "Identidad Visual",
+        "Sistemas de Marca",
+        "Producción de Contenido"
+      ]
+    }
+  ],
+  "ctaFinal": {
+    "texto": "Hablemos de tu proyecto",
+    "url": "/contacto"
+  }
+}

@@ -1,0 +1,590 @@
+---
+/* src/pages/soluciones.astro */
+import Layout from '../layouts/Layout.astro';
+import settings from '../data/settings.json';
+import toolsData from '../data/soluciones.json';
+
+const SEOTitle = toolsData?.seo?.title || settings?.title || "Herramientas | yaga.haus";
+const descGeneral = toolsData?.seo?.description || settings?.description || "";
+const { fondoImagen, intro, selectorHint, servicios, ctaFinal } = toolsData;
+---
+
+<Layout title={SEOTitle} description={descGeneral}>
+  <div class="tools-page-shell" id="toolsPageShell">
+    <!-- Fondo atmosférico idéntico al index: imagen + degradado radial + retícula -->
+    <div
+      class="universe-bg-image"
+      style={`background-image: url('${fondoImagen}');`}
+      aria-hidden="true"
+    ></div>
+    <div class="universe-gradient-layer" aria-hidden="true"></div>
+    <div class="universe-grid-layer" aria-hidden="true"></div>
+
+    <main class="tools-main-container">
+      <section class="architecture-section" id="especialidades" aria-labelledby="archTitle">
+        <header class="intro-header">
+          <span class="tag-mono intro-tag-pill">{intro.tag}</span>
+          <h1 class="intro-title" id="archTitle">{intro.titulo}</h1>
+        </header>
+
+        <div class="services-interactive">
+          <p class="selector-hint">{selectorHint}</p>
+
+          <!-- 6 Tarjetas interactivas (3x2 en escritorio, 2x3 en móvil) -->
+          <div class="services-tabs-grid" role="tablist" aria-label="Selecciona una especialidad">
+            {servicios.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${item.id}`}
+                aria-controls={`panel-${item.id}`}
+                aria-selected="false"
+                class="service-tab-card"
+                data-service-target={item.id}
+              >
+                <span class="tab-index">0{idx + 1}</span>
+
+                {item.id === 'aplicaciones' && (
+                  <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                )}
+                {item.id === 'ia' && (
+                  <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4" />
+                    <path d="M12 18v4" />
+                    <path d="M4.93 4.93l2.83 2.83" />
+                    <path d="M16.24 16.24l2.83 2.83" />
+                    <path d="M2 12h4" />
+                    <path d="M18 12h4" />
+                    <path d="M4.93 19.07l2.83-2.83" />
+                    <path d="M16.24 7.76l2.83-2.83" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                )}
+                {item.id === 'web' && (
+                  <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                    <line x1="14" y1="4" x2="10" y2="20" />
+                  </svg>
+                )}
+                {item.id === 'posicionamiento' && (
+                  <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <polyline points="8 12 10.5 9.5 12.5 11.5 15 8.5" />
+                  </svg>
+                )}
+                {item.id === 'campanas' && (
+                  <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                    <polyline points="16 7 22 7 22 13" />
+                  </svg>
+                )}
+                {item.id === 'branding' && (
+                  <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                    <path d="M2 2l7.586 7.586" />
+                    <circle cx="11" cy="11" r="2" />
+                  </svg>
+                )}
+
+                <span class="tab-short-title">{item.etiquetaCorta}</span>
+              </button>
+            ))}
+          </div>
+
+          <!-- Panel desplegable inferior -->
+          <div class="service-panels-wrapper" id="servicePanelsWrapper" hidden>
+            {servicios.map((item) => (
+              <article
+                id={`panel-${item.id}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${item.id}`}
+                class="service-detail-panel"
+                hidden
+                data-service-panel={item.id}
+              >
+                <div class="panel-head">
+                  {item.id === 'aplicaciones' && (
+                    <svg class="panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    </svg>
+                  )}
+                  {item.id === 'ia' && (
+                    <svg class="panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2v4" />
+                      <path d="M12 18v4" />
+                      <path d="M4.93 4.93l2.83 2.83" />
+                      <path d="M16.24 16.24l2.83 2.83" />
+                      <path d="M2 12h4" />
+                      <path d="M18 12h4" />
+                      <path d="M4.93 19.07l2.83-2.83" />
+                      <path d="M16.24 7.76l2.83-2.83" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
+                  {item.id === 'web' && (
+                    <svg class="panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                      <line x1="14" y1="4" x2="10" y2="20" />
+                    </svg>
+                  )}
+                  {item.id === 'posicionamiento' && (
+                    <svg class="panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <polyline points="8 12 10.5 9.5 12.5 11.5 15 8.5" />
+                    </svg>
+                  )}
+                  {item.id === 'campanas' && (
+                    <svg class="panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                      <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                  )}
+                  {item.id === 'branding' && (
+                    <svg class="panel-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                      <path d="M2 2l7.586 7.586" />
+                      <circle cx="11" cy="11" r="2" />
+                    </svg>
+                  )}
+                  <h2 class="panel-title">{item.titulo}</h2>
+                </div>
+
+                <p class="panel-desc">{item.descripcion}</p>
+
+                {item.entregables && item.entregables.length > 0 && (
+                  <div class="panel-tags">
+                    {item.entregables.map((tag) => (
+                      <span class="tag-mono panel-chip">{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="home-cta-wrap">
+          <a href={ctaFinal.url} class="btn-principal home-cta-btn">
+            <span>{ctaFinal.texto}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  // 0. Sube el contenedor al borde superior 0px si el Layout mete un wrapper
+  const shellEl = document.getElementById('toolsPageShell');
+  if (shellEl) {
+    const syncTop = () => {
+      shellEl.style.marginTop = '0px';
+      const rect = shellEl.getBoundingClientRect();
+      const offsetTop = rect.top + window.scrollY;
+      if (offsetTop > 0) {
+        shellEl.style.marginTop = `-${offsetTop}px`;
+      }
+    };
+    syncTop();
+    window.addEventListener('resize', syncTop);
+  }
+
+  // 1. Selector interactivo de especialidades
+  const tabButtons = document.querySelectorAll<HTMLButtonElement>('[data-service-target]');
+  const panelsWrapper = document.getElementById('servicePanelsWrapper');
+  const detailPanels = document.querySelectorAll<HTMLElement>('[data-service-panel]');
+  let activeServiceId: string | null = null;
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.serviceTarget || null;
+      const isClosing = activeServiceId === targetId;
+      activeServiceId = isClosing ? null : targetId;
+
+      tabButtons.forEach((b) => {
+        const active = b.dataset.serviceTarget === activeServiceId;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (!activeServiceId) {
+        detailPanels.forEach((panel) => {
+          panel.classList.remove('is-visible');
+          panel.hidden = true;
+        });
+        if (panelsWrapper) panelsWrapper.hidden = true;
+        return;
+      }
+
+      if (panelsWrapper) panelsWrapper.hidden = false;
+
+      detailPanels.forEach((panel) => {
+        const match = panel.dataset.servicePanel === activeServiceId;
+        if (match) {
+          panel.hidden = false;
+          requestAnimationFrame(() => panel.classList.add('is-visible'));
+        } else {
+          panel.classList.remove('is-visible');
+          panel.hidden = true;
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  :global(html),
+  :global(body) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* ==========================================
+     FONDO ATMOSFÉRICO IDÉNTICO AL INDEX
+     ========================================== */
+  .tools-page-shell {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background-color: var(--default-color);
+  }
+
+  .universe-bg-image {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6;
+    transform: scale(1.06);
+    filter: grayscale(40%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .universe-gradient-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(51, 255, 105, 0.09) 0%, transparent 55%),
+      radial-gradient(circle at center, rgba(13, 18, 13, 0.55) 0%, #090d09 100%);
+    pointer-events: none;
+  }
+
+  .universe-grid-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(51, 255, 105, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(51, 255, 105, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+    pointer-events: none;
+  }
+
+  /* ==========================================
+     CONTENIDO CENTRAL
+     ========================================== */
+  .tools-main-container {
+    position: relative;
+    z-index: 3;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 7.5rem 1.5rem 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .architecture-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .intro-header {
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.15rem;
+  }
+
+  .intro-tag-pill {
+    display: inline-block;
+    background-color: rgba(51, 255, 105, 0.1);
+    color: var(--color-acento);
+    border: 1px solid rgba(51, 255, 105, 0.35);
+    padding: 0.45rem 1.25rem;
+    border-radius: var(--radius-capsule);
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(6px);
+  }
+
+  .intro-title {
+    font-size: clamp(1.75rem, 3.8vw, 2.85rem);
+    color: #ffffff;
+    line-height: 1.22;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  }
+
+  .services-interactive {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .selector-hint {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--texto-default-color);
+    opacity: 0.72;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  .services-tabs-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .service-tab-card {
+    position: relative;
+    background-color: rgba(13, 18, 13, 0.86);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-card);
+    padding: 2.35rem 1.25rem 2.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    cursor: pointer;
+    font-family: var(--font-main);
+    color: var(--texto-default-color);
+    transition:
+      transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .tab-index {
+    position: absolute;
+    top: 1rem;
+    right: 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--texto-default-color);
+    opacity: 0.35;
+    transition: color 0.3s ease, opacity 0.3s ease;
+  }
+
+  .service-tab-card:hover .tab-index,
+  .service-tab-card.is-active .tab-index {
+    color: var(--color-acento);
+    opacity: 0.95;
+  }
+
+  .tab-svg {
+    width: 42px;
+    height: 42px;
+    color: var(--color-acento);
+    transition:
+      transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      filter 0.3s ease;
+  }
+
+  .tab-short-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.25;
+    transition:
+      color 0.3s ease,
+      text-shadow 0.3s ease;
+  }
+
+  .service-tab-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(51, 255, 105, 0.55);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .service-tab-card:hover .tab-svg,
+  .service-tab-card.is-active .tab-svg {
+    transform: scale(1.12) translateY(-2px);
+    filter: drop-shadow(0 0 14px rgba(51, 255, 105, 0.85));
+  }
+
+  .service-tab-card:hover .tab-short-title,
+  .service-tab-card.is-active .tab-short-title {
+    color: var(--color-acento);
+    text-shadow: 0 0 16px rgba(51, 255, 105, 0.65);
+  }
+
+  .service-tab-card.is-active {
+    border-color: var(--color-acento);
+    background: linear-gradient(180deg, rgba(51, 255, 105, 0.14) 0%, rgba(13, 18, 13, 0.94) 100%);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 24px rgba(51, 255, 105, 0.18);
+    transform: translateY(-4px);
+  }
+
+  .service-panels-wrapper {
+    width: 100%;
+    max-width: 880px;
+    margin-top: 0.5rem;
+  }
+
+  .service-panels-wrapper[hidden] {
+    display: none;
+  }
+
+  .service-detail-panel {
+    background-color: rgba(13, 18, 13, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(51, 255, 105, 0.35);
+    border-radius: var(--radius-card);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 24px rgba(51, 255, 105, 0.1);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-detail-panel[hidden] {
+    display: none;
+  }
+
+  .service-detail-panel.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .panel-svg {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    color: var(--color-acento);
+    filter: drop-shadow(0 0 10px rgba(51, 255, 105, 0.55));
+  }
+
+  .panel-title {
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    color: var(--titulos-default-color);
+    text-align: left;
+  }
+
+  .panel-desc {
+    font-size: 1rem;
+    color: var(--texto-default-color);
+    opacity: 0.92;
+    line-height: 1.75;
+    text-align: left;
+  }
+
+  .panel-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .panel-chip {
+    font-size: 0.72rem;
+    color: var(--color-acento);
+    background-color: rgba(51, 255, 105, 0.08);
+    border: 1px solid rgba(51, 255, 105, 0.25);
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-capsule);
+    letter-spacing: 0.04em;
+  }
+
+  .home-cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.75rem;
+  }
+
+  .home-cta-btn {
+    padding: 1rem 2.2rem;
+    font-size: 0.95rem;
+  }
+
+  /* ==========================================
+     RESPONSIVE MÓVIL / TABLET
+     ========================================== */
+  @media (max-width: 820px) {
+    .services-tabs-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .tools-main-container {
+      padding: 6.25rem 1.25rem 4.5rem;
+    }
+
+    .service-tab-card {
+      padding: 1.85rem 0.95rem 1.6rem;
+    }
+
+    .tab-svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .tab-short-title {
+      font-size: 0.82rem;
+    }
+
+    .service-detail-panel {
+      padding: 1.85rem 1.35rem;
+    }
+  }
+</style>

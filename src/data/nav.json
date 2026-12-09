@@ -2,29 +2,30 @@
   "showSocials": true,
   "enlaces": [
     {
-      "texto": "ESTUDIO CREATIVO",
+      "texto": "NOSOTROS",
       "url": "/"
     },
     {
-      "texto": "SERVICIOS",
-      "submenu": [
-        {
-          "texto": "POSICIONAMIENTO",
-          "url": "/posicionamiento"
-        },
-        {
-          "texto": "CAMPAÑAS POLÍTICAS",
-          "url": "/politica"
-        },
-        {
-          "texto": "PODCAST: CUÉNTALE A MALENI",
-          "url": "/maleniruiz"
-        }
-      ]
+      "texto": "SOLUCIONES",
+      "url": "/soluciones"
     },
     {
-      "texto": "BLOG",
-      "url": "/blog"
+      "texto": "OTROS",
+      "url": "",
+      "submenu": [
+        {
+          "texto": "CAMPAÑAS POLÍTICAS 2026-2027",
+          "url": "/politica"
+        },
+       {
+          "texto": "ESTUDIO YAGA.HAUS",
+          "url": "https://estudio.yaga.haus"
+        },
+        {
+          "texto": "BLOG",
+          "url": "/blog"
+        }
+      ]
     }
   ],
   "botones": [

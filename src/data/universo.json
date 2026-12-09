@@ -1,0 +1,65 @@
+{
+  "seo": {
+    "title": "yaga.haus | Design First Minded Studio",
+    "description": "En YAGA.HAUS desarrollamos productos digitales y posicionamiento: sistemas potenciados con IA que ponen el diseño primero."
+  },
+  "pantalla1": {
+    "fondoImagen": "/assets/images/head.jpg",
+    "logoAlt": "yaga.haus — El buen diseño pone al propósito primero.",
+    "prefijo": "CREAMOS",
+    "palabras": [
+      "PRODUCTOS DIGITALES",
+      "APPS",
+      "IA APLICADA",
+      "AUTOMATIZACIONES",
+      "POSICIONAMIENTO",
+      "BRANDING",
+      "MULTIMEDIA"
+    ],
+    "botonInicio": "Iniciar experiencia"
+  },
+  "pantalla2": {
+    "tag": "Design First",
+    "titulo": "El buen diseño pone al propósito primero.",
+    "cuerpo": "Desarrollamos soluciones digitales y productos potenciados con IA. Entornos intuitivos y funcionales que ponen el diseño primero.",
+    "botonAvance": "Hablemos de tu proyecto"
+  },
+  "pantalla3": {
+    "entrada": {
+      "titulo": "Queremos saber más de ti.",
+      "pregunta": "¿Cómo te llamas?",
+      "placeholder": "Escribe tu nombre...",
+      "boton": "Siguiente"
+    },
+    "agente": {
+      "nombre": "César Leyto · YAGA.HAUS",
+      "rol": "Desarrollo & Diseño de Producto",
+      "avatar": "/assets/images/autores/cesar-leyto.jpg",
+      "estado": "En línea"
+    },
+    "chat": {
+      "saludo": "¡Hola, {nombre}! Qué gusto saludarte. Cuéntame: ¿cómo se llama tu negocio o proyecto y a qué se dedican?",
+      "placeholderGiro": "Ej. Consultorio dental en CDMX...",
+      "chipsGiro": [
+        "Clínica / Consultorio",
+        "Escuela / Academia",
+        "Empresa / Comercio",
+        "Otro proyecto"
+      ],
+      "respuestaDiagnostico": "Qué buen proyecto, {nombre}. En YAGA.HAUS diseñamos ecosistemas web, posicionamiento y sistemas a la medida para que {proyecto} opere sin fricción y no pierda oportunidades. Si te interesa aterrizarlo, podemos agendar una consultoría breve. Atendemos de lunes a sábado, de 2:00 PM a 8:00 PM. ¿Qué día y hora te acomoda mejor?",
+      "diasDisponibles": [
+        "Mañana",
+        "Este viernes",
+        "Sábado"
+      ],
+      "horasDisponibles": [
+        "2:00 PM",
+        "4:30 PM",
+        "6:30 PM"
+      ],
+      "placeholderWhatsapp": "Tu WhatsApp (10 dígitos)",
+      "mensajeCierre": "Listo, {nombre}. Ya tengo tu resumen preparado para el {dia} a las {hora}.",
+      "botonWhatsapp": "Confirmar y abrir en WhatsApp"
+    }
+  }
+}

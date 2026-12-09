@@ -24,58 +24,81 @@ const categories = [...new Set(posts.map((post: any) => post.data.category).filt
 ---
 
 <Layout title="Estrategias de posicionamiento" description={blogDesc}>
-  
-  <div class="page-container" style="max-width: 1200px; margin: 7rem auto 5rem; padding: 0 1.5rem;">
-    
-    <header style="text-align: center; margin-bottom: 4rem;">
-      <h1 style="font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 1rem;">{blogTitle}</h1>
-      <p style="font-size: 1.1rem; opacity: 0.8; max-width: 600px; margin: 0 auto;">
-        {blogDesc}
-      </p>
-    </header>
+  <div class="blog-page-shell" id="blogIndexShell">
+    <!-- Fondo atmosférico fixed idéntico al index -->
+    <div
+      class="universe-bg-image"
+      style="background-image: url('/assets/images/head.jpg');"
+      aria-hidden="true"
+    ></div>
+    <div class="universe-gradient-layer" aria-hidden="true"></div>
+    <div class="universe-grid-layer" aria-hidden="true"></div>
 
-    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem;">
-      <button class="btn-principal filter-btn" data-filter="all">Todos</button>
-      
-      {categories.map((cat: any) => (
-        <button class="btn-outline filter-btn" data-filter={cat}>
-          {cat}
-        </button>
-      ))}
-    </div>
+    <div class="page-container blog-index-content">
+      <header style="text-align: center; margin-bottom: 4rem;">
+        <h1 style="font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 1rem;">{blogTitle}</h1>
+        <p style="font-size: 1.1rem; opacity: 0.85; max-width: 600px; margin: 0 auto;">
+          {blogDesc}
+        </p>
+      </header>
 
-    <div class="blog-grid" id="blogGrid">
-      {posts.map((post: any) => (
-        /* Le inyectamos la categoría como dato oculto (data-category) para que JS la lea */
-        <a href={`/blog/${post.id}`} class="blog-card fondo-default" data-category={post.data.category || 'Sin Categoría'}>
-          
-          <div class="card-image-wrapper">
-            {post.data.category && (
-              <span class="card-badge tag-mono">{post.data.category}</span>
-            )}
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem;">
+        <button class="btn-principal filter-btn" data-filter="all">Todos</button>
+        
+        {categories.map((cat: any) => (
+          <button class="btn-outline filter-btn" data-filter={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="blog-grid" id="blogGrid">
+        {posts.map((post: any) => (
+          /* Le inyectamos la categoría como dato oculto (data-category) para que JS la lea */
+          <a href={`/blog/${post.id}`} class="blog-card fondo-default" data-category={post.data.category || 'Sin Categoría'}>
             
-            {post.data.heroImage ? (
-              <img src={post.data.heroImage} alt={post.data.title} class="card-img" />
-            ) : (
-              <div class="card-placeholder fondo-acento"></div>
-            )}
-          </div>
+            <div class="card-image-wrapper">
+              {post.data.category && (
+                <span class="card-badge tag-mono">{post.data.category}</span>
+              )}
+              
+              {post.data.heroImage ? (
+                <img src={post.data.heroImage} alt={post.data.title} class="card-img" />
+              ) : (
+                <div class="card-placeholder fondo-acento"></div>
+              )}
+            </div>
 
-          <div class="card-content">
-            <h3>{post.data.title}</h3>
-            <p>{post.data.description}</p>
-            
-            <span class="leer-mas">Leer más &rarr;</span>
-          </div>
+            <div class="card-content">
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+              
+              <span class="leer-mas">Leer más &rarr;</span>
+            </div>
 
-        </a>
-      ))}
+          </a>
+        ))}
+      </div>
     </div>
-
   </div>
 </Layout>
 
 <script>
+  // Sube el contenedor al borde superior 0px si el Layout mete un wrapper
+  const shellEl = document.getElementById('blogIndexShell');
+  if (shellEl) {
+    const syncTop = () => {
+      shellEl.style.marginTop = '0px';
+      const rect = shellEl.getBoundingClientRect();
+      const offsetTop = rect.top + window.scrollY;
+      if (offsetTop > 0) {
+        shellEl.style.marginTop = `-${offsetTop}px`;
+      }
+    };
+    syncTop();
+    window.addEventListener('resize', syncTop);
+  }
+
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.blog-card');
 
@@ -99,7 +122,6 @@ const categories = [...new Set(posts.map((post: any) => post.data.category).filt
         
         if (filterValue === 'all' || filterValue === cardCategory) {
           (card as HTMLElement).style.display = 'flex';
-          // Pequeño truco visual para que reaparezcan con gracia
           setTimeout(() => (card as HTMLElement).style.opacity = '1', 10);
         } else {
           (card as HTMLElement).style.opacity = '0';
@@ -111,6 +133,65 @@ const categories = [...new Set(posts.map((post: any) => post.data.category).filt
 </script>
 
 <style>
+  :global(html),
+  :global(body) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* ==========================================
+     FONDO ATMOSFÉRICO FIXED IDÉNTICO AL INDEX
+     ========================================== */
+  .blog-page-shell {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background-color: var(--default-color);
+  }
+
+  .universe-bg-image {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6;
+    transform: scale(1.06);
+    filter: grayscale(40%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .universe-gradient-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(51, 255, 105, 0.09) 0%, transparent 55%),
+      radial-gradient(circle at center, rgba(13, 18, 13, 0.55) 0%, #090d09 100%);
+    pointer-events: none;
+  }
+
+  .universe-grid-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(to right, rgba(51, 255, 105, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(51, 255, 105, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+    pointer-events: none;
+  }
+
+  .blog-index-content {
+    position: relative;
+    z-index: 3;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 7.5rem 1.5rem 5rem;
+  }
+
   .blog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -123,14 +204,17 @@ const categories = [...new Set(posts.map((post: any) => post.data.category).filt
     border-radius: var(--radius-card, 24px);
     overflow: hidden;
     text-decoration: none;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    /* Transición de opacidad para el filtro */
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, opacity 0.3s ease;
+    background-color: rgba(13, 18, 13, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, opacity 0.3s ease, border-color 0.3s ease;
     opacity: 1;
   }
   .blog-card:hover {
     transform: scale(1.03); 
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-color: rgba(51, 255, 105, 0.45);
+    box-shadow: 0 20px 44px rgba(0,0,0,0.5);
   }
 
   .card-image-wrapper {
@@ -175,7 +259,7 @@ const categories = [...new Set(posts.map((post: any) => post.data.category).filt
     font-size: 1.4rem;
   }
   .card-content p {
-    opacity: 0.75;
+    opacity: 0.8;
     font-size: 1rem;
     margin-bottom: 2rem;
     flex: 1; 
