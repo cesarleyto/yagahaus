@@ -7,6 +7,65 @@ const sedes = [
   'Sede 4: Santo Domingo Tehuantepec',
 ];
 
+const municipiosPorSede: Record<string, string[]> = {
+  'Sede 1: Ciudad Ixtepec': [
+    'Asunción Ixtaltepec',
+    'Ciudad Ixtepec',
+    'El Barrio de la Soledad',
+    'San Miguel Chimalapa',
+    'Santa María Chimalapa',
+    'Santo Domingo Ingenio',
+    'Santo Domingo Petapa',
+  ],
+  'Sede 2: Juchitán': [
+    'El Espinal',
+    'Heroica Ciudad de Juchitán de Zaragoza',
+    'San Dionisio del Mar',
+    'San Francisco del Mar',
+    'San Francisco Ixhuatán',
+    'San Mateo del Mar',
+    'Unión Hidalgo',
+  ],
+  'Sede 3: Salina Cruz': [
+    'Asunción Ixtaltepec',
+    'Ciudad Ixtepec',
+    'Salina Cruz',
+    'San Blas Atempa',
+    'San Pedro Comitancillo',
+    'San Pedro Huilotepec',
+    'Santa María Xadani',
+  ],
+  'Sede 4: Santo Domingo Tehuantepec': [
+    'Asunción Tlacolulita',
+    'Guevea de Humboldt',
+    'Magdalena Tequisistlán',
+    'Magdalena Tlacotepec',
+    'Nejapa de Madero',
+    'San Bartolo Yautepec',
+    'San Carlos Yautepec',
+    'San Juan Guichicovi',
+    'San Juan Juquila Mixes',
+    'San Juan Lajarcia',
+    'San Juan Mazatlán',
+    'San Miguel Tenango',
+    'San Pedro Huamelula',
+    'Santa María Ecatepec',
+    'Santa María Guienagati',
+    'Santa María Jalapa del Marqués',
+    'Santa María Mixtequilla',
+    'Santa María Totolapilla',
+    'Santiago Astata',
+    'Santiago Lachiguiri',
+    'Santiago Laollaga',
+    'Santo Domingo Chihuitán',
+    'Santo Domingo Tehuantepec',
+  ],
+};
+
+const todosLosMunicipios = Array.from(
+  new Set(Object.values(municipiosPorSede).flat())
+).sort((a, b) => a.localeCompare(b, 'es-MX'));
+
 const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.', 'Sr.', 'Sra.', 'Otro'];
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxGL_kmUE6Ckem3vU7ZeUD0PKdJg9tAtnDlPJqeJn2kL1Myi-zaOPRJA/exec';
 ---
@@ -305,17 +364,16 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
         </p>
       </header>
 
-      <form id="mcFichaForm" data-script-url={GOOGLE_SCRIPT_URL}>
+      <form
+        id="mcFichaForm"
+        data-script-url={GOOGLE_SCRIPT_URL}
+        data-municipios-por-sede={JSON.stringify(municipiosPorSede)}
+      >
         <!-- BLOQUE 1: DATOS GENERALES -->
         <section class="card">
           <h2 class="card-heading">1. Datos Generales y Contacto</h2>
 
           <div class="field-row">
-            <div class="field">
-              <label for="municipio">Municipio que coordinas *</label>
-              <input type="text" id="municipio" name="Municipio" required placeholder="Ej. Santo Domingo Tehuantepec" />
-            </div>
-
             <div class="field">
               <label for="sede">Sede de Toma de Protesta *</label>
               <select id="sede" name="Sede" required>
@@ -325,11 +383,35 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
                 ))}
               </select>
             </div>
+
+            <div class="field">
+              <label for="municipio">Municipio que coordinas *</label>
+              <input
+                type="text"
+                id="municipio"
+                name="Municipio"
+                list="listaMunicipios"
+                required
+                placeholder="Ej. Santo Domingo Tehuantepec"
+              />
+              <datalist id="listaMunicipios">
+                {todosLosMunicipios.map((m) => (
+                  <option value={m} />
+                ))}
+              </datalist>
+            </div>
           </div>
 
           <div class="field">
             <label for="nombre">Nombre completo *</label>
-            <input type="text" id="nombre" name="Nombre_Completo" required placeholder="Nombre(s) y apellidos" />
+            <input
+              type="text"
+              id="nombre"
+              name="Nombre_Completo"
+              autocomplete="name"
+              required
+              placeholder="Nombre(s) y apellidos"
+            />
           </div>
 
           <div class="field">
@@ -342,13 +424,24 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
                 </label>
               ))}
             </div>
-            <input type="text" id="otroPrefijo" name="Otro_Prefijo" placeholder="Si elegiste 'Otro', escríbelo aquí..." style="margin-top: 0.4rem;" />
+            <input
+              type="text"
+              id="otroPrefijo"
+              name="Otro_Prefijo"
+              placeholder="Si elegiste 'Otro', escríbelo aquí..."
+              style="margin-top: 0.4rem;"
+            />
           </div>
 
           <div class="field-row">
             <div class="field">
               <label for="apodo">¿Cómo te gusta que te digan? (Nombre corto o apodo)</label>
-              <input type="text" id="apodo" name="Nombre_Corto_Apodo" placeholder="Ej. Profe Chuy, Mari, etc." />
+              <input
+                type="text"
+                id="apodo"
+                name="Nombre_Corto_Apodo"
+                placeholder="Ej. Profe Chuy, Mari, etc."
+              />
             </div>
 
             <div class="field">
@@ -369,7 +462,13 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
 
             <div class="field">
               <label for="lugarNacimiento">Lugar de nacimiento *</label>
-              <input type="text" id="lugarNacimiento" name="Lugar_Nacimiento" required placeholder="Localidad y municipio" />
+              <input
+                type="text"
+                id="lugarNacimiento"
+                name="Lugar_Nacimiento"
+                required
+                placeholder="Localidad y municipio"
+              />
             </div>
           </div>
 
@@ -378,25 +477,51 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
               <label for="whatsapp">Número de WhatsApp *</label>
               <div class="phone-group">
                 <span class="phone-prefix">+52</span>
-                <input type="tel" id="whatsapp" name="WhatsApp" required placeholder="971 000 0000" />
+                <input
+                  type="tel"
+                  id="whatsapp"
+                  name="WhatsApp"
+                  autocomplete="tel-national"
+                  inputmode="tel"
+                  required
+                  placeholder="971 000 0000"
+                />
               </div>
             </div>
 
             <div class="field">
               <label for="correo">Correo electrónico (Opcional)</label>
-              <input type="email" id="correo" name="Correo" placeholder="ejemplo@correo.com" />
+              <input
+                type="email"
+                id="correo"
+                name="Correo"
+                autocomplete="email"
+                placeholder="ejemplo@correo.com"
+              />
             </div>
           </div>
 
           <div class="field-row">
             <div class="field">
               <label for="academico">Nivel académico *</label>
-              <input type="text" id="academico" name="Nivel_Academico" required placeholder="Ej. Licenciatura, Bachillerato, Posgrado..." />
+              <input
+                type="text"
+                id="academico"
+                name="Nivel_Academico"
+                required
+                placeholder="Ej. Licenciatura, Bachillerato, Posgrado..."
+              />
             </div>
 
             <div class="field">
               <label for="ocupacion">Ocupación o actividad principal *</label>
-              <input type="text" id="ocupacion" name="Ocupacion" required placeholder="A qué te dedicas actualmente" />
+              <input
+                type="text"
+                id="ocupacion"
+                name="Ocupacion"
+                required
+                placeholder="A qué te dedicas actualmente"
+              />
             </div>
           </div>
         </section>
@@ -414,7 +539,12 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
               <span>Facebook (Página pública) *</span>
             </label>
             <div class="social-input-wrap">
-              <input type="text" name="Usuario_Facebook" required placeholder="Nombre exacto de tu página o enlace de Facebook" />
+              <input
+                type="text"
+                name="Usuario_Facebook"
+                required
+                placeholder="Nombre exacto de tu página o enlace de Facebook"
+              />
             </div>
           </div>
 
@@ -454,7 +584,11 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
               <span>Otra red social (YouTube, Threads, etc.)</span>
             </label>
             <div class="social-input-wrap">
-              <input type="text" name="Usuario_Otra_Red" placeholder="Nombre de la red y usuario o enlace" />
+              <input
+                type="text"
+                name="Usuario_Otra_Red"
+                placeholder="Nombre de la red y usuario o enlace"
+              />
             </div>
           </div>
         </section>
@@ -468,7 +602,12 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
             <span class="hint">
               ¿Qué aficiones tienes (fútbol, deporte, cultura)? ¿Has sido activista por alguna causa, realizado servicio a la comunidad o tu trabajo tiene impacto social?
             </span>
-            <textarea id="laborHumana" name="Lado_Humano_Aficiones" required placeholder="Comparte tu historia, causas, deportes o actividades comunitarias..."></textarea>
+            <textarea
+              id="laborHumana"
+              name="Lado_Humano_Aficiones"
+              required
+              placeholder="Comparte tu historia, causas, deportes o actividades comunitarias..."
+            ></textarea>
           </div>
 
           <div class="field">
@@ -476,7 +615,12 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
             <span class="hint">
               Como figura pública o liderazgo local, ¿qué cualidades, valores o hechos positivos ve la gente en ti?
             </span>
-            <textarea id="positivos" name="Aspectos_Positivos" required placeholder="1. ...&#10;2. ...&#10;3. ...&#10;4. ...&#10;5. ..."></textarea>
+            <textarea
+              id="positivos"
+              name="Aspectos_Positivos"
+              required
+              placeholder="1. ...&#10;2. ...&#10;3. ...&#10;4. ...&#10;5. ..."
+            ></textarea>
           </div>
 
           <div class="field">
@@ -484,12 +628,22 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
             <span class="hint">
               Sé honesto y franco: incluso si son mentiras o chismes políticos, ¿qué aspectos negativos o rumores crees que tus paisanos puedan conocer de ti o que un adversario usaría para atacarte?
             </span>
-            <textarea id="negativos" name="Aspectos_Negativos_Rumores" required placeholder="Escríbelos con confianza para poder blindar tu comunicación..."></textarea>
+            <textarea
+              id="negativos"
+              name="Aspectos_Negativos_Rumores"
+              required
+              placeholder="Escríbelos con confianza para poder blindar tu comunicación..."
+            ></textarea>
           </div>
 
           <div class="field">
             <label for="gritoGuerra">Tu frase o "grito de guerra" para el 20 de diciembre</label>
-            <textarea id="gritoGuerra" name="Grito_De_Guerra" style="min-height: 75px;" placeholder="Ej. ¡En mi municipio ya despertamos y nos pintamos de naranja!"></textarea>
+            <textarea
+              id="gritoGuerra"
+              name="Grito_De_Guerra"
+              style="min-height: 75px;"
+              placeholder="Ej. ¡En mi municipio ya despertamos y nos pintamos de naranja!"
+            ></textarea>
           </div>
         </section>
 
@@ -501,16 +655,68 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
     </main>
 
     <script>
-      document.querySelectorAll('.social-item').forEach((item) => {
-        const checkbox = item.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
-        checkbox?.addEventListener('change', () => {
-          item.classList.toggle('active', Boolean(checkbox.checked));
+      const form = document.getElementById('mcFichaForm') as HTMLFormElement | null;
+      const sedeSelect = document.getElementById('sede') as HTMLSelectElement | null;
+      const datalist = document.getElementById('listaMunicipios') as HTMLDataListElement | null;
+      const otroPrefijoInput = document.getElementById('otroPrefijo') as HTMLInputElement | null;
+      const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+      const statusBox = document.getElementById('formStatus') as HTMLDivElement | null;
+
+      let municipiosPorSede: Record<string, string[]> = {};
+      let todosLosMunicipios: string[] = [];
+
+      if (form?.dataset.municipiosPorSede) {
+        try {
+          municipiosPorSede = JSON.parse(form.dataset.municipiosPorSede);
+          todosLosMunicipios = Array.from(
+            new Set(Object.values(municipiosPorSede).flat())
+          ).sort((a, b) => a.localeCompare(b, 'es-MX'));
+        } catch {
+          municipiosPorSede = {};
+        }
+      }
+
+      function renderMunicipiosDatalist(sedeValue: string) {
+        if (!datalist) return;
+        const opciones = sedeValue && municipiosPorSede[sedeValue]
+          ? municipiosPorSede[sedeValue]
+          : todosLosMunicipios;
+        datalist.innerHTML = opciones
+          .map((m) => `<option value="${m.replace(/"/g, '&quot;')}"></option>`)
+          .join('');
+      }
+
+      sedeSelect?.addEventListener('change', () => {
+        renderMunicipiosDatalist(sedeSelect.value);
+      });
+
+      document.querySelectorAll('input[name="Prefijo"]').forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          const target = e.target as HTMLInputElement;
+          if (target.value === 'Otro') {
+            otroPrefijoInput?.focus();
+          }
         });
       });
 
-      const form = document.getElementById('mcFichaForm') as HTMLFormElement | null;
-      const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
-      const statusBox = document.getElementById('formStatus') as HTMLDivElement | null;
+      const socialItems = Array.from(document.querySelectorAll('.social-item'));
+      socialItems.forEach((item) => {
+        const checkbox = item.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
+        const textInput = item.querySelector('.social-input-wrap input') as HTMLInputElement | null;
+
+        const syncSocialState = () => {
+          const isChecked = Boolean(checkbox?.checked);
+          item.classList.toggle('active', isChecked);
+          if (textInput) {
+            textInput.required = isChecked;
+            if (!isChecked) {
+              textInput.value = '';
+            }
+          }
+        };
+
+        checkbox?.addEventListener('change', syncSocialState);
+      });
 
       form?.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -529,8 +735,14 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
         formData.forEach((value, key) => {
           payload[key] = String(value).trim();
         });
-        if (payload.WhatsApp && !payload.WhatsApp.startsWith('+')) {
-          payload.WhatsApp = `+52 ${payload.WhatsApp}`;
+
+        if (payload.Prefijo === 'Otro' && payload.Otro_Prefijo) {
+          payload.Prefijo = payload.Otro_Prefijo;
+        }
+
+        if (payload.WhatsApp) {
+          const limpio = payload.WhatsApp.replace(/^\+?52\s*/, '').trim();
+          payload.WhatsApp = limpio ? `+52 ${limpio}` : '';
         }
 
         if (submitBtn) {
@@ -555,6 +767,15 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxG
               statusBox.textContent = '¡Listo! Tus datos quedaron guardados en la base de datos de Comunicación Social.';
             }
             form.reset();
+            renderMunicipiosDatalist('');
+            socialItems.forEach((item, idx) => {
+              const checkbox = item.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
+              const textInput = item.querySelector('.social-input-wrap input') as HTMLInputElement | null;
+              const isFacebook = idx === 0;
+              if (checkbox) checkbox.checked = isFacebook;
+              item.classList.toggle('active', isFacebook);
+              if (textInput) textInput.required = isFacebook;
+            });
           } else {
             throw new Error(result.error || 'No se pudo guardar');
           }
