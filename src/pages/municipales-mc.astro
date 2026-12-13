@@ -8,6 +8,7 @@ const sedes = [
 ];
 
 const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.', 'Sr.', 'Sra.', 'Otro'];
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzQa2qZM1TsxGL_kmUE6Ckem3vU7ZeUD0PKdJg9tAtnDlPJqeJn2kL1Myi-zaOPRJA/exec';
 ---
 
 <!doctype html>
@@ -259,9 +260,38 @@ const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
-      .submit-btn:hover {
+      .submit-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .submit-btn:hover:not(:disabled) {
         transform: translateY(-2px);
         box-shadow: 0 14px 30px rgba(255, 107, 0, 0.42);
+      }
+
+      .form-status {
+        margin-top: 0.85rem;
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: none;
+      }
+
+      .form-status.is-success {
+        display: block;
+        background: #ecfdf3;
+        color: #14532d;
+        border: 1px solid #86efac;
+      }
+
+      .form-status.is-error {
+        display: block;
+        background: #fef2f2;
+        color: #7f1d1d;
+        border: 1px solid #fca5a5;
       }
     </style>
   </head>
@@ -275,7 +305,7 @@ const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.
         </p>
       </header>
 
-      <form id="mcFichaForm" action="mailto:cezsar@gmail.com" method="post" enctype="text/plain">
+      <form id="mcFichaForm" data-script-url={GOOGLE_SCRIPT_URL}>
         <!-- BLOQUE 1: DATOS GENERALES -->
         <section class="card">
           <h2 class="card-heading">1. Datos Generales y Contacto</h2>
@@ -380,7 +410,7 @@ const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.
 
           <div class="social-item active">
             <label class="social-check">
-              <input type="checkbox" name="Red_Facebook" value="Sí" checked />
+              <input type="checkbox" checked />
               <span>Facebook (Página pública) *</span>
             </label>
             <div class="social-input-wrap">
@@ -390,7 +420,7 @@ const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.
 
           <div class="social-item">
             <label class="social-check">
-              <input type="checkbox" name="Red_Instagram" value="Sí" />
+              <input type="checkbox" />
               <span>Instagram</span>
             </label>
             <div class="social-input-wrap">
@@ -400,7 +430,7 @@ const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.
 
           <div class="social-item">
             <label class="social-check">
-              <input type="checkbox" name="Red_TikTok" value="Sí" />
+              <input type="checkbox" />
               <span>TikTok</span>
             </label>
             <div class="social-input-wrap">
@@ -410,7 +440,7 @@ const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.
 
           <div class="social-item">
             <label class="social-check">
-              <input type="checkbox" name="Red_X" value="Sí" />
+              <input type="checkbox" />
               <span>X (antes Twitter)</span>
             </label>
             <div class="social-input-wrap">
@@ -420,7 +450,7 @@ const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.
 
           <div class="social-item">
             <label class="social-check">
-              <input type="checkbox" name="Red_Otra" value="Sí" />
+              <input type="checkbox" />
               <span>Otra red social (YouTube, Threads, etc.)</span>
             </label>
             <div class="social-input-wrap">
@@ -464,37 +494,81 @@ const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.
         </section>
 
         <div style="margin-top: 1.25rem;">
-          <button type="submit" class="submit-btn">Enviar Ficha a Comunicación Social</button>
+          <button type="submit" id="submitBtn" class="submit-btn">Guardar Ficha en Base de Datos</button>
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
         </div>
       </form>
     </main>
 
     <script>
-      // Mostrar/ocultar campo de usuario según marque cada red social
       document.querySelectorAll('.social-item').forEach((item) => {
         const checkbox = item.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
         checkbox?.addEventListener('change', () => {
-          item.classList.toggle('active', checkbox.checked);
+          item.classList.toggle('active', Boolean(checkbox.checked));
         });
       });
 
-      // Formatear el envío limpio al cliente de correo hacia cezsar@gmail.com
       const form = document.getElementById('mcFichaForm') as HTMLFormElement | null;
-      form?.addEventListener('submit', (e) => {
+      const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+      const statusBox = document.getElementById('formStatus') as HTMLDivElement | null;
+
+      form?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const data = new FormData(form);
-        const lines: string[] = ['FICHA DE COORDINACIÓN MUNICIPAL - MOVIMIENTO CIUDADANO ISTMO', '==============================================================', ''];
-        data.forEach((value, key) => {
-          const val = String(value).trim();
-          if (val) {
-            lines.push(`${key.replace(/_/g, ' ')}: ${val}`);
+        const scriptUrl = form.dataset.scriptUrl || '';
+
+        if (!scriptUrl || scriptUrl === 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT') {
+          if (statusBox) {
+            statusBox.className = 'form-status is-error';
+            statusBox.textContent = 'Pega la URL de implementación de Google Apps Script en GOOGLE_SCRIPT_URL.';
           }
+          return;
+        }
+
+        const formData = new FormData(form);
+        const payload: Record<string, string> = {};
+        formData.forEach((value, key) => {
+          payload[key] = String(value).trim();
         });
-        const municipio = String(data.get('Municipio') || 'Municipio').trim();
-        const nombre = String(data.get('Nombre_Completo') || 'Coordinador').trim();
-        const subject = encodeURIComponent(`Ficha MC Istmo - ${municipio} - ${nombre}`);
-        const body = encodeURIComponent(lines.join('\n'));
-        window.location.href = `mailto:cezsar@gmail.com?subject=${subject}&body=${body}`;
+        if (payload.WhatsApp && !payload.WhatsApp.startsWith('+')) {
+          payload.WhatsApp = `+52 ${payload.WhatsApp}`;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Guardando registro...';
+        }
+
+        try {
+          const res = await fetch(scriptUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8',
+            },
+            body: JSON.stringify(payload),
+          });
+          const result = await res.json();
+
+          if (result.ok) {
+            if (statusBox) {
+              statusBox.className = 'form-status is-success';
+              statusBox.textContent = '¡Listo! Tus datos quedaron guardados en la base de datos de Comunicación Social.';
+            }
+            form.reset();
+          } else {
+            throw new Error(result.error || 'No se pudo guardar');
+          }
+        } catch {
+          if (statusBox) {
+            statusBox.className = 'form-status is-error';
+            statusBox.textContent = 'Ocurrió un error al registrar. Revisa tu conexión e intenta de nuevo.';
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Guardar Ficha en Base de Datos';
+          }
+        }
       });
     </script>
   </body>
