@@ -1,0 +1,501 @@
+---
+/* src/pages/municipales-mc.astro */
+const sedes = [
+  'Sede 1: Ciudad Ixtepec',
+  'Sede 2: Juchitán',
+  'Sede 3: Salina Cruz',
+  'Sede 4: Santo Domingo Tehuantepec',
+];
+
+const prefijos = ['Ing.', 'Lic.', 'Mtro. / Mtra.', 'Dr. / Dra.', 'Prof. / Profa.', 'Sr.', 'Sra.', 'Otro'];
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ficha de Coordinaciones Municipales | Movimiento Ciudadano Istmo</title>
+    <style>
+      :root {
+        --mc-orange: #ff6b00;
+        --mc-orange-dark: #e05a00;
+        --mc-orange-soft: #fff4eb;
+        --bg: #f7f7f8;
+        --surface: #ffffff;
+        --ink: #161618;
+        --muted: #5a5a63;
+        --border: #dcdce0;
+        --radius: 14px;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.5;
+        padding: 1.25rem 1rem 4rem;
+      }
+
+      .wrapper {
+        max-width: 680px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .brand-header {
+        background: linear-gradient(135deg, #ff5e00 0%, #ff8800 100%);
+        color: #ffffff;
+        padding: 1.75rem 1.5rem;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(255, 107, 0, 0.24);
+      }
+
+      .brand-title {
+        font-size: 1.55rem;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+      }
+
+      .brand-sub {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        opacity: 0.92;
+        margin-top: 0.25rem;
+      }
+
+      .brand-desc {
+        font-size: 0.92rem;
+        margin-top: 0.9rem;
+        opacity: 0.96;
+        line-height: 1.45;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.35rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .card-heading {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--ink);
+        border-left: 4px solid var(--mc-orange);
+        padding-left: 0.65rem;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+      }
+
+      @media (max-width: 560px) {
+        .field-row { grid-template-columns: 1fr; }
+      }
+
+      label {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .hint {
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"],
+      input[type="date"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.72rem 0.85rem;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        color: var(--ink);
+        background: #ffffff;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--mc-orange);
+        box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16);
+      }
+
+      textarea {
+        min-height: 105px;
+        resize: vertical;
+      }
+
+      .phone-group {
+        display: flex;
+        align-items: center;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      .phone-group:focus-within {
+        border-color: var(--mc-orange);
+        box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16);
+      }
+
+      .phone-prefix {
+        padding: 0.72rem 0.85rem;
+        background: var(--mc-orange-soft);
+        color: var(--mc-orange-dark);
+        font-weight: 800;
+        font-size: 0.92rem;
+        border-right: 1px solid var(--border);
+        user-select: none;
+      }
+
+      .phone-group input {
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .pill-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .pill-radio input {
+        display: none;
+      }
+
+      .pill-radio span {
+        display: inline-block;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        border: 1.5px solid var(--border);
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        background: #ffffff;
+        transition: all 0.2s ease;
+      }
+
+      .pill-radio input:checked + span {
+        background: var(--mc-orange);
+        border-color: var(--mc-orange);
+        color: #ffffff;
+      }
+
+      .social-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.75rem 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        background: #fcfcfd;
+      }
+
+      .social-check {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .social-check input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--mc-orange);
+      }
+
+      .social-input-wrap {
+        display: none;
+      }
+
+      .social-item.active .social-input-wrap {
+        display: block;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ff5e00 0%, #ff8800 100%);
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(255, 107, 0, 0.32);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(255, 107, 0, 0.42);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrapper">
+      <header class="brand-header">
+        <div class="brand-title">Movimiento Ciudadano Istmo</div>
+        <div class="brand-sub">Comunicación Social</div>
+        <p class="brand-desc">
+          Ficha de levantamiento de identidad y diagnóstico para Coordinadoras y Coordinadores Municipales rumbo a la Toma de Protesta del 20 de diciembre.
+        </p>
+      </header>
+
+      <form id="mcFichaForm" action="mailto:cezsar@gmail.com" method="post" enctype="text/plain">
+        <!-- BLOQUE 1: DATOS GENERALES -->
+        <section class="card">
+          <h2 class="card-heading">1. Datos Generales y Contacto</h2>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="municipio">Municipio que coordinas *</label>
+              <input type="text" id="municipio" name="Municipio" required placeholder="Ej. Santo Domingo Tehuantepec" />
+            </div>
+
+            <div class="field">
+              <label for="sede">Sede de Toma de Protesta *</label>
+              <select id="sede" name="Sede" required>
+                <option value="">Selecciona tu sede más cercana...</option>
+                {sedes.map((s) => (
+                  <option value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="Nombre_Completo" required placeholder="Nombre(s) y apellidos" />
+          </div>
+
+          <div class="field">
+            <label>¿Con qué trato o prefijo prefieres aparecer públicamente? *</label>
+            <div class="pill-options">
+              {prefijos.map((p) => (
+                <label class="pill-radio">
+                  <input type="radio" name="Prefijo" value={p} required />
+                  <span>{p}</span>
+                </label>
+              ))}
+            </div>
+            <input type="text" id="otroPrefijo" name="Otro_Prefijo" placeholder="Si elegiste 'Otro', escríbelo aquí..." style="margin-top: 0.4rem;" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="apodo">¿Cómo te gusta que te digan? (Nombre corto o apodo)</label>
+              <input type="text" id="apodo" name="Nombre_Corto_Apodo" placeholder="Ej. Profe Chuy, Mari, etc." />
+            </div>
+
+            <div class="field">
+              <label for="sexo">Sexo *</label>
+              <select id="sexo" name="Sexo" required>
+                <option value="">Selecciona...</option>
+                <option value="Mujer">Mujer</option>
+                <option value="Hombre">Hombre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="nacimiento">Fecha de nacimiento *</label>
+              <input type="date" id="nacimiento" name="Fecha_Nacimiento" required />
+            </div>
+
+            <div class="field">
+              <label for="lugarNacimiento">Lugar de nacimiento *</label>
+              <input type="text" id="lugarNacimiento" name="Lugar_Nacimiento" required placeholder="Localidad y municipio" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="whatsapp">Número de WhatsApp *</label>
+              <div class="phone-group">
+                <span class="phone-prefix">+52</span>
+                <input type="tel" id="whatsapp" name="WhatsApp" required placeholder="971 000 0000" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="correo">Correo electrónico (Opcional)</label>
+              <input type="email" id="correo" name="Correo" placeholder="ejemplo@correo.com" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="academico">Nivel académico *</label>
+              <input type="text" id="academico" name="Nivel_Academico" required placeholder="Ej. Licenciatura, Bachillerato, Posgrado..." />
+            </div>
+
+            <div class="field">
+              <label for="ocupacion">Ocupación o actividad principal *</label>
+              <input type="text" id="ocupacion" name="Ocupacion" required placeholder="A qué te dedicas actualmente" />
+            </div>
+          </div>
+        </section>
+
+        <!-- BLOQUE 2: REDES SOCIALES -->
+        <section class="card" style="margin-top: 1.25rem;">
+          <h2 class="card-heading">2. Redes Sociales Activas</h2>
+          <p class="hint">
+            Selecciona las redes que tienes activas y escribe cómo apareces en cada una. Recuerda que contar con una <strong>página pública en Facebook</strong> es indispensable.
+          </p>
+
+          <div class="social-item active">
+            <label class="social-check">
+              <input type="checkbox" name="Red_Facebook" value="Sí" checked />
+              <span>Facebook (Página pública) *</span>
+            </label>
+            <div class="social-input-wrap">
+              <input type="text" name="Usuario_Facebook" required placeholder="Nombre exacto de tu página o enlace de Facebook" />
+            </div>
+          </div>
+
+          <div class="social-item">
+            <label class="social-check">
+              <input type="checkbox" name="Red_Instagram" value="Sí" />
+              <span>Instagram</span>
+            </label>
+            <div class="social-input-wrap">
+              <input type="text" name="Usuario_Instagram" placeholder="@usuario en Instagram" />
+            </div>
+          </div>
+
+          <div class="social-item">
+            <label class="social-check">
+              <input type="checkbox" name="Red_TikTok" value="Sí" />
+              <span>TikTok</span>
+            </label>
+            <div class="social-input-wrap">
+              <input type="text" name="Usuario_TikTok" placeholder="@usuario en TikTok" />
+            </div>
+          </div>
+
+          <div class="social-item">
+            <label class="social-check">
+              <input type="checkbox" name="Red_X" value="Sí" />
+              <span>X (antes Twitter)</span>
+            </label>
+            <div class="social-input-wrap">
+              <input type="text" name="Usuario_X" placeholder="@usuario en X" />
+            </div>
+          </div>
+
+          <div class="social-item">
+            <label class="social-check">
+              <input type="checkbox" name="Red_Otra" value="Sí" />
+              <span>Otra red social (YouTube, Threads, etc.)</span>
+            </label>
+            <div class="social-input-wrap">
+              <input type="text" name="Usuario_Otra_Red" placeholder="Nombre de la red y usuario o enlace" />
+            </div>
+          </div>
+        </section>
+
+        <!-- BLOQUE 3: PERFIL HUMANO Y DIAGNÓSTICO DE PERCEPCIÓN -->
+        <section class="card" style="margin-top: 1.25rem;">
+          <h2 class="card-heading">3. Perfil Humano y Percepción en tu Localidad</h2>
+
+          <div class="field">
+            <label for="laborHumana">Cuéntanos el lado más humano de tu labor y tu día a día *</label>
+            <span class="hint">
+              ¿Qué aficiones tienes (fútbol, deporte, cultura)? ¿Has sido activista por alguna causa, realizado servicio a la comunidad o tu trabajo tiene impacto social?
+            </span>
+            <textarea id="laborHumana" name="Lado_Humano_Aficiones" required placeholder="Comparte tu historia, causas, deportes o actividades comunitarias..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="positivos">De 5 a 10 aspectos positivos que tus paisanos reconocen sobre ti *</label>
+            <span class="hint">
+              Como figura pública o liderazgo local, ¿qué cualidades, valores o hechos positivos ve la gente en ti?
+            </span>
+            <textarea id="positivos" name="Aspectos_Positivos" required placeholder="1. ...&#10;2. ...&#10;3. ...&#10;4. ...&#10;5. ..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="negativos">Aspectos negativos, críticas o rumores en tu localidad *</label>
+            <span class="hint">
+              Sé honesto y franco: incluso si son mentiras o chismes políticos, ¿qué aspectos negativos o rumores crees que tus paisanos puedan conocer de ti o que un adversario usaría para atacarte?
+            </span>
+            <textarea id="negativos" name="Aspectos_Negativos_Rumores" required placeholder="Escríbelos con confianza para poder blindar tu comunicación..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="gritoGuerra">Tu frase o "grito de guerra" para el 20 de diciembre</label>
+            <textarea id="gritoGuerra" name="Grito_De_Guerra" style="min-height: 75px;" placeholder="Ej. ¡En mi municipio ya despertamos y nos pintamos de naranja!"></textarea>
+          </div>
+        </section>
+
+        <div style="margin-top: 1.25rem;">
+          <button type="submit" class="submit-btn">Enviar Ficha a Comunicación Social</button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      // Mostrar/ocultar campo de usuario según marque cada red social
+      document.querySelectorAll('.social-item').forEach((item) => {
+        const checkbox = item.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
+        checkbox?.addEventListener('change', () => {
+          item.classList.toggle('active', checkbox.checked);
+        });
+      });
+
+      // Formatear el envío limpio al cliente de correo hacia cezsar@gmail.com
+      const form = document.getElementById('mcFichaForm') as HTMLFormElement | null;
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const lines: string[] = ['FICHA DE COORDINACIÓN MUNICIPAL - MOVIMIENTO CIUDADANO ISTMO', '==============================================================', ''];
+        data.forEach((value, key) => {
+          const val = String(value).trim();
+          if (val) {
+            lines.push(`${key.replace(/_/g, ' ')}: ${val}`);
+          }
+        });
+        const municipio = String(data.get('Municipio') || 'Municipio').trim();
+        const nombre = String(data.get('Nombre_Completo') || 'Coordinador').trim();
+        const subject = encodeURIComponent(`Ficha MC Istmo - ${municipio} - ${nombre}`);
+        const body = encodeURIComponent(lines.join('\n'));
+        window.location.href = `mailto:cezsar@gmail.com?subject=${subject}&body=${body}`;
+      });
+    </script>
+  </body>
+</html>
