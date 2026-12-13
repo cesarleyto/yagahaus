@@ -20,6 +20,10 @@ const cloudLayout = [
   { top: '70%', left: '62%', dx: '-52px', dy: '-26px', dur: '9.5s', delay: '-3.5s', phase: 'approach' },
   { top: '81%', left: '32%', dx: '34px',  dy: '-42px', dur: '11.5s',delay: '-6s',   phase: 'approach' }
 ];
+
+const tiposNegocio = pantalla3?.chat?.chipsGiro?.length
+  ? pantalla3.chat.chipsGiro
+  : ['Comercio / Tienda', 'Servicios', 'Restaurante / Café', 'Marca Personal', 'Otro'];
 ---
 
 <Layout title={SEOTitle} description={descGeneral}>
@@ -44,7 +48,6 @@ const cloudLayout = [
          PANTALLA 01: UNIVERSO DE BIENVENIDA
          ========================================== -->
     <section class="universe-screen is-active" data-step="1" aria-label="Bienvenida">
-      <!-- Lluvia / Nube de palabras en movimiento 3D -->
       <div class="word-cloud-stage" id="wordCloudStage" aria-hidden="true">
         {pantalla1.palabras.map((palabra, idx) => {
           const cfg = cloudLayout[idx % cloudLayout.length];
@@ -64,7 +67,6 @@ const cloudLayout = [
           <img src="/assets/logo/logo.svg" alt={pantalla1.logoAlt} class="hero-logo-img" />
         </div>
 
-        <!-- Typing discreto y ágil debajo del logo -->
         <p class="discrete-typing-line">
           <span class="typing-prefix">{pantalla1.prefijo}</span>
           <span
@@ -73,7 +75,6 @@ const cloudLayout = [
           >{pantalla1.palabras[0]}</span><span class="typing-cursor" aria-hidden="true">|</span>
         </p>
 
-        <!-- Botón con degradado y destello cada 2 segundos -->
         <div class="start-btn-wrap">
           <button type="button" class="btn-shimmer-cta" id="btnStartExperience">
             <span>{pantalla1.botonInicio}</span>
@@ -95,7 +96,6 @@ const cloudLayout = [
         <h1 class="manifest-title">{pantalla2.titulo}</h1>
         <p class="manifest-body">{pantalla2.cuerpo}</p>
 
-        <!-- Mismo bloque "Creamos ..." animado antes del CTA -->
         <p class="discrete-typing-line">
           <span class="typing-prefix">{pantalla1.prefijo}</span>
           <span
@@ -105,7 +105,7 @@ const cloudLayout = [
         </p>
 
         <div class="manifest-actions">
-          <button type="button" class="btn-shimmer-cta" id="btnToProjectChat">
+          <button type="button" class="btn-shimmer-cta" id="btnToProjectForm">
             <span>{pantalla2.botonAvance}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
@@ -117,59 +117,89 @@ const cloudLayout = [
     </section>
 
     <!-- ==========================================
-         PANTALLA 03: ENTRADA LIMPIA + CHAT MOCKUP
+         PANTALLA 03: FORMULARIO RÁPIDO A WHATSAPP
          ========================================== -->
-    <section class="universe-screen" data-step="3" aria-label="Hablemos de tu proyecto" hidden>
+    <section class="universe-screen" data-step="3" aria-label="Cuéntanos de tu negocio" hidden>
       <div class="screen-inner screen-3-inner">
-        <!-- SUBPASO 3.1: Solo pregunta el nombre -->
-        <form class="name-gate-card" id="nameGateForm">
-          <span class="tag-mono gate-eyebrow">{pantalla3.entrada.titulo}</span>
-          <h2 class="gate-question">{pantalla3.entrada.pregunta}</h2>
-
-          <div class="gate-input-row">
-            <input
-              type="text"
-              id="visitorNameInput"
-              class="universe-input"
-              placeholder={pantalla3.entrada.placeholder}
-              autocomplete="given-name"
-              required
-            />
-            <button type="submit" class="btn-principal gate-submit-btn">
-              <span>{pantalla3.entrada.boton}</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </button>
-          </div>
-        </form>
-
-        <!-- SUBPASO 3.2: Interfaz de Chat Conversacional (Mockup dinámico) -->
-        <div
-          class="chat-window-shell"
-          id="chatWindowShell"
-          hidden
-          data-chat-config={JSON.stringify(pantalla3.chat)}
-        >
-          <header class="chat-header">
-            <div class="chat-avatar-wrap">
-              <img
-                src={pantalla3.agente.avatar}
-                alt={pantalla3.agente.nombre}
-                class="chat-avatar-img"
-              />
-              <span class="chat-online-dot" aria-hidden="true"></span>
-            </div>
-            <div class="chat-agent-meta">
-              <strong class="chat-agent-name">{pantalla3.agente.nombre}</strong>
-              <span class="chat-agent-role">{pantalla3.agente.rol} · <em>{pantalla3.agente.estado}</em></span>
-            </div>
+        <form class="quick-wa-card" id="quickWaForm">
+          <header class="quick-wa-header">
+            <span class="tag-mono gate-eyebrow">CONTACTO DIRECTO</span>
+            <h2 class="gate-question">Hablemos de tu negocio</h2>
+            <p class="quick-wa-sub">
+              Completa estos datos rápidos y envíalos por WhatsApp para coordinar una llamada.
+            </p>
           </header>
 
-          <div class="chat-messages-feed" id="chatMessagesFeed" aria-live="polite"></div>
-          <div class="chat-controls-dock" id="chatControlsDock"></div>
-        </div>
+          <div class="quick-fields-stack">
+            <!-- 1. Nombre -->
+            <div class="quick-field">
+              <label for="visitorNameInput" class="quick-label">¿Cómo te llamas?</label>
+              <input
+                type="text"
+                id="visitorNameInput"
+                name="nombre"
+                class="universe-input"
+                placeholder="Tu nombre"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+
+            <!-- 2. Tipo de negocio -->
+            <div class="quick-field">
+              <label for="businessTypeInput" class="quick-label">¿Qué tipo de negocio tienes?</label>
+              <div class="quick-chips-row" role="group" aria-label="Opciones rápidas de tipo de negocio">
+                {tiposNegocio.map((tipo) => (
+                  <button type="button" class="quick-chip-btn" data-business-chip={tipo}>
+                    {tipo}
+                  </button>
+                ))}
+              </div>
+              <input
+                type="text"
+                id="businessTypeInput"
+                name="tipoNegocio"
+                class="universe-input"
+                placeholder="Ej. Cafetería, clínica, despacho, tienda..."
+                required
+              />
+            </div>
+
+            <!-- 3. Nombre del negocio -->
+            <div class="quick-field">
+              <label for="businessNameInput" class="quick-label">¿Cómo se llama tu negocio?</label>
+              <input
+                type="text"
+                id="businessNameInput"
+                name="nombreNegocio"
+                class="universe-input"
+                placeholder="Nombre de tu marca o proyecto"
+                required
+              />
+            </div>
+
+            <!-- 4. De qué va tu negocio -->
+            <div class="quick-field">
+              <label for="businessAboutInput" class="quick-label">¿De qué va tu negocio?</label>
+              <textarea
+                id="businessAboutInput"
+                name="deQueVa"
+                class="universe-input universe-textarea"
+                rows="3"
+                placeholder="Cuéntanos brevemente qué ofreces o qué te gustaría lograr..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-shimmer-cta quick-submit-btn">
+            <span>Enviar por WhatsApp</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </form>
       </div>
     </section>
   </main>
@@ -287,7 +317,7 @@ const cloudLayout = [
   };
 
   document.getElementById('btnStartExperience')?.addEventListener('click', () => goToStep(2));
-  document.getElementById('btnToProjectChat')?.addEventListener('click', () => goToStep(3));
+  document.getElementById('btnToProjectForm')?.addEventListener('click', () => goToStep(3));
   dots.forEach((dot) => {
     dot.addEventListener('click', () => {
       const step = Number(dot.dataset.gotoStep || 1);
@@ -295,196 +325,52 @@ const cloudLayout = [
     });
   });
 
-  // 3. Flujo conversacional del Chat Mockup (Pantalla 03)
-  const nameGateForm = document.getElementById('nameGateForm') as HTMLFormElement | null;
-  const nameInput = document.getElementById('visitorNameInput') as HTMLInputElement | null;
-  const chatShell = document.getElementById('chatWindowShell');
-  const chatFeed = document.getElementById('chatMessagesFeed');
-  const chatDock = document.getElementById('chatControlsDock');
+  // 3. Formulario rápido hacia WhatsApp (sin IA)
+  const quickWaForm = document.getElementById('quickWaForm') as HTMLFormElement | null;
+  const businessTypeInput = document.getElementById('businessTypeInput') as HTMLInputElement | null;
+  const chipButtons = document.querySelectorAll<HTMLButtonElement>('[data-business-chip]');
   const waPhone = viewportEl?.dataset.waPhone || '529711035995';
 
-  if (nameGateForm && nameInput && chatShell && chatFeed && chatDock) {
-    const chatCfg = JSON.parse(chatShell.dataset.chatConfig || '{}');
-    const state = {
-      nombre: '',
-      proyecto: '',
-      dia: '',
-      hora: '',
-      whatsapp: ''
-    };
-
-    const scrollFeed = () => {
-      chatFeed.scrollTop = chatFeed.scrollHeight;
-    };
-
-    const appendUserBubble = (text: string) => {
-      const bubble = document.createElement('div');
-      bubble.className = 'chat-bubble is-user';
-      bubble.textContent = text;
-      chatFeed.appendChild(bubble);
-      scrollFeed();
-    };
-
-    const appendBotBubbleWithTyping = (text: string, onDone?: () => void) => {
-      const typing = document.createElement('div');
-      typing.className = 'chat-bubble is-bot is-typing';
-      typing.innerHTML = '<span></span><span></span><span></span>';
-      chatFeed.appendChild(typing);
-      scrollFeed();
-
-      setTimeout(() => {
-        typing.remove();
-        const bubble = document.createElement('div');
-        bubble.className = 'chat-bubble is-bot';
-        bubble.textContent = text;
-        chatFeed.appendChild(bubble);
-        scrollFeed();
-        if (onDone) onDone();
-      }, 600);
-    };
-
-    // Paso A: Preguntar giro / negocio
-    const renderStepProyecto = () => {
-      chatDock.innerHTML = `
-        <div class="chat-chips-row">
-          ${(chatCfg.chipsGiro || [])
-            .map((chip: string) => `<button type="button" class="chat-chip-btn" data-giro="${chip}">${chip}</button>`)
-            .join('')}
-        </div>
-        <form class="chat-input-bar" id="chatProyectoForm">
-          <input type="text" id="chatProyectoInput" class="universe-input chat-field" placeholder="${chatCfg.placeholderGiro}" required />
-          <button type="submit" class="btn-principal chat-send-btn" aria-label="Enviar">→</button>
-        </form>
-      `;
-
-      const handleProyectoSubmit = (valor: string) => {
-        const clean = valor.trim();
-        if (!clean) return;
-        state.proyecto = clean;
-        chatDock.innerHTML = '';
-        appendUserBubble(clean);
-
-        const respuesta = (chatCfg.respuestaDiagnostico || '')
-          .replace('{nombre}', state.nombre)
-          .replace('{proyecto}', state.proyecto);
-
-        appendBotBubbleWithTyping(respuesta, renderStepAgenda);
-      };
-
-      chatDock.querySelectorAll<HTMLButtonElement>('[data-giro]').forEach((btn) => {
-        btn.addEventListener('click', () => handleProyectoSubmit(btn.dataset.giro || ''));
-      });
-
-      document.getElementById('chatProyectoForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const inp = document.getElementById('chatProyectoInput') as HTMLInputElement | null;
-        if (inp) handleProyectoSubmit(inp.value);
-      });
-    };
-
-    // Paso B: Elegir día, hora y WhatsApp
-    const renderStepAgenda = () => {
-      state.dia = chatCfg.diasDisponibles?.[0] || 'Mañana';
-      state.hora = chatCfg.horasDisponibles?.[0] || '4:30 PM';
-
-      chatDock.innerHTML = `
-        <div class="agenda-picker-box">
-          <div class="picker-group">
-            <span class="picker-label">DÍA:</span>
-            <div class="chat-chips-row">
-              ${(chatCfg.diasDisponibles || [])
-                .map(
-                  (d: string, i: number) =>
-                    `<button type="button" class="chat-chip-btn ${i === 0 ? 'is-selected' : ''}" data-pick-dia="${d}">${d}</button>`
-                )
-                .join('')}
-            </div>
-          </div>
-          <div class="picker-group">
-            <span class="picker-label">HORARIO (2 PM – 8 PM):</span>
-            <div class="chat-chips-row">
-              ${(chatCfg.horasDisponibles || [])
-                .map(
-                  (h: string, i: number) =>
-                    `<button type="button" class="chat-chip-btn ${i === 0 ? 'is-selected' : ''}" data-pick-hora="${h}">${h}</button>`
-                )
-                .join('')}
-            </div>
-          </div>
-          <form class="chat-input-bar" id="chatAgendaForm">
-            <input type="tel" id="chatWaInput" class="universe-input chat-field" placeholder="${chatCfg.placeholderWhatsapp}" required />
-            <button type="submit" class="btn-principal chat-send-btn">Listo</button>
-          </form>
-        </div>
-      `;
-
-      chatDock.querySelectorAll<HTMLButtonElement>('[data-pick-dia]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          chatDock.querySelectorAll('[data-pick-dia]').forEach((b) => b.classList.remove('is-selected'));
-          btn.classList.add('is-selected');
-          state.dia = btn.dataset.pickDia || state.dia;
-        });
-      });
-
-      chatDock.querySelectorAll<HTMLButtonElement>('[data-pick-hora]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          chatDock.querySelectorAll('[data-pick-hora]').forEach((b) => b.classList.remove('is-selected'));
-          btn.classList.add('is-selected');
-          state.hora = btn.dataset.pickHora || state.hora;
-        });
-      });
-
-      document.getElementById('chatAgendaForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const waInp = document.getElementById('chatWaInput') as HTMLInputElement | null;
-        const tel = waInp?.value.trim() || '';
-        if (!tel) return;
-        state.whatsapp = tel;
-        chatDock.innerHTML = '';
-        appendUserBubble(`${state.dia} · ${state.hora} · WhatsApp: ${state.whatsapp}`);
-
-        const cierre = (chatCfg.mensajeCierre || '')
-          .replace('{nombre}', state.nombre)
-          .replace('{dia}', state.dia)
-          .replace('{hora}', state.hora);
-
-        appendBotBubbleWithTyping(cierre, renderFinalCta);
-      });
-    };
-
-    // Paso C: Botón final hacia WhatsApp con resumen prellenado
-    const renderFinalCta = () => {
-      const textoWa = encodeURIComponent(
-        `Hola César, soy ${state.nombre}. Tengo un proyecto de "${state.proyecto}" y me gustaría agendar una consultoría el ${state.dia} a las ${state.hora}. Mi WhatsApp es ${state.whatsapp}.`
-      );
-      const waUrl = `https://wa.me/${waPhone}?text=${textoWa}`;
-
-      chatDock.innerHTML = `
-        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-shimmer-cta chat-final-wa-btn">
-          <span>${chatCfg.botonWhatsapp}</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </a>
-      `;
-    };
-
-    // Inicio al enviar el nombre en 3.1
-    nameGateForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = nameInput.value.trim();
-      if (!val) return;
-      state.nombre = val;
-
-      nameGateForm.hidden = true;
-      chatShell.hidden = false;
-      requestAnimationFrame(() => chatShell.classList.add('is-visible'));
-
-      const saludo = (chatCfg.saludo || '').replace('{nombre}', state.nombre);
-      appendBotBubbleWithTyping(saludo, renderStepProyecto);
+  chipButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      chipButtons.forEach((b) => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      if (businessTypeInput) {
+        businessTypeInput.value = btn.dataset.businessChip || '';
+        businessTypeInput.focus();
+      }
     });
-  }
+  });
+
+  businessTypeInput?.addEventListener('input', () => {
+    const val = businessTypeInput.value.trim().toLowerCase();
+    chipButtons.forEach((b) => {
+      b.classList.toggle('is-selected', (b.dataset.businessChip || '').toLowerCase() === val);
+    });
+  });
+
+  quickWaForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(quickWaForm);
+    const nombre = String(formData.get('nombre') || '').trim();
+    const tipoNegocio = String(formData.get('tipoNegocio') || '').trim();
+    const nombreNegocio = String(formData.get('nombreNegocio') || '').trim();
+    const deQueVa = String(formData.get('deQueVa') || '').trim();
+
+    if (!nombre || !tipoNegocio || !nombreNegocio || !deQueVa) return;
+
+    const mensaje = [
+      `Hola, soy *${nombre}* y me gustaría platicar sobre mi proyecto:`,
+      `• *Tipo de negocio:* ${tipoNegocio}`,
+      `• *Nombre del negocio:* ${nombreNegocio}`,
+      `• *De qué va:* ${deQueVa}`,
+      ``,
+      `¿A qué hora podemos hablar por llamada o por aquí?`
+    ].join('\n');
+
+    const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(mensaje)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  });
 </script>
 
 <style>
@@ -500,9 +386,9 @@ const cloudLayout = [
   .universe-viewport {
     position: relative;
     width: 100%;
-    height: 100svh;
-    min-height: 620px;
-    overflow: hidden;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
     background-color: var(--default-color);
     display: flex;
     align-items: center;
@@ -532,7 +418,7 @@ const cloudLayout = [
   }
 
   .universe-grid-layer {
-    position: absolute;
+    position: fixed;
     inset: 0;
     z-index: 1;
     background-image:
@@ -545,8 +431,8 @@ const cloudLayout = [
 
   /* Puntos de progreso inferiores */
   .step-dots-nav {
-    position: absolute;
-    bottom: 1.35rem;
+    position: fixed;
+    bottom: 1.15rem;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
@@ -573,13 +459,14 @@ const cloudLayout = [
 
   /* Pantallas superpuestas con transición tipo app */
   .universe-screen {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
     z-index: 3;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4.5rem 1.25rem 3.25rem;
+    padding: 4.5rem 1.25rem 3.5rem;
     opacity: 0;
     transform: translateY(18px) scale(0.98);
     pointer-events: none;
@@ -616,7 +503,7 @@ const cloudLayout = [
      PANTALLA 01: UNIVERSO 3D CON ENFOQUE / BLUR DINÁMICO
      ========================================== */
   .word-cloud-stage {
-    position: absolute;
+    position: fixed;
     inset: -30px;
     z-index: 2;
     overflow: hidden;
@@ -636,7 +523,6 @@ const cloudLayout = [
     will-change: transform, filter, opacity;
   }
 
-  /* Cuando se acerca: nítida, grande y verde; cuando se aleja: chica, borrosa y tenue */
   .cloud-word.phase-approach {
     animation: universePulseApproach var(--float-dur, 10s) ease-in-out var(--float-delay, 0s) infinite alternate;
   }
@@ -718,7 +604,6 @@ const cloudLayout = [
     100% { transform: translateY(-6px); }
   }
 
-  /* Typing discreto y rápido (compartido entre Pantalla 01 y Pantalla 02) */
   .discrete-typing-line {
     font-family: var(--font-mono);
     font-size: clamp(0.92rem, 2.2vw, 1.18rem);
@@ -746,9 +631,7 @@ const cloudLayout = [
     to { visibility: hidden; }
   }
 
-  /* Botón principal con degradado y destello cada 2 segundos */
-  .btn-shimmer-cta,
-  :global(.btn-shimmer-cta) {
+  .btn-shimmer-cta {
     position: relative;
     overflow: hidden;
     display: inline-flex;
@@ -771,8 +654,7 @@ const cloudLayout = [
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
   }
 
-  .btn-shimmer-cta::after,
-  :global(.btn-shimmer-cta::after) {
+  .btn-shimmer-cta::after {
     content: '';
     position: absolute;
     top: -50%;
@@ -796,14 +678,12 @@ const cloudLayout = [
     100% { left: 145%; opacity: 0; }
   }
 
-  .btn-shimmer-cta:hover,
-  :global(.btn-shimmer-cta:hover) {
-    transform: scale(1.05);
+  .btn-shimmer-cta:hover {
+    transform: scale(1.04);
     box-shadow: 0 0 32px rgba(51, 255, 105, 0.7);
   }
 
-  .btn-shimmer-cta svg,
-  :global(.btn-shimmer-cta svg) {
+  .btn-shimmer-cta svg {
     width: 18px;
     height: 18px;
   }
@@ -846,325 +726,138 @@ const cloudLayout = [
   }
 
   /* ==========================================
-     PANTALLA 03: ENTRADA + CHAT MOCKUP
+     PANTALLA 03: FORMULARIO RÁPIDO A WHATSAPP
      ========================================== */
   .screen-3-inner {
     max-width: 540px;
   }
 
-  .name-gate-card {
+  .quick-wa-card {
     width: 100%;
+    background-color: rgba(13, 18, 13, 0.94);
+    border: 1.5px solid rgba(51, 255, 105, 0.34);
+    border-radius: var(--radius-card);
+    padding: 1.65rem 1.4rem;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(51, 255, 105, 0.1);
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 1.25rem;
+    text-align: left;
   }
 
-  .name-gate-card[hidden] {
-    display: none;
+  .quick-wa-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
   }
 
   .gate-eyebrow {
     color: var(--color-acento);
     letter-spacing: 0.08em;
+    font-size: 0.75rem;
   }
 
   .gate-question {
-    font-size: clamp(1.65rem, 4.5vw, 2.4rem);
+    font-size: clamp(1.45rem, 4vw, 2rem);
     color: #ffffff;
+    line-height: 1.2;
   }
 
-  .gate-input-row {
-    width: 100%;
+  .quick-wa-sub {
+    font-size: 0.88rem;
+    color: var(--texto-default-color);
+    opacity: 0.78;
+    line-height: 1.5;
+  }
+
+  .quick-fields-stack {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
-    margin-top: 0.4rem;
+    gap: 1rem;
   }
 
-  /* Global para que los inputs creados por JS hereden este estilo */
-  :global(.universe-input) {
+  .quick-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .quick-label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--texto-default-color);
+    letter-spacing: 0.02em;
+  }
+
+  .quick-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .quick-chip-btn {
+    background-color: rgba(51, 255, 105, 0.08);
+    color: var(--color-acento);
+    border: 1px solid rgba(51, 255, 105, 0.32);
+    border-radius: var(--radius-capsule);
+    padding: 0.36rem 0.78rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .quick-chip-btn:hover,
+  .quick-chip-btn.is-selected {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--texto-color-acento);
+  }
+
+  .universe-input {
     width: 100%;
     background-color: #161d15;
     border: 1.5px solid rgba(51, 255, 105, 0.32);
     border-radius: var(--radius-capsule);
-    padding: 0.95rem 1.35rem;
+    padding: 0.85rem 1.2rem;
     color: #ffffff;
     font-family: var(--font-mono);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     outline: none;
     appearance: none;
     -webkit-appearance: none;
     transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
   }
 
-  :global(.universe-input::placeholder) {
+  .universe-textarea {
+    border-radius: 18px;
+    resize: vertical;
+    min-height: 86px;
+    line-height: 1.5;
+  }
+
+  .universe-input::placeholder {
     color: rgba(218, 217, 217, 0.42);
   }
 
-  :global(.universe-input:focus) {
+  .universe-input:focus {
     background-color: #1a2419;
     border-color: var(--color-acento);
     box-shadow: 0 0 18px rgba(51, 255, 105, 0.24);
   }
 
-  .gate-submit-btn {
+  .quick-submit-btn {
     width: 100%;
-    justify-content: center;
-    padding: 0.95rem 1.5rem;
-  }
-
-  /* Ventana de Chat */
-  .chat-window-shell {
-    width: 100%;
-    background-color: rgba(13, 18, 13, 0.94);
-    border: 1.5px solid rgba(51, 255, 105, 0.35);
-    border-radius: var(--radius-card);
-    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(51, 255, 105, 0.1);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .chat-window-shell[hidden] {
-    display: none;
-  }
-
-  .chat-window-shell.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .chat-header {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 1rem 1.25rem;
-    background-color: var(--default-color-similar);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .chat-avatar-wrap {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-  }
-
-  .chat-avatar-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 1.5px solid var(--color-acento);
-  }
-
-  .chat-online-dot {
-    position: absolute;
-    bottom: 1px;
-    right: 1px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--color-acento);
-    box-shadow: 0 0 8px var(--color-acento);
-  }
-
-  .chat-agent-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .chat-agent-name {
-    font-size: 0.92rem;
-    color: #ffffff;
-  }
-
-  .chat-agent-role {
-    font-size: 0.74rem;
-    color: var(--texto-default-color);
-    opacity: 0.75;
-  }
-
-  .chat-agent-role em {
-    font-style: normal;
-    color: var(--color-acento);
-  }
-
-  /* Feed del chat con scrollbar estilizado */
-  .chat-messages-feed {
-    padding: 1.15rem;
-    max-height: 44svh;
-    min-height: 190px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(51, 255, 105, 0.38) rgba(22, 29, 21, 0.4);
-  }
-
-  .chat-messages-feed::-webkit-scrollbar {
-    width: 5px;
-  }
-
-  .chat-messages-feed::-webkit-scrollbar-track {
-    background: rgba(22, 29, 21, 0.4);
-    border-radius: var(--radius-capsule);
-  }
-
-  .chat-messages-feed::-webkit-scrollbar-thumb {
-    background: rgba(51, 255, 105, 0.35);
-    border-radius: var(--radius-capsule);
-  }
-
-  .chat-messages-feed::-webkit-scrollbar-thumb:hover {
-    background: var(--color-acento);
-  }
-
-  :global(.chat-bubble) {
-    max-width: 86%;
-    padding: 0.8rem 1.05rem;
-    border-radius: 18px;
-    font-size: 0.88rem;
-    line-height: 1.55;
-    animation: bubblePop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  :global(.chat-bubble.is-bot) {
-    align-self: flex-start;
-    background-color: var(--default-color-similar);
-    color: var(--texto-default-color);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom-left-radius: 4px;
-  }
-
-  :global(.chat-bubble.is-user) {
-    align-self: flex-end;
-    background-color: var(--color-acento);
-    color: var(--texto-color-acento);
-    font-weight: 700;
-    border-bottom-right-radius: 4px;
-  }
-
-  :global(.chat-bubble.is-typing) {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0.85rem 1.1rem;
-  }
-
-  :global(.chat-bubble.is-typing span) {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--color-acento);
-    animation: typingDotBounce 1s infinite ease-in-out;
-  }
-
-  :global(.chat-bubble.is-typing span:nth-child(2)) { animation-delay: 0.15s; }
-  :global(.chat-bubble.is-typing span:nth-child(3)) { animation-delay: 0.3s; }
-
-  @keyframes typingDotBounce {
-    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-    40% { transform: scale(1); opacity: 1; }
-  }
-
-  @keyframes bubblePop {
-    from { opacity: 0; transform: translateY(8px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  .chat-controls-dock {
-    padding: 0.9rem 1.15rem 1.15rem;
-    background-color: rgba(13, 18, 13, 0.95);
-    border-top: 1px solid rgba(51, 255, 105, 0.14);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  :global(.chat-chips-row) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  :global(.chat-chip-btn) {
-    background-color: rgba(51, 255, 105, 0.08);
-    color: var(--color-acento);
-    border: 1px solid rgba(51, 255, 105, 0.32);
-    border-radius: var(--radius-capsule);
-    padding: 0.42rem 0.85rem;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  :global(.chat-chip-btn:hover),
-  :global(.chat-chip-btn.is-selected) {
-    background-color: var(--color-acento);
-    color: var(--texto-color-acento);
-  }
-
-  :global(.chat-input-bar) {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-  }
-
-  :global(.chat-field) {
-    padding: 0.78rem 1.15rem !important;
-    font-size: 0.86rem !important;
-    background-color: #161d15 !important;
-    color: #ffffff !important;
-  }
-
-  :global(.chat-send-btn) {
-    padding: 0.78rem 1.25rem !important;
-    flex-shrink: 0;
-  }
-
-  :global(.agenda-picker-box) {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  :global(.picker-group) {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  :global(.picker-label) {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--texto-default-color);
-    opacity: 0.65;
-    letter-spacing: 0.06em;
-  }
-
-  :global(.chat-final-wa-btn) {
-    width: 100%;
-    text-align: center;
+    margin-top: 0.25rem;
   }
 
   @media (min-width: 640px) {
-    .gate-input-row {
-      flex-direction: row;
-    }
-
-    .gate-submit-btn {
-      width: auto;
-      white-space: nowrap;
+    .quick-wa-card {
+      padding: 2rem 1.85rem;
     }
   }
 </style>
