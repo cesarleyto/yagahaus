@@ -8,21 +8,26 @@ const sedes = [
 ];
 
 const distritosLocalesIstmo = [
+  'Distrito 11 — Matías Romero Avendaño',
   'Distrito 18 — Santo Domingo Tehuantepec',
   'Distrito 19 — Ciudad Ixtepec',
   'Distrito 20 — Heroica Ciudad de Juchitán de Zaragoza',
 ];
 
-const municipiosDistritos18_19_20 = [
+const municipiosDistritos11_18_19_20 = [
   'Asunción Ixtaltepec',
   'Asunción Tlacolulita',
+  'Chahuites',
   'Ciudad Ixtepec',
+  'El Barrio de la Soledad',
   'El Espinal',
   'Guevea de Humboldt',
   'Heroica Ciudad de Juchitán de Zaragoza',
   'Magdalena Tequisistlán',
   'Magdalena Tlacotepec',
+  'Matías Romero Avendaño',
   'Nejapa de Madero',
+  'Reforma de Pineda',
   'Salina Cruz',
   'San Bartolo Yautepec',
   'San Blas Atempa',
@@ -30,25 +35,34 @@ const municipiosDistritos18_19_20 = [
   'San Dionisio del Mar',
   'San Francisco del Mar',
   'San Francisco Ixhuatán',
+  'San Juan Guichicovi',
   'San Juan Lajarcia',
   'San Mateo del Mar',
+  'San Miguel Chimalapa',
   'San Miguel Tenango',
   'San Pedro Comitancillo',
   'San Pedro Huamelula',
   'San Pedro Huilotepec',
+  'San Pedro Tapanatepec',
   'Santa Ana Tavela',
+  'Santa María Chimalapa',
   'Santa María Ecatepec',
   'Santa María Guienagati',
   'Santa María Jalapa del Marqués',
   'Santa María Mixtequilla',
+  'Santa María Petapa',
   'Santa María Quiegolani',
   'Santa María Totolapilla',
   'Santa María Xadani',
   'Santiago Astata',
   'Santiago Lachiguiri',
   'Santiago Laollaga',
+  'Santiago Niltepec',
   'Santo Domingo Chihuitán',
+  'Santo Domingo Ingenio',
+  'Santo Domingo Petapa',
   'Santo Domingo Tehuantepec',
+  'Santo Domingo Zanatepec',
   'Unión Hidalgo',
 ].sort((a, b) => a.localeCompare(b, 'es-MX'));
 
@@ -488,7 +502,7 @@ const WHATSAPP_CONTACTO = '529711035995';
         data-script-url={GOOGLE_SCRIPT_URL}
         data-wa-phone={WHATSAPP_CONTACTO}
         data-distritos={JSON.stringify(distritosLocalesIstmo)}
-        data-municipios={JSON.stringify(municipiosDistritos18_19_20)}
+        data-municipios={JSON.stringify(municipiosDistritos11_18_19_20)}
       >
         <!-- BLOQUE 1: DATOS GENERALES -->
         <section class="card">
@@ -815,8 +829,8 @@ const WHATSAPP_CONTACTO = '529711035995';
         const lista = tipo === 'Distrital' ? distritos : municipios;
         const placeholder =
           tipo === 'Distrital'
-            ? 'Selecciona tu distrito local (18, 19 o 20)...'
-            : 'Selecciona tu municipio (Distritos 18, 19 y 20)...';
+            ? 'Selecciona tu distrito local (11, 18, 19 o 20)...'
+            : 'Selecciona tu municipio (Distritos 11, 18, 19 y 20)...';
 
         municipioSelect.disabled = false;
         municipioSelect.innerHTML =
