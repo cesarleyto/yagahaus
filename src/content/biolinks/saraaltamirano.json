@@ -1,0 +1,52 @@
+{
+  "slug": "saraaltamirano",
+  "nombre": "Sara Altamirano",
+  "avatar": "/assets/biolinks/ejemplo.jpg",
+  "bio": "Delegada municipal de Mujeres en Movimiento en Jalapa del Marqués, Oaxaca. 🍊🧡 Mujer resiliente que lucha por sus sueños y vuelve a servir a su gente. 🫶✨",
+  "tema": {
+    "fondoPrincipal": "#000000",
+    "fondoTarjeta": "#ff5b00",
+    "overlayOpacidad": 0.10,
+    "textoPrincipal": "#ffffff",
+    "textoSecundario": "#fff3e6",
+    "acento": "#ffffff",
+    "gradienteInicio": "#ff8500",
+    "gradienteFin": "#e65300"
+  },
+  "redes": [
+    {
+      "plataforma": "facebook",
+      "titulo": "Facebook • Página oficial",
+      "url": "https://www.facebook.com/saraaltamiranoenmovimiento"
+    },
+    {
+      "plataforma": "tiktok",
+      "titulo": "TikTok • Istmo en Movimiento",
+      "url": "https://www.tiktok.com/@istmoenmovimiento"
+    }
+  ],
+  "contenido": [
+    {
+      "tipo": "enlace",
+      "titulo": "Página oficial de Facebook (Sara Altamirano en Movimiento)",
+      "url": "https://www.facebook.com/saraaltamiranoenmovimiento"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "Perfil personal • Rosticerías y vida personal",
+      "url": "https://www.facebook.com/sara.altamiranoramos.5"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "TikTok • @istmoenmovimiento",
+      "url": "https://www.tiktok.com/@istmoenmovimiento"
+    },
+    {
+      "tipo": "video",
+      "plataforma": "facebook",
+      "titulo": "Toma de protesta • Mujeres en Movimiento",
+      "url": "https://www.facebook.com/reel/1513713097576131",
+      "formato": "vertical"
+    }
+  ]
+}

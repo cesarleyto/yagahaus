@@ -1,0 +1,52 @@
+{
+  "slug": "elsagladis",
+  "nombre": "Elsa Gladis",
+  "avatar": "/assets/biolinks/elsagladis.jpg",
+  "bio": "Delegada municipal de Mujeres en Movimiento en Santo Domingo Tehuantepec, Oaxaca. 🍊🧡 Trabajo cercano, escucha activa y organización comunitaria. 🫶✨",
+  "tema": {
+    "fondoPrincipal": "#000000",
+    "fondoTarjeta": "#ff5b00",
+    "overlayOpacidad": 0.10,
+    "textoPrincipal": "#ffffff",
+    "textoSecundario": "#fff3e6",
+    "acento": "#ffffff",
+    "gradienteInicio": "#ff8500",
+    "gradienteFin": "#e65300"
+  },
+  "redes": [
+    {
+      "plataforma": "facebook",
+      "titulo": "Facebook • Página oficial",
+      "url": "https://www.facebook.com/elsaenmovimiento"
+    },
+    {
+      "plataforma": "tiktok",
+      "titulo": "TikTok • Istmo en Movimiento",
+      "url": "https://www.tiktok.com/@istmoenmovimiento"
+    }
+  ],
+  "contenido": [
+    {
+      "tipo": "enlace",
+      "titulo": "Página oficial de Facebook (Elsa en Movimiento)",
+      "url": "https://www.facebook.com/elsaenmovimiento"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "Perfil personal • Comedia y vida personal",
+      "url": "https://www.facebook.com/elsa.cruz.438361/photos"
+    },
+    {
+      "tipo": "enlace",
+      "titulo": "TikTok • @istmoenmovimiento",
+      "url": "https://www.tiktok.com/@istmoenmovimiento"
+    },
+    {
+      "tipo": "video",
+      "plataforma": "facebook",
+      "titulo": "Toma de protesta • Mujeres en Movimiento",
+      "url": "https://www.facebook.com/reel/1513713097576131",
+      "formato": "vertical"
+    }
+  ]
+}
